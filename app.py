@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, redirect
+from datetime import datetime
+from flask import Flask, render_template, request, redirect, url_for
 from flask_scss import Scss
 from core.startup.app_startup import task_service
 from core.config.app_config import app_config
@@ -8,19 +9,48 @@ from core.config.app_config import app_config
 app = Flask(__name__)
 # Scss(app)
 
+
 # vamos a crear la ruta raíz, si sólo escribimos el dominio o ip del servidor
 # estos se llama decorador, es una función que se le pasa otra función, como un closure
 @app.route('/', methods=['GET', 'POST'])
 def root():
     ts = task_service()
-    if request.method == 'POST':
-        title = request.form['task-title']
-        ts.add(title=title)
-        return redirect("/")
-    # elif request.method == 'GET':...
-        # tasks = ts.list_all()
+    params = dict(request.form)
+    if 'action' in params:
+        match params.get('action'):
+            case 'add-task':
+                print(params)
+                title = params.get('task-title') or ''
+                content = params.get('task-content') or ''
+                completed = params.get('task-completed')
+                completed = datetime.fromisoformat(completed) if completed else None
+                # ts.add(title=title)
+                return add_task(title, content, completed)
+            case 'remove-task':
+                id = params.get('task-id')
+                # remove_task(id)
+                # url_for recibe el nombre de la función asociada a la ruta
+                # se le pueden pasar los parametros y el exceso se convierten
+                # a argumentos en la querystring de la url
+                return redirect(url_for('remove_task', id=id))
+        # return redirect("/")
+
     # muestra la vista
-    return render_template('index.html', tasks = ts.list_all())
+    return render_template('index.html', tasks=ts.list_all())
+
+@app.route('/add-task')
+def add_task(title: str='', content: str='', completed: datetime | None = None):
+    ts = task_service()
+    ts.add(title=title, content=content, completed=completed)
+    return redirect(url_for('root'))
+
+
+@app.route('/remove-task/<string:id>')
+def remove_task(id: str):
+    ts = task_service()
+    ts.remove(id)
+    return redirect(url_for('root'))
+
 
 # así sabemos que lo estamos ejecutando como un script y no importándolo
 if __name__ == '__main__':

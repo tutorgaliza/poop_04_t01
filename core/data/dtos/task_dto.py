@@ -56,8 +56,6 @@ class TaskDto:
 
     @completed.setter
     def completed(self, val):
-        print(val)
-        print(type(val))
         if val is not None and not isinstance(val, (datetime, str)):
             raise TypeError(f'Completado debe ser una fecha-hora. Error: {val}')
         if val is not None and isinstance(val, str):
