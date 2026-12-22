@@ -1,21 +1,21 @@
-<!doctype html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="{{url_for('static', filename= 'css/root.css')}}"></link>
-  <title>Mi Aplicación To-Do</title>
-</head>
+{% block head %}
+<link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
+<title>Mi Aplicación To-Do</title>
+{% endblock %}
 
-<body>
-  <h1>Mi Aplicación To-Do</h1>
-  <p>
-    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Amet odit sed
-    corporis sunt asperiores, unde facere. Inventore, iusto error! Et sunt
-    nisi deleniti praesentium enim cupiditate perspiciatis odio laudantium
-    totam!
-  </p>
-</body>
-
-</html>
+{% block body %}
+<form action="" id="form-task">
+  <div id="form-task-card">
+    <!--
+      <textarea id="form-task-content"
+        maxlength="250"
+        rows="3"
+        placeholder="Escribe tu mensaje..."></textarea>
+    -->
+    <input type="text" id="form-task-title" maxlength="150" placeholder="Escribe la tarea">
+    <button type="submit" id ="form-task-add">➕</button>
+  <div>
+</form>
+{% endblock %}

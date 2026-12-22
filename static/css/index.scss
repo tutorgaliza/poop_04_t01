@@ -1,0 +1,41 @@
+#form-task {
+  width: 50vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: fit-content;
+  }
+
+  &-title {
+    width: 100%;
+    padding: 5px;
+    font-size: 1rem;
+    resize: none;
+  }
+
+  &-add {
+    height: 40px;
+    padding: 5px;
+    background-color: wheat;
+    border-style: solid;
+    border-color: goldenrod;
+    border-width: 2px;
+    border-radius: 50%;
+    font-size: 1rem;
+    transition: scale 0.1s ease;
+  }
+
+  &-add:hover {
+    background-color: gold;
+    scale: 1.1;
+    cursor: pointer;
+  }
+
+}
