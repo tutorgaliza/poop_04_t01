@@ -72,6 +72,13 @@
   align-items: center;
   justify-content: space-between;
 }
+.Task-Card-Actions-Right, .Task-Card-Actions-Left {
+  display: flex;
+}
+.Task-Card-Actions-Right {
+  flex-direction: column-reverse;
+  align-items: end;
+}
 .Task-Card-Actions-Save, .Task-Card-Actions-Close, .Task-Card-Actions-Remove, .Task-Card-Actions-Complete, .Task-Card-Actions-Pending {
   padding: 4px;
   border-radius: 100%;
@@ -117,14 +124,18 @@
   color: blueviolet;
   background-color: transparent;
 }
-.Task-Card-Created, .Task-Card-Modified {
+.Task-Card-Created, .Task-Card-Modified, .Task-Card-Completed {
   margin: 0px;
   padding: 0px;
   display: flex;
   flex-direction: column;
   font-size: 0.55rem;
 }
-.Task-Card-Modified {
+.Task-Card-Completed {
+  flex-direction: row;
+  gap: 2px;
+}
+.Task-Card-Modified, .Task-Card-Completed {
   align-items: end;
 }
 .Task-Card-Title, .Task-Card-Content {
@@ -149,4 +160,9 @@
   padding: 0px;
   display: flex;
   justify-content: space-between;
+}
+.Task-Card-Footer .Task-Card-Actions {
+  flex: 1;
+  display: flex;
+  justify-content: center;
 }/*# sourceMappingURL=index.css.map */

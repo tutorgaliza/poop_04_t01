@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, UTC
 from flask import Flask, render_template, request, redirect, url_for
 from flask_scss import Scss
 from core.startup.app_startup import task_service
@@ -19,36 +19,69 @@ def root():
     if 'action' in params:
         match params.get('action'):
             case 'add-task':
-                print(params)
-                title = params.get('task-title') or ''
-                content = params.get('task-content') or ''
-                completed = params.get('task-completed')
-                completed = datetime.fromisoformat(completed) if completed else None
-                # ts.add(title=title)
-                return add_task(title, content, completed)
+                return add_task()
             case 'remove-task':
                 id = params.get('task-id')
-                # remove_task(id)
                 # url_for recibe el nombre de la función asociada a la ruta
                 # se le pueden pasar los parametros y el exceso se convierten
                 # a argumentos en la querystring de la url
-                return redirect(url_for('remove_task', id=id))
-        # return redirect("/")
+                # la contra de usar el redirect que hace otra petición http
+                # a favor que cambia la url y el contexto
+                # return redirect(url_for('remove_task', id=id))
 
+                # escojo esta opción porque al final se vuelve a la página principal otra vez
+                return remove_task(id)
+            case 'update-task' | 'resume-task' | 'complete-task' | 'restore-task':
+                id = params.get('task-id')
+                return update_task(id, params.get('action'))
     # muestra la vista
     return render_template('index.html', tasks=ts.list_all())
 
-@app.route('/add-task')
-def add_task(title: str='', content: str='', completed: datetime | None = None):
+
+@app.route('/add-task', methods=['GET', 'POST'])
+# def add_task(title: str='', content: str='', completed: datetime | None = None):
+def add_task():
     ts = task_service()
+    params = dict(request.form)
+    title = params.get('task-title') or ''
+    content = params.get('task-content') or ''
+    completed = params.get('task-completed')
+    completed = datetime.fromisoformat(completed) if completed else None
     ts.add(title=title, content=content, completed=completed)
+
     return redirect(url_for('root'))
 
 
-@app.route('/remove-task/<string:id>')
+@app.route('/remove-task/<string:id>', methods=['GET', 'POST'])
 def remove_task(id: str):
     ts = task_service()
     ts.remove(id)
+
+    return redirect(url_for('root'))
+
+@app.route('/<string:action>/<string:id>', methods=['POST', 'GET'])
+def update_task(id: str, action: str):
+    action = action.lower()
+    ts = task_service()
+    match action:
+        case 'update-task':
+            params = dict(request.form)
+            id = params.get('task-id')
+            title = params.get('task-title') or ''
+            content = params.get('task-content') or ''
+            completed = params.get('task-completed')
+            completed = datetime.fromisoformat(completed) if completed else None
+            ts.update(id=id, title=title, content=content, completed=completed)
+        case 'complete-task' | 'resume-task':
+            task = ts.get(id)
+            if task is not None:
+                completed = datetime.now(UTC) if action == 'complete-task' else None
+                ts.update(
+                    id=id, title=task.title, content=task.content, completed=completed
+                )
+        case 'restore-task':
+            ...
+
     return redirect(url_for('root'))
 
 

@@ -73,6 +73,37 @@ class SqliteTaskDatasource(TaskDatasource):
         return TaskDto(**row) if row is not None else None
         # return TaskDto.fromDict(row)
 
+    def update(
+        self,
+        id: str,
+        title: str = '',
+        content: str = '',
+        completed: datetime | None = None,
+        modified: datetime | None = None,
+    ) -> TaskDto | None:
+        now = datetime.now(UTC)
+        if not id:
+            raise ValueError('El id no puede estar vacío')
+        if not modified:
+            modified = now
+        with self._client:
+            row = self._client.execute(
+                f"""
+                    UPDATE {SqliteTaskDatasource.table_name}
+                    SET title=?, content=?,completed=?,modified=?
+                    WHERE id=?
+                    RETURNING *
+                """,
+                (
+                    title,
+                    content,
+                    completed.isoformat() if bool(completed) else None,
+                    modified.isoformat(),
+                    id,
+                ),
+            ).fetchone()
+        return TaskDto(**row) if row is not None else None
+
     def delete(self, id: str) -> TaskDto | None:
         if not id:
             raise ValueError('El id no debe estar vacio')

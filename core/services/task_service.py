@@ -15,6 +15,15 @@ class TaskService:
     ) -> Task | None:
         return self._repo.add(title=title, content=content, completed=completed)
 
+    def update(
+        self,
+        id: str,
+        title: str = '',
+        content: str = '',
+        completed: datetime | None = None,
+    ) -> Task | None:
+        return self._repo.update(id=id, title=title, content=content, completed=completed)
+
     def remove(self, id: str) -> Task | None:
         return self._repo.remove(id=id)
 

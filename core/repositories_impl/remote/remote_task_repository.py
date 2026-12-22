@@ -19,6 +19,17 @@ class RemoteTaskRepository(TaskRepository):
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)
 
+    def update(
+        self,
+        id: str,
+        title: str = '',
+        content: str = '',
+        completed: datetime | None = None,
+    ) -> Task | None:
+        task = self._datasource.update(id=id,title=title, content=content, completed=completed)
+        if task is not None:
+            return RemoteTaskRepository.task_from_dto(task)
+
     def remove(self, id: str) -> Task | None:
         task = self._datasource.delete(id)
         if task is not None:

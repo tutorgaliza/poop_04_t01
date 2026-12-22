@@ -21,6 +21,16 @@ class TaskDatasource(Protocol):
     ) -> TaskDto | None: ...
 
     @abstractmethod
+    def update(
+        self,
+        id: str,
+        title: str,
+        content: str,
+        completed: datetime,
+        modified: datetime,
+    ) -> TaskDto | None: ...
+
+    @abstractmethod
     def delete(self, id: str) -> TaskDto | None: ...
 
     @abstractmethod

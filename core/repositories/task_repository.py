@@ -9,11 +9,18 @@ class TaskRepository(Protocol):
     @abstractmethod
     def add(
         self,
+        title: str,
+        content: str,
+        completed: datetime
+    ) -> Task | None: ...
+
+    @abstractmethod
+    def update(
+        self,
         id: str,
         title: str,
         content: str,
         completed: datetime,
-        created: datetime,
         modified: datetime,
     ) -> Task | None: ...
 
