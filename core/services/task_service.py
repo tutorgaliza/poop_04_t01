@@ -1,11 +1,19 @@
-from core.repositories.task_repository import TaskRepository, Task
+from datetime import datetime
+
+from core.repositories.task_repository import Task, TaskRepository
+
 
 class TaskService:
     def __init__(self, repository: TaskRepository):
         self._repo = repository
 
-    def add(self, title: str, content: str) -> Task | None:
-        return self._repo.add(title=title, content=content)
+    def add(
+        self,
+        title: str = '',
+        content: str = '',
+        completed: datetime | None = None,
+    ) -> Task | None:
+        return self._repo.add(title=title, content=content, completed=completed)
 
     def remove(self, id: str) -> Task | None:
         return self._repo.remove(id=id)
