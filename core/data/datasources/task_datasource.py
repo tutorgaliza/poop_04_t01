@@ -1,5 +1,6 @@
 from abc import abstractmethod
 from typing import Protocol
+from datetime import datetime
 
 from ..dtos.task_dto import TaskDto
 
@@ -9,10 +10,18 @@ class TaskDatasource(Protocol):
     def create_table(self, overwrite: bool) -> bool: ...
 
     @abstractmethod
-    def insert(self, id:str, title:str, content:str) -> TaskDto | None: ...
+    def insert(
+        self,
+        id: str,
+        title: str,
+        content: str,
+        completed: datetime,
+        created: datetime,
+        modified: datetime,
+    ) -> TaskDto | None: ...
 
     @abstractmethod
-    def delete(self, id:str) -> TaskDto | None: ...
+    def delete(self, id: str) -> TaskDto | None: ...
 
     @abstractmethod
     def select_all(self) -> list[TaskDto]: ...

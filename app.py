@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from flask_scss import Scss
 from core.startup.app_startup import task_service
+from core.config.app_config import app_config
 
 # Crear la aplicación, pasándole el nombre de módulo, que es app
 # flash lo usará para importar este módulo al crear la aplicación flask
@@ -15,11 +16,12 @@ def root():
 
 # así sabemos que lo estamos ejecutando como un script y no importándolo
 if __name__ == '__main__':
+    # app_config.overwrite_database = True
     ts = task_service()
     # print(ts.add('titulo', 'Esto es una prueba'))
     # print('\n'.join([f'{t}' for t in ts.list_all()]))
     # print(ts.remove('htzdC_pq'))
-    # print(ts.get('KUa8GGMp'))
+    # print(ts.get('TaDLZ4gw'))
 
     # ejecutamos la aplicación y el servidor web
     # por defecto es http://localhost:5000

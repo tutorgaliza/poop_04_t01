@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from ...data.datasources.task_datasource import TaskDatasource, TaskDto
 from ...entities.task import Task
 from ...repositories.task_repository import TaskRepository
@@ -7,12 +9,17 @@ class RemoteTaskRepository(TaskRepository):
     def __init__(self, datasource: TaskDatasource):
         self._datasource = datasource
 
-    def add(self, title: str, content: str) -> Task | None:
-        task = self._datasource.insert(title=title,content=content)
+    def add(
+        self,
+        title: str = '',
+        content: str = '',
+        completed: datetime | None = None,
+    ) -> Task | None:
+        task = self._datasource.insert(title=title, content=content, completed=completed)
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)
 
-    def remove(self, id:str) -> Task | None:
+    def remove(self, id: str) -> Task | None:
         task = self._datasource.delete(id)
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)

@@ -1,5 +1,6 @@
 from sqlite3 import Connection, Row, Cursor, Error
 import secrets
+from datetime import datetime, UTC
 
 from ...datasources.task_datasource import TaskDatasource
 from ...dtos.task_dto import TaskDto
@@ -28,60 +29,51 @@ class SqliteTaskDatasource(TaskDatasource):
                 CREATE TABLE IF NOT EXISTS {SqliteTaskDatasource.table_name} (
                     id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
-                    content TEXT NOT NULL
+                    content TEXT NOT NULL,
+                    completed TEXT NULL,
+                    created TEXT NOT NULL,
+                    modified TEXT NOT NULL
                 )
             """)
 
-    # def create_table(self, overwrite: bool = False):
-    #     # iniciamos la trasacción para que un error en create no me recupere la tabla anterior
-    #     try:
-    #         if overwrite:
-    #             self._client.execute(f"DROP TABLE IF EXISTS {SqliteTaskDatasource.table_name}")
-    #         self._client.execute(f"""
-    #             CREATE TABLE IF NOT EXISTS {SqliteTaskDatasource.table_name} (
-    #                 id TEXT PRIMARY KEY,
-    #                 title TEXT NOT NULL,
-    #                 content TEXT NOT NULL
-    #             )
-    #         """)
-    #         self._client.commit()
-    #     except Error:
-    #         self._client.rollback()
-    #         raise
-
-    # def insert(self, id: str, title: str, content: str) -> TaskDto | None:
-    #     if not id:
-    #         raise ValueError('El id no debe estar vacio')
-    #     try:
-    #         row = self._client.execute(
-    #             f'INSERT INTO {SqliteTaskDatasource.table_name} (id, title, content) VALUES (?, ?, ?)',
-    #             (id, title, content),
-    #         ).fetchone()
-    #         self._client.commit()
-    #         if row is not None:
-    #             return TaskDto(**row)
-    #     except Error:
-    #         self._client.rollback()
-    #         raise
-    #     # return TaskDto.fromDict(row)
-    def insert(self, id: str="", title: str="", content: str="") -> TaskDto | None:
+    def insert(
+        self,
+        id: str = '',
+        title: str = '',
+        content: str = '',
+        completed: datetime | None = None,
+        created: datetime | None = None,
+        modified: datetime | None = None,
+    ) -> TaskDto | None:
+        now = datetime.now(UTC)
         if not id:
             id = SqliteTaskDatasource.generate_id()
+        if not created:
+            created = now
+        if not modified:
+            modified = now
         with self._client:
             row = self._client.execute(
                 f"""
                     INSERT INTO {SqliteTaskDatasource.table_name}
-                    (id, title, content)
-                    VALUES (?, ?, ?)
+                    (id, title, content, completed, created, modified)
+                    VALUES (?, ?, ?, ?, ?, ?)
                     RETURNING *
                 """,
-                (id, title, content),
+                (
+                    id,
+                    title,
+                    content,
+                    completed.isoformat() if bool(completed) else None,
+                    created.isoformat(),
+                    modified.isoformat(),
+                ),
             ).fetchone()
-
+        # print(row['completed'])
         return TaskDto(**row) if row is not None else None
-            # return TaskDto.fromDict(row)
+        # return TaskDto.fromDict(row)
 
-    def delete(self, id:str) -> TaskDto | None:
+    def delete(self, id: str) -> TaskDto | None:
         if not id:
             raise ValueError('El id no debe estar vacio')
         with self._client:
@@ -91,12 +83,12 @@ class SqliteTaskDatasource(TaskDatasource):
                     WHERE id = ?
                     RETURNING *
                 """,
-                (id,)
+                (id,),
             ).fetchone()
 
         return TaskDto(**row) if row is not None else None
 
-    def select(self, id:str) -> TaskDto | None:
+    def select(self, id: str) -> TaskDto | None:
         if not id:
             raise ValueError('El id no debe estar vacio')
         with self._client:
@@ -105,7 +97,7 @@ class SqliteTaskDatasource(TaskDatasource):
                     SELECT * FROM {SqliteTaskDatasource.table_name}
                     WHERE id = ?
                 """,
-                (id,)
+                (id,),
             ).fetchone()
 
         return TaskDto(**row) if row is not None else None
