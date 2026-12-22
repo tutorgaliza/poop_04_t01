@@ -1,10 +1,14 @@
-#form-task {
+#page-title {
+  color: brown;
+}
+
+#form-add-task {
   width: 50vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  &-card {
+  &-wrap {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -20,7 +24,7 @@
     resize: none;
   }
 
-  &-add {
+  &-create {
     height: 40px;
     padding: 5px;
     background-color: wheat;
@@ -32,10 +36,152 @@
     transition: scale 0.1s ease;
   }
 
-  &-add:hover {
+  &-create:hover {
     background-color: gold;
     scale: 1.1;
     cursor: pointer;
   }
+}
 
+#task-list {
+  width: 80vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.Task-Card {
+  width: 200px;
+  height: 200px;
+  padding: 5px 10px;
+  gap: 3px;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: wheat;
+  font-size: 0.75rem;
+
+  transition: scale 0.1s ease;
+
+  &:hover {
+    scale: 1.05;
+    cursor: pointer;
+    background-color: gold;
+  }
+
+  &-Actions {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // border: solid 1px red;
+
+    &-Save, &-Close, &-Remove, &-Complete, &-Pending {
+      padding: 4px;
+      border-radius: 100%;
+      background-color: transparent;
+      border-style: none;
+      transition: scale 0.1s ease;
+    }
+
+    &-Save {
+      border-radius: 5px;
+    }
+
+    &-Remove, &-Complete, &-Pending {
+      margin: 0px;
+      padding: 2px;
+      border-radius: 3px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    &-Remove {
+      color: salmon;
+    }
+
+    &-Pending {
+      color: teal;
+    }
+
+    &-Completed {
+      color: lightgreen;
+    }
+
+    &-Save:hover,  &-Close:hover, &-Remove:hover,  &-Complete:hover, &-Pending:hover {
+      // scale: 1.15;
+      scale: 0.85;
+      cursor: pointer;
+    }
+
+    &-Save:hover {
+      background-color: transparent;
+    }
+
+    // &-Close:hover {
+    //   background-color: lightblue;
+    // }
+
+    &-Remove:hover {
+      color: red;
+      background-color: transparent;
+    }
+
+    &-Completed:hover {
+      color: green;
+      background-color: transparent;
+    }
+
+    &-Pending:hover {
+      color: blueviolet;
+      background-color: transparent;
+    }
+  }
+
+  &-Created, &-Modified {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.55rem;
+    // border: solid 1px red;
+  }
+
+  &-Modified {
+    align-items: end;
+  }
+
+  &-Title, &-Content {
+    padding: 5px;
+    resize: none;
+    width: 100%;
+    font-size: 0.75rem;
+  }
+
+  &-Header {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+  }
+
+  &-Body {
+    margin: 0px;
+    padding: 0px;
+    flex: 1;
+    display: flex;
+    // min-height: 0;
+    // min-width: 0;
+  }
+
+
+  &-Footer {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: space-between;
+  }
 }

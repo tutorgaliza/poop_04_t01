@@ -20,7 +20,7 @@ def root():
     # elif request.method == 'GET':...
         # tasks = ts.list_all()
     # muestra la vista
-    return render_template('index.html')
+    return render_template('index.html', tasks = ts.list_all())
 
 # así sabemos que lo estamos ejecutando como un script y no importándolo
 if __name__ == '__main__':

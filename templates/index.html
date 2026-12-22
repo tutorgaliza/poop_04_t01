@@ -1,21 +1,72 @@
 {% extends 'base.html' %}
 
 {% block head %}
-<link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
-<title>Mi Aplicación To-Do</title>
+  <link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
+  <title>Mi Aplicación To-Do</title>
 {% endblock %}
 
 {% block body %}
-<form action="" id="form-task" method="POST">
-  <div id="form-task-card">
-    <!--
-      <textarea id="form-task-content"
-        maxlength="250"
-        rows="3"
-        placeholder="Escribe tu mensaje..."></textarea>
-    -->
-    <input type="text" id="form-task-title" maxlength="150" placeholder="Escribe la tarea" name="task-title">
-    <button type="submit" id ="form-task-add">➕</button>
-  <div>
-</form>
+  <h1 id="page-title">Mi Aplicación To-Do</h1>
+  <form action="" id="form-add-task" method="POST">
+    <div id="form-add-task-wrap">
+      <!--
+        <textarea id="form-task-content"
+          maxlength="250"
+          rows="3"
+          placeholder="Escribe tu mensaje..."></textarea>
+      -->
+      <input type="text" id="form-add-task-title" maxlength="150" placeholder="Título de la tarea" name="task-title">
+      <button type="submit" id ="form-add-task-create" name="form-add-task-create">➕</button>
+    </div>
+  </form>
+  {% if tasks | length < 1 %}
+  <strong>No hay Tareas todavía</strong>
+  {% else %}
+  <div id="task-list">
+    {% for task in tasks %}
+    <form action="" method="GET" class="Task-Card">
+      <div class="Task-Card-Actions">
+        <div class="Task-Card-Actions-Left">
+          <button class="Task-Card-Actions-Save" type="submit" name="action" value="save-task">💾</button>
+          <button class="Task-Card-Actions-Close" type="submit" name="action" value="restore-task">❌</button>
+        </div>
+        <div class="Task-Card-Actions-Center">
+          {{task.id}}
+        </div>
+        <div class="Task-Card-Actions-Right">
+          <!--<input type="checkbox" class="Task-Card-Actions-Complete" {{ 'checked' if task.completed else '' }}>-->
+          {% if task.completed %}
+            <button class="Task-Card-Actions-Complete" type="submit" name="action" value="init-task">✔</button>
+          {% else %}
+              <button class="Task-Card-Actions-Pending" type="submit" name="action" value="complete-task">◷</button>
+          {% endif %}
+        </div>
+      </div>
+      <div class="Task-Card-Header">
+        <input type="text" class="Task-Card-Title" name="task-title" value ="{{ task.title }}">
+      </div>
+      <div class="Task-Card-Body">
+        <textarea name="task.content" value="{{ task.content }}" class="Task-Card-Content">{{ task.content }}</textarea>
+      </div>
+      <div class="Task-Card-Footer">
+        <div class="Task-Card-Created">
+          <span>Created</span>
+          <span>{{ task.created.strftime("%d-%m-%y") }}</span>
+          <span>{{ task.created.strftime("%H:%M:%S") }}</span>
+        </div>
+        <div class="Task-Card-Actions">
+            <input type="hidden" name="task-id" value="{{task.id}}">
+            <button class="Task-Card-Actions-Remove" type="submit" name="action" value="remove-task">🗑</button>
+        </div>
+        <div class="Task-Card-Modified">
+          <span>Last Modified</span>
+          <span>{{ task.modified.strftime("%d-%m-%y") }}</span>
+          <span>{{ task.modified.strftime("%H:%M:%S") }}</span>
+        </div>
+      </div>
+
+    </form>
+    {% endfor %}
+  </div>
+  {% endif %}
 {% endblock %}
