@@ -1,0 +1,152 @@
+.Task-Card {
+  width: 200px;
+  height: 200px;
+  padding: 5px 10px;
+  gap: 3px;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: wheat;
+  font-size: 0.75rem;
+
+  transition: scale 0.1s ease;
+
+  &:hover {
+    scale: 1.05;
+    cursor: pointer;
+    background-color: gold;
+  }
+
+  &-Actions {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // border: solid 1px red;
+
+    &-Right, &-Left {
+      display: flex;
+    }
+
+    &-Right {
+      flex-direction: column-reverse;
+      align-items: end;
+    }
+
+    &-Save, &-Close, &-Remove, &-Complete, &-Pending {
+      padding: 4px;
+      border-radius: 100%;
+      background-color: transparent;
+      border-style: none;
+      transition: scale 0.1s ease;
+    }
+
+    &-Save {
+      border-radius: 5px;
+    }
+
+    &-Remove, &-Complete, &-Pending {
+      margin: 0px;
+      padding: 2px;
+      border-radius: 3px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    &-Remove {
+      color: salmon;
+    }
+
+    &-Pending {
+      color: teal;
+    }
+
+    &-Completed {
+      color: lightgreen;
+    }
+
+    &-Save:hover,  &-Close:hover, &-Remove:hover,  &-Complete:hover, &-Pending:hover {
+      // scale: 1.15;
+      scale: 0.85;
+      cursor: pointer;
+    }
+
+    &-Save:hover {
+      background-color: transparent;
+    }
+
+    // &-Close:hover {
+    //   background-color: lightblue;
+    // }
+
+    &-Remove:hover {
+      color: red;
+      background-color: transparent;
+    }
+
+    &-Completed:hover {
+      color: green;
+      background-color: transparent;
+    }
+
+    &-Pending:hover {
+      color: blueviolet;
+      background-color: transparent;
+    }
+  }
+
+  &-Created, &-Modified, &-Completed {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.55rem;
+  }
+
+  &-Completed {
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  &-Modified, &-Completed {
+    align-items: end;
+  }
+
+  &-Title, &-Content {
+    padding: 5px;
+    resize: none;
+    width: 100%;
+    font-size: 0.75rem;
+  }
+
+  &-Header {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+  }
+
+  &-Body {
+    margin: 0px;
+    padding: 0px;
+    flex: 1;
+    display: flex;
+    // min-height: 0;
+    // min-width: 0;
+  }
+
+
+  &-Footer {
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: space-between;
+
+    .Task-Card-Actions {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{% macro show_task_list(tasks) %}
+{% from 'components/task_card.html' import show_task_card %}
+<section class="Task-List">
+    {% for task in tasks %}
+      {{ show_task_card(task) }}
+    {% endfor %}
+</section>
+{% endmacro %}

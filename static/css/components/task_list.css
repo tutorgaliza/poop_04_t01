@@ -1,0 +1,9 @@
+@import url("task_card.css");
+.Task-List {
+  width: 80vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}/*# sourceMappingURL=task_list.css.map */

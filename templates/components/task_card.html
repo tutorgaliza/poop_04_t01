@@ -1,0 +1,49 @@
+{% macro show_task_card(task) %}
+<form action="{{url_for('root')}}" method="POST" class="Task-Card">
+  <div class="Task-Card-Actions">
+    <div class="Task-Card-Actions-Left">
+      <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task">💾</button>
+      <button class="Task-Card-Actions-Close" type="submit" name="action" value="restore-task">❌</button>
+    </div>
+    <div class="Task-Card-Actions-Center">
+      {{task.id}}
+    </div>
+    <div class="Task-Card-Actions-Right">
+      <input type="hidden" name='task-completed' value="{{task.completed}}">
+      <!--<input type="checkbox" class="Task-Card-Actions-Complete" {{ 'checked' if task.completed else '' }}>-->
+      {% if task.completed %}
+        <div class="Task-Card-Completed">
+          <span>{{ task.completed.strftime("%d-%m-%y") }}</span>
+          <span>{{ task.completed.strftime("%H:%M:%S") }}</span>
+        </div>
+        <button class="Task-Card-Actions-Complete" type="submit" name="action" value="resume-task">✔</button>
+      {% else %}
+          <button class="Task-Card-Actions-Pending" type="submit" name="action" value="complete-task">◷</button>
+      {% endif %}
+    </div>
+  </div>
+  <div class="Task-Card-Header">
+    <input type="text" class="Task-Card-Title" name="task-title" value ="{{ task.title }}">
+  </div>
+  <div class="Task-Card-Body">
+    <textarea name="task-content" value="{{ task.content }}" class="Task-Card-Content">{{ task.content }}</textarea>
+  </div>
+  <div class="Task-Card-Footer">
+    <div class="Task-Card-Created">
+      <span>Created</span>
+      <span>{{ task.created.strftime("%d-%m-%y") }}</span>
+      <span>{{ task.created.strftime("%H:%M:%S") }}</span>
+    </div>
+    <div class="Task-Card-Actions">
+        <input type="hidden" name="task-id" value="{{task.id}}">
+        <button class="Task-Card-Actions-Remove" type="submit" name="action" value="remove-task">🗑</button>
+    </div>
+    <div class="Task-Card-Modified">
+      <span>Last Modified</span>
+      <span>{{ task.modified.strftime("%d-%m-%y") }}</span>
+      <span>{{ task.modified.strftime("%H:%M:%S") }}</span>
+    </div>
+  </div>
+
+</form>
+{% endmacro %}
