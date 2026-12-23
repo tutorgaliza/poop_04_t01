@@ -7,7 +7,7 @@
 
 {% block body %}
   <h1 id="page-title">Mi Aplicación To-Do</h1>
-  <form action="" id="form-add-task" method="POST">
+  <form action="{{url_for('root')}}" id="form-add-task" method="POST">
     <div id="form-add-task-wrap">
       <!--
         <textarea id="form-task-content"
@@ -24,7 +24,7 @@
   {% else %}
   <div id="task-list">
     {% for task in tasks %}
-    <form action="" method="POST" class="Task-Card">
+    <form action="{{url_for('root')}}" method="POST" class="Task-Card">
       <div class="Task-Card-Actions">
         <div class="Task-Card-Actions-Left">
           <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task">💾</button>

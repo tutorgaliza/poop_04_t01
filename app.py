@@ -20,8 +20,8 @@ def root():
         match params.get('action'):
             case 'add-task':
                 return add_task()
-            case 'remove-task':
-                id = params.get('task-id')
+            # case 'remove-task':
+            #     id = params.get('task-id')
                 # url_for recibe el nombre de la función asociada a la ruta
                 # se le pueden pasar los parametros y el exceso se convierten
                 # a argumentos en la querystring de la url
@@ -30,10 +30,10 @@ def root():
                 # return redirect(url_for('remove_task', id=id))
 
                 # escojo esta opción porque al final se vuelve a la página principal otra vez
-                return remove_task(id)
-            case 'update-task' | 'resume-task' | 'complete-task' | 'restore-task':
+                # return remove_task(id)
+            case _:
                 id = params.get('task-id')
-                return update_task(id, params.get('action'))
+                return run_action_task(id, params.get('action'))
     # muestra la vista
     return render_template('index.html', tasks=ts.list_all())
 
@@ -52,15 +52,8 @@ def add_task():
     return redirect(url_for('root'))
 
 
-@app.route('/remove-task/<string:id>', methods=['GET', 'POST'])
-def remove_task(id: str):
-    ts = task_service()
-    ts.remove(id)
-
-    return redirect(url_for('root'))
-
 @app.route('/<string:action>/<string:id>', methods=['POST', 'GET'])
-def update_task(id: str, action: str):
+def run_action_task(id: str, action: str):
     action = action.lower()
     ts = task_service()
     match action:
@@ -81,6 +74,9 @@ def update_task(id: str, action: str):
                 )
         case 'restore-task':
             ...
+        case 'remove-task':
+            ts = task_service()
+            ts.remove(id)
 
     return redirect(url_for('root'))
 
