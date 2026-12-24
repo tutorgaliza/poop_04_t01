@@ -55,7 +55,7 @@
 
 #dialog-task-card .Task-Card {
   width: min(500px, 85vw);
-  min-height: 300px;
+  min-height: 200px;
 }
 
 /* El origen y destino deben compartir este nombre, se hace en JS */

@@ -1,10 +1,14 @@
 .Task-Card {
   width: 200px;
-  height: 200px;
+  min-height: 150px;
+  max-height: 500px;
+  height: -moz-fit-content;
+  height: fit-content;
   padding: 5px 10px;
   gap: 3px;
   display: flex;
   flex-direction: column;
+  border-radius: 5px;
   background-color: wheat;
   font-size: 0.75rem;
   transition: scale 0.1s ease;
@@ -23,6 +27,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 .Task-Card-Actions-Right, .Task-Card-Actions-Left {
   display: flex;
@@ -91,10 +96,14 @@
   align-items: end;
 }
 .Task-Card-Title, .Task-Card-Content {
+  box-sizing: border-box;
   padding: 5px;
   resize: none;
   width: 100%;
   font-size: 0.75rem;
+}
+.Task-Card-Content {
+  field-sizing: content;
 }
 .Task-Card-Header {
   margin: 0px;

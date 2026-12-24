@@ -109,3 +109,10 @@ dialog.addEventListener('cancel', event => {
   browse(null);
 });
 window.addEventListener('popstate', () => { void syncUrl(); });
+
+// document.addEventListener("DOMContentLoaded", () => {
+//     syncUrl();
+// });
+window.addEventListener("load", () => {
+    syncUrl()
+});

@@ -57,6 +57,10 @@ def run_action_task(id: str, action: str):
     action = action.lower()
     ts = task_service()
     match action:
+        case 'edit-task':
+            # esto permite pasar esa url directamente al navegador sin que haya redirección
+            # de este modo el javascript podrá hacer la animación y abrir la tarea determinada
+            return root()
         case 'update-task':
             params = dict(request.form)
             id = params.get('task-id')
