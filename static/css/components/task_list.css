@@ -1,9 +1,14 @@
-@import 'task_card.css';
+@import "task_card.css";
 .Task-List {
+  position: relative;
   width: 80vw;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  -moz-column-width: 200px;
+       column-width: 200px;
+  -moz-column-gap: 16px;
+       column-gap: 16px;
+}
+.Task-List > .Task-Card {
+  -moz-column-break-inside: avoid;
+       break-inside: avoid;
+  margin-bottom: 16px;
 }/*# sourceMappingURL=task_list.css.map */

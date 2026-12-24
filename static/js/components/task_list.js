@@ -116,3 +116,61 @@ window.addEventListener('popstate', () => { void syncUrl(); });
 window.addEventListener("load", () => {
     syncUrl()
 });
+
+const taskList = document.querySelector(".Task-List");
+const taskCards = taskList.querySelectorAll(":scope > .Task-Card");
+
+const positions = new WeakMap();
+const animations = new WeakMap();
+
+function animatePositions() {
+    taskCards.forEach(taskCard => {
+        const newTask = {
+            x: taskCard.offsetLeft,
+            y: taskCard.offsetTop
+        };
+
+        const olderTask = positions.get(taskCard);
+
+        positions.set(taskCard, newTask);
+
+        if (!olderTask) return;
+
+        let dx = olderTask.x - newTask.x;
+        let dy = olderTask.y - newTask.y;
+
+        if (dx === 0 && dy === 0) return;
+
+        const anim = animations.get(taskCard);
+
+        // Recuperar el desplazamiento de la animación anterior
+        if (anim?.playState === "running") {
+            const transform = getComputedStyle(taskCard).transform;
+
+            if (transform !== "none") {
+                const matriz = new DOMMatrixReadOnly(transform);
+
+                dx += matriz.m41;
+                dy += matriz.m42;
+            }
+        }
+
+        anim?.cancel();
+
+        animations.set(taskCard, taskCard.animate([
+            { transform: `translate(${dx}px, ${dy}px)` },
+            { transform: "translate(0, 0)" }
+        ], {
+            duration: 250,
+            easing: "ease-out"
+        }));
+    });
+}
+
+const observer = new ResizeObserver(animatePositions);
+
+animatePositions();
+
+observer.observe(taskList);
+
+taskCards.forEach(task => observer.observe(task));

@@ -1,10 +1,23 @@
-@import 'task_card.css';
+@import "task_card.css";
+
+// .Task-List {
+//   width: 80vw;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: wrap;
+//   gap: 10px;
+// }
 
 .Task-List {
+  // necesario si quieres animar cada tarjeta por separado, así es el punto de anclaje
+  position: relative;
   width: 80vw;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  column-width: 200px;
+  column-gap: 16px;
+
+  > .Task-Card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
 }

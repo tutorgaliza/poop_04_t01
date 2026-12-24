@@ -1,5 +1,6 @@
 .Task-Card {
-  width: 200px;
+  min-width: 150px;
+  max-width: 250px;
   min-height: 150px;
   max-height: 500px;
   height: fit-content;
