@@ -16,9 +16,9 @@
           <span>{{ task.completed.strftime("%d-%m-%y") }}</span>
           <span>{{ task.completed.strftime("%H:%M:%S") }}</span>
         </div>
-        <button class="Task-Card-Actions-Complete" type="submit" name="action" value="resume-task">✔</button>
+        <button class="Task-Card-Actions-Resume" type="submit" name="action" value="resume-task">✔</button>
       {% else %}
-          <button class="Task-Card-Actions-Pending" type="submit" name="action" value="complete-task">◷</button>
+          <button class="Task-Card-Actions-Complete" type="submit" name="action" value="complete-task">◷</button>
       {% endif %}
     </div>
   </div>

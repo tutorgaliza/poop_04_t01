@@ -1,5 +1,27 @@
+// Theme
+:root {
+    --bg-page-color: lightblue;
+    --backdrop-color: rgba(0, 0, 0, 0.6);
+
+    --primary-color: wheat;
+    --primary-color-hover: gold;
+    --primary-color-border: goldenrod;
+    
+    --secondary-color: brown;
+
+    --remove-color: salmon;
+    --remove-color-hover: red;
+
+    --complete-color: teal;
+    --complete-color-hover: blueviolet;
+
+    --resume-color: green;
+    --resume-color-hover: blueviolet;
+}
+
 body {
-  background-color: lightblue;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page-color);
   display: flex;
   flex-direction: column;
   align-items: center;

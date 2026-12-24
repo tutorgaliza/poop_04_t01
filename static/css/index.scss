@@ -1,5 +1,7 @@
+@import 'components/task_list.css';
+
 #page-title {
-  color: brown;
+  color: var(--secondary-color);
 }
 
 #form-add-task {
@@ -27,9 +29,9 @@
   &-create {
     height: 40px;
     padding: 5px;
-    background-color: wheat;
+    background-color: var(--primary-color);
     border-style: solid;
-    border-color: goldenrod;
+    border-color: var(--primary-color-border);
     border-width: 2px;
     border-radius: 50%;
     font-size: 1rem;
@@ -37,7 +39,7 @@
   }
 
   &-create:hover {
-    background-color: gold;
+    background-color: var(--primary-color-hover);
     scale: 1.1;
     cursor: pointer;
   }
@@ -45,7 +47,7 @@
 
 // el fondo del diálogo
 #dialog-task-card::backdrop {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--backdrop-color);
 }
 
 // el tamaño máximo del diálogo

@@ -10,7 +10,7 @@
   flex-direction: column;
 
   border-radius: 5px;
-  background-color: wheat;
+  background-color: var(--primary-color);
   font-size: 0.75rem;
 
   transition: scale 0.1s ease;
@@ -22,7 +22,7 @@
   &:hover {
     scale: 1.05;
     cursor: pointer;
-    background-color: gold;
+    background-color: var(--primary-color-hover);
   }
 
   &-Actions {
@@ -32,10 +32,16 @@
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
-    // border: solid 1px red;
 
-    &-Right, &-Left {
+    &-Right, &-Left, &-Center {
       display: flex;
+    }
+
+    &-Center {
+      color: var(--secondary-color);
+      flex: 1;
+      justify-content: center;
+      font-weight: bold;
     }
 
     &-Right {
@@ -43,7 +49,7 @@
       align-items: end;
     }
 
-    &-Save, &-Close, &-Remove, &-Complete, &-Pending {
+    &-Save, &-Close, &-Remove, &-Complete, &-Resume {
       padding: 4px;
       border-radius: 100%;
       background-color: transparent;
@@ -55,7 +61,7 @@
       border-radius: 5px;
     }
 
-    &-Remove, &-Complete, &-Pending {
+    &-Remove, &-Complete, &-Resume {
       margin: 0px;
       padding: 2px;
       border-radius: 3px;
@@ -64,18 +70,18 @@
     }
 
     &-Remove {
-      color: salmon;
+      color: var(--remove-color);
     }
 
-    &-Pending {
-      color: teal;
+    &-Resume {
+      color: var(--resume-color);
     }
 
-    &-Completed {
-      color: lightgreen;
+    &-Complete {
+      color: var(--complete-color);
     }
 
-    &-Save:hover,  &-Close:hover, &-Remove:hover,  &-Complete:hover, &-Pending:hover {
+    &-Save:hover,  &-Close:hover, &-Remove:hover,  &-Complete:hover, &-Resume:hover {
       // scale: 1.15;
       scale: 0.85;
       cursor: pointer;
@@ -85,24 +91,18 @@
       background-color: transparent;
     }
 
-    // &-Close:hover {
-    //   background-color: lightblue;
-    // }
-
     &-Remove:hover {
-      color: red;
-      background-color: transparent;
+      color: var(--remove-color-hover);
     }
 
-    &-Completed:hover {
-      color: green;
-      background-color: transparent;
+    &-Resume:hover {
+      color: var(--resume-color-hover);
     }
 
-    &-Pending:hover {
-      color: blueviolet;
-      background-color: transparent;
+    &-Complete:hover {
+      color: var(--complete-color-hover);
     }
+
   }
 
   &-Created, &-Modified, &-Completed {
@@ -123,7 +123,7 @@
   }
 
   &-Title, &-Content {
-     box-sizing: border-box;
+    box-sizing: border-box;
     padding: 5px;
     resize: none;
     width: 100%;

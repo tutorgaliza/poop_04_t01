@@ -2,7 +2,6 @@
 {% from 'components/task_list.html' import show_task_list %}
 {% block head %}
   <link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
-  <link rel="stylesheet" href="{{url_for('static', filename= 'css/components/task_list.css')}}"></link>
   <script defer src="{{ url_for('static', filename='js/components/task_list.js') }}"></script>
   <title>Mi Aplicación To-Do</title>
 {% endblock %}
