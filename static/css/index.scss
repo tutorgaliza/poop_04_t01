@@ -43,4 +43,37 @@
   }
 }
 
+// el fondo del diálogo
+#dialog-task-card::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
 
+// el tamaño máximo del diálogo
+#dialog-task-card {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: visible;
+}
+
+
+#dialog-task-card .Task-Card {
+    width: min(500px, 85vw);
+    min-height: 300px;
+}
+
+
+/* El origen y destino deben compartir este nombre, se hace en JS */
+::view-transition-group(current-task) {
+    animation-duration: 250ms;
+    animation-timing-function: ease-in-out;
+    // animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
+// Animación del resto de la página, básicamente del backdrop
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}

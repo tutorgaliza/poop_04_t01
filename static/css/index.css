@@ -38,4 +38,33 @@
   background-color: gold;
   scale: 1.1;
   cursor: pointer;
+}
+
+#dialog-task-card::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+#dialog-task-card {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: visible;
+}
+
+#dialog-task-card .Task-Card {
+  width: min(500px, 85vw);
+  min-height: 300px;
+}
+
+/* El origen y destino deben compartir este nombre, se hace en JS */
+::view-transition-group(current-task) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
 }/*# sourceMappingURL=index.css.map */

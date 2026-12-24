@@ -12,6 +12,10 @@
 
   transition: scale 0.1s ease;
 
+  &.Hide-Source {
+    visibility: hidden;
+  }
+
   &:hover {
     scale: 1.05;
     cursor: pointer;

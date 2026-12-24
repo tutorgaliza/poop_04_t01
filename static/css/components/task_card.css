@@ -9,6 +9,9 @@
   font-size: 0.75rem;
   transition: scale 0.1s ease;
 }
+.Task-Card.Hide-Source {
+  visibility: hidden;
+}
 .Task-Card:hover {
   scale: 1.05;
   cursor: pointer;

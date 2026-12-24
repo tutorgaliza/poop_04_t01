@@ -22,15 +22,15 @@ def root():
                 return add_task()
             # case 'remove-task':
             #     id = params.get('task-id')
-                # url_for recibe el nombre de la función asociada a la ruta
-                # se le pueden pasar los parametros y el exceso se convierten
-                # a argumentos en la querystring de la url
-                # la contra de usar el redirect que hace otra petición http
-                # a favor que cambia la url y el contexto
-                # return redirect(url_for('remove_task', id=id))
+            # url_for recibe el nombre de la función asociada a la ruta
+            # se le pueden pasar los parametros y el exceso se convierten
+            # a argumentos en la querystring de la url
+            # la contra de usar el redirect que hace otra petición http
+            # a favor que cambia la url y el contexto
+            # return redirect(url_for('remove_task', id=id))
 
-                # escojo esta opción porque al final se vuelve a la página principal otra vez
-                # return remove_task(id)
+            # escojo esta opción porque al final se vuelve a la página principal otra vez
+            # return remove_task(id)
             case _:
                 id = params.get('task-id')
                 return run_action_task(id, params.get('action'))
@@ -63,7 +63,11 @@ def run_action_task(id: str, action: str):
             title = params.get('task-title') or ''
             content = params.get('task-content') or ''
             completed = params.get('task-completed')
-            completed = datetime.fromisoformat(completed) if completed else None
+            completed = (
+                datetime.fromisoformat(completed)
+                if completed is not None and completed.lower() != 'none'
+                else None
+            )
             ts.update(id=id, title=title, content=content, completed=completed)
         case 'complete-task' | 'resume-task':
             task = ts.get(id)

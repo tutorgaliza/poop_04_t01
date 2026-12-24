@@ -1,0 +1,111 @@
+'use strict';
+
+
+const dialog = document.getElementById('dialog-task-card');
+const base = '/edit-task';
+
+let activeId = null;
+let inTransition = false;
+
+function getTaskCardElement(id) {
+  return document.querySelector(`.Task-Card[data-task-id="${CSS.escape(String(id))}"]`);
+}
+function getIdFromUrl() {
+  const match = location.pathname.match(/^\/edit-task\/(\w+)\/?$/);
+  return match ? match[1] : null;
+}
+
+async function beginTransition(actualizar) {
+    const transition = document.startViewTransition(actualizar);
+
+    try {
+        await transition.ready;
+        console.log("Transición iniciada correctamente");
+    } catch (error) {
+        console.error("Error en la transición:", error);
+    }
+
+    await transition.finished;
+}
+
+
+async function open(id, animate = true) {
+  if (inTransition || activeId !== null) return;
+  // if (enTransicion || idActivo !== null || !rellenar(id)) return;
+  const origen = getTaskCardElement(id);
+  if (!origen) return;
+  const copia = origen.cloneNode(true)
+  // dialogo.showModal();
+  inTransition = true;
+  origen.style.viewTransitionName = 'current-task';
+  const update = () => {
+    origen.style.viewTransitionName = '';
+    origen.classList.add('Hide-Source');
+    copia.style.viewTransitionName = 'current-task';
+    dialog.replaceChildren(copia);
+    dialog.showModal();
+    activeId = id;
+    dialog.querySelector('.Task-Card-Content').focus({preventScroll: true})
+    // botonCerrar.focus({ preventScroll: true });
+  };
+  if (animate) await beginTransition(update);
+  else update();
+  // El nombre se retira al terminar para no crear duplicados.
+  dialog.style.viewTransitionName = '';
+  inTransition = false;
+}
+async function close(animate = true) {
+  if (inTransition || activeId === null) return;
+  inTransition = true;
+  // simulamos el click en el icono save, así no tenemos
+  // que crear un fetch para simular el post al sevidor, que ya está hecho en el html
+  const dialogTaskCard = dialog.querySelector(".Task-Card");
+  const sourceTaskCard = getTaskCardElement(activeId);
+  dialogTaskCard.style.viewTransitionName = 'current-task';
+  const updateTask = dialog.querySelector(".Task-Card-Actions-Save");
+  const update = () => {
+    dialog.close();
+    dialogTaskCard.style.viewTransitionName = '';
+    sourceTaskCard.classList.remove('Hide-Source');
+
+    sourceTaskCard.style.viewTransitionName = 'current-task';
+    activeId = null;
+    sourceTaskCard.focus({ preventScroll: true });
+  };
+  if (animate) await beginTransition(update);
+  else update();
+  sourceTaskCard.style.viewTransitionName = '';
+  inTransition = false;
+  updateTask.click();
+}
+async function syncUrl(animar = true) {
+  const id = getIdFromUrl();
+  if (id === activeId) return;
+  if (activeId !== null) await close(animar);
+  if (id !== null) await open(id, animar);
+}
+function browse(id) {
+  if (inTransition || activeId === id) return;
+  history.pushState({ nota: id }, '', id === null ? '/' : `${base}/${id}`);
+  void syncUrl();
+}
+
+document.querySelectorAll('.Task-Card').forEach(nota => {
+  nota.addEventListener('click', () => browse(nota.dataset.taskId));
+});
+
+// Detecta un clic realmente fuera del rectángulo del diálogo.
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  // aquí vas a cerrar el diálogo pues haces click fuera de diálogo
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+    browse(null);
+  }
+});
+// Evita que Escape cierre el diálogo antes de la animación inversa.
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  browse(null);
+});
+window.addEventListener('popstate', () => { void syncUrl(); });

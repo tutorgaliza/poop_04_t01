@@ -1,5 +1,5 @@
 {% macro show_task_card(task) %}
-<form action="{{url_for('root')}}" method="POST" class="Task-Card">
+<form action="{{url_for('root')}}" method="POST" class="Task-Card" data-task-id="{{task.id}}">
   <div class="Task-Card-Actions">
     <div class="Task-Card-Actions-Left">
       <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task">💾</button>
