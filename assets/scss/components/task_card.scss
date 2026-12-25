@@ -1,7 +1,7 @@
 .Task-Card {
   width: 16rem;
   // max-width: 300px;
-  min-height: 200px;
+  min-height: 150px;
   max-height: 75vh;
   height: fit-content;
   padding: 5px 10px;
@@ -30,22 +30,28 @@
     background-color: var(--primary-color-hover);
   }
 
+  &:hover &-Actions {
+    visibility: visible;
+  }
+
   &-Actions {
     margin: 0px;
-    padding: 0px;
+    padding: 0px 7px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
 
-    &-Right, &-Left, &-Center {
+    &-Right,
+    &-Left,
+    &-Center {
       display: flex;
     }
 
-    &-Center {
+    &-Left {
       color: var(--secondary-color);
       flex: 1;
-      justify-content: center;
+      // justify-content: center;
       font-weight: bold;
     }
 
@@ -54,7 +60,11 @@
       align-items: end;
     }
 
-    &-Save, &-Close, &-Remove, &-Complete, &-Resume {
+    &-Save,
+    &-Close,
+    &-Remove,
+    &-Complete,
+    &-Resume {
       padding: 4px;
       border-radius: 100%;
       background-color: transparent;
@@ -67,7 +77,9 @@
       border-radius: 5px;
     }
 
-    &-Remove, &-Complete, &-Resume {
+    &-Remove,
+    &-Complete,
+    &-Resume {
       margin: 0px;
       padding: 2px;
       border-radius: 3px;
@@ -87,7 +99,11 @@
       color: var(--complete-color);
     }
 
-    &-Save:hover,  &-Close:hover, &-Remove:hover,  &-Complete:hover, &-Resume:hover {
+    &-Save:hover,
+    &-Close:hover,
+    &-Remove:hover,
+    &-Complete:hover,
+    &-Resume:hover {
       // scale: 1.15;
       scale: 0.85;
       cursor: pointer;
@@ -108,10 +124,16 @@
     &-Complete:hover {
       color: var(--complete-color-hover);
     }
-
   }
 
-  &-Created, &-Modified, &-Completed {
+  &-Actions-Right:has(&-Completed) {
+    flex-direction: row;
+    gap: 7px;
+  }
+
+  &-Created,
+  &-Modified,
+  &-Completed {
     margin: 0px;
     padding: 0px;
     display: flex;
@@ -119,23 +141,35 @@
     font-size: 0.75rem;
   }
 
-  &-Completed {
-    flex-direction: row;
-    gap: 2px;
+  &-Created {
+    position: absolute;
+    left: 0;
   }
 
-  &-Modified, &-Completed {
+  &-Modified,
+  &-Completed {
     align-items: end;
   }
 
-  &-Title, &-Content {
+  &-Modified {
+    position: absolute;
+    right: 0;
+  }
+
+  &-Title,
+  &-Content {
     box-sizing: border-box;
     padding: 5px;
     resize: none;
     width: 100%;
     font-size: 1.1rem;
+    background-color: var(--secondary-color-bg);
   }
 
+  &:has(&-Completed) &-Title,
+  &:has(&-Completed) &-Content {
+    background-color: var(--tertiary-color-bg);
+  }
 
   &-Content {
     // se ajusta al contenido en un texarea sin mirar las filas
@@ -158,17 +192,27 @@
     // min-width: 0;
   }
 
-
   &-Footer {
     margin: 0px;
     padding: 0px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    position: relative;
 
     .Task-Card-Actions {
+      max-width: 16rem;
+      z-index: 1;
       flex: 1;
-      display: flex;
-      justify-content: center;
+      // display: flex;
+      // float: left;
+      // position: absolute;
+      // margin-top: 5px;
+      // margin: 0 -4rem 0 -3rem;
+      padding: 5px 5px;
+      justify-content: space-between;
+      background-color: var(--bg-actions-color);
+      visibility: hidden;
+      border-radius: 20px;
     }
   }
 }

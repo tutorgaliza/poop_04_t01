@@ -3,12 +3,11 @@
   position: relative;
   width: 80vw;
   column-width: 16rem;
-  border: solid red 1p;
-  column-gap: 10px;
+  column-gap: 12px;
 }
 .Task-List > .Task-Card {
   break-inside: avoid;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 /*# sourceMappingURL=task_list.css.map */

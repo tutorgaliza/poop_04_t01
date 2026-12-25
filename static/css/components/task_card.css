@@ -1,6 +1,6 @@
 .Task-Card {
   width: 16rem;
-  min-height: 200px;
+  min-height: 150px;
   max-height: 75vh;
   height: fit-content;
   padding: 5px 10px;
@@ -23,9 +23,12 @@
   cursor: pointer;
   background-color: var(--primary-color-hover);
 }
+.Task-Card:hover .Task-Card-Actions {
+  visibility: visible;
+}
 .Task-Card-Actions {
   margin: 0px;
-  padding: 0px;
+  padding: 0px 7px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -34,10 +37,9 @@
 .Task-Card-Actions-Right, .Task-Card-Actions-Left, .Task-Card-Actions-Center {
   display: flex;
 }
-.Task-Card-Actions-Center {
+.Task-Card-Actions-Left {
   color: var(--secondary-color);
   flex: 1;
-  justify-content: center;
   font-weight: bold;
 }
 .Task-Card-Actions-Right {
@@ -87,6 +89,10 @@
 .Task-Card-Actions-Complete:hover {
   color: var(--complete-color-hover);
 }
+.Task-Card-Actions-Right:has(.Task-Card-Completed) {
+  flex-direction: row;
+  gap: 7px;
+}
 .Task-Card-Created, .Task-Card-Modified, .Task-Card-Completed {
   margin: 0px;
   padding: 0px;
@@ -94,12 +100,16 @@
   flex-direction: column;
   font-size: 0.75rem;
 }
-.Task-Card-Completed {
-  flex-direction: row;
-  gap: 2px;
+.Task-Card-Created {
+  position: absolute;
+  left: 0;
 }
 .Task-Card-Modified, .Task-Card-Completed {
   align-items: end;
+}
+.Task-Card-Modified {
+  position: absolute;
+  right: 0;
 }
 .Task-Card-Title, .Task-Card-Content {
   box-sizing: border-box;
@@ -107,6 +117,10 @@
   resize: none;
   width: 100%;
   font-size: 1.1rem;
+  background-color: var(--secondary-color-bg);
+}
+.Task-Card:has(.Task-Card-Completed) .Task-Card-Title, .Task-Card:has(.Task-Card-Completed) .Task-Card-Content {
+  background-color: var(--tertiary-color-bg);
 }
 .Task-Card-Content {
   field-sizing: content;
@@ -126,12 +140,18 @@
   margin: 0px;
   padding: 0px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  position: relative;
 }
 .Task-Card-Footer .Task-Card-Actions {
+  max-width: 16rem;
+  z-index: 1;
   flex: 1;
-  display: flex;
-  justify-content: center;
+  padding: 5px 5px;
+  justify-content: space-between;
+  background-color: var(--bg-actions-color);
+  visibility: hidden;
+  border-radius: 20px;
 }
 
 /*# sourceMappingURL=task_card.css.map */

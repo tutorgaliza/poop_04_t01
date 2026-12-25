@@ -1,11 +1,16 @@
 :root {
   --bg-page-color: lightblue;
+  --bg-actions-color: rgba(255, 255, 255, 0.7);
   --backdrop-color: rgba(0, 0, 0, 0.6);
-  --completed-task-color: lightgreen;
+  --backdrop-color-hover: rgba(0, 0, 0, 0.3);
+  --completed-task-color: var(--tertiary-color);
   --primary-color: wheat;
   --primary-color-hover: gold;
   --primary-color-border: goldenrod;
   --secondary-color: brown;
+  --secondary-color-bg:rgb(247, 233, 213);
+  --tertiary-color: lightgreen;
+  --tertiary-color-bg: rgb(201, 245, 201);
   --remove-color: salmon;
   --remove-color-hover: red;
   --complete-color: teal;

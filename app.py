@@ -100,4 +100,4 @@ if __name__ == '__main__':
 
     # ejecutamos la aplicación y el servidor web
     # por defecto es http://localhost:5000
-    app.run()
+    app.run(debug=True)

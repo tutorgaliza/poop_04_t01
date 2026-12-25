@@ -2,12 +2,10 @@
 <form action="{{url_for('root')}}" method="POST" class="Task-Card" data-task-id="{{task.id}}">
   <div class="Task-Card-Actions">
     <div class="Task-Card-Actions-Left">
-      <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task">💾</button>
-      <button class="Task-Card-Actions-Close" type="submit" name="action" value="restore-task">❌</button>
-    </div>
-    <div class="Task-Card-Actions-Center">
+      <input type="hidden" name="task-id" value="{{task.id}}">
       {{task.id}}
     </div>
+    
     <div class="Task-Card-Actions-Right">
       <input type="hidden" name='task-completed' value="{{task.completed}}">
       <!--<input type="checkbox" class="Task-Card-Actions-Complete" {{ 'checked' if task.completed else '' }}>-->
@@ -35,8 +33,13 @@
       <span>{{ task.created.strftime("%H:%M:%S") }}</span>
     </div>
     <div class="Task-Card-Actions">
-        <input type="hidden" name="task-id" value="{{task.id}}">
+      <div class="Task-Card-Actions-Left">
+        <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task">💾</button>
+        <button class="Task-Card-Actions-Close" type="submit" name="action" value="restore-task">❌</button>
+      </div>
+      <div class="Task-Card-Actions-Right">
         <button class="Task-Card-Actions-Remove" type="submit" name="action" value="remove-task">🗑</button>
+      </div>
     </div>
     <div class="Task-Card-Modified">
       <span>Last Modified</span>
