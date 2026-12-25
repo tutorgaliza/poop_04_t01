@@ -15,7 +15,6 @@
   justify-content: center;
   align-items: center;
   gap: 5px;
-  height: -moz-fit-content;
   height: fit-content;
 }
 #form-add-task-title {
@@ -25,7 +24,7 @@
   resize: none;
 }
 #form-add-task-create {
-  height: 40px;
+  height: 35px;
   padding: 5px;
   background-color: var(--primary-color);
   border-style: solid;
@@ -68,4 +67,6 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 250ms;
-}/*# sourceMappingURL=index.css.map */
+}
+
+/*# sourceMappingURL=index.css.map */

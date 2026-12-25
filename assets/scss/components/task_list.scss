@@ -13,11 +13,12 @@
   // necesario si quieres animar cada tarjeta por separado, así es el punto de anclaje
   position: relative;
   width: 80vw;
-  column-width: 200px;
-  column-gap: 16px;
+  column-width: 16rem;
+  border: solid red 1p;
+  column-gap: 10px;
 
   > .Task-Card {
     break-inside: avoid;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
 }

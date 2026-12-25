@@ -1,8 +1,8 @@
 .Task-Card {
-  min-width: 150px;
-  max-width: 250px;
-  min-height: 150px;
-  max-height: 500px;
+  width: 16rem;
+  // max-width: 300px;
+  min-height: 200px;
+  max-height: 75vh;
   height: fit-content;
   padding: 5px 10px;
   gap: 3px;
@@ -12,9 +12,13 @@
 
   border-radius: 5px;
   background-color: var(--primary-color);
-  font-size: 0.75rem;
+  font-size: 1rem;
 
   transition: scale 0.1s ease;
+
+  &:has(.Task-Card-Actions-Resume) {
+    background-color: var(--completed-task-color);
+  }
 
   &.Hide-Source {
     visibility: hidden;
@@ -56,6 +60,7 @@
       background-color: transparent;
       border-style: none;
       transition: scale 0.1s ease;
+      font-size: 1.2rem;
     }
 
     &-Save {
@@ -66,8 +71,8 @@
       margin: 0px;
       padding: 2px;
       border-radius: 3px;
-      font-size: 1.2rem;
       font-weight: bold;
+      font-size: 1.6rem;
     }
 
     &-Remove {
@@ -111,7 +116,7 @@
     padding: 0px;
     display: flex;
     flex-direction: column;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
   }
 
   &-Completed {
@@ -128,7 +133,7 @@
     padding: 5px;
     resize: none;
     width: 100%;
-    font-size: 0.75rem;
+    font-size: 1.1rem;
   }
 
 

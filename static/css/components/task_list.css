@@ -2,13 +2,13 @@
 .Task-List {
   position: relative;
   width: 80vw;
-  -moz-column-width: 200px;
-       column-width: 200px;
-  -moz-column-gap: 16px;
-       column-gap: 16px;
+  column-width: 16rem;
+  border: solid red 1p;
+  column-gap: 10px;
 }
 .Task-List > .Task-Card {
-  -moz-column-break-inside: avoid;
-       break-inside: avoid;
-  margin-bottom: 16px;
-}/*# sourceMappingURL=task_list.css.map */
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+/*# sourceMappingURL=task_list.css.map */
