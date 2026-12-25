@@ -1,8 +1,8 @@
-from datetime import datetime, UTC
-from flask import Flask, render_template, request, redirect, url_for
-from flask_scss import Scss
+from datetime import UTC, datetime
+
+from flask import Flask, redirect, render_template, request, url_for
+
 from core.startup.app_startup import task_service
-from core.config.app_config import app_config
 
 # Crear la aplicación, pasándole el nombre de módulo, que es app
 # flash lo usará para importar este módulo al crear la aplicación flask
@@ -100,4 +100,4 @@ if __name__ == '__main__':
 
     # ejecutamos la aplicación y el servidor web
     # por defecto es http://localhost:5000
-    app.run(debug=True)
+    app.run()
