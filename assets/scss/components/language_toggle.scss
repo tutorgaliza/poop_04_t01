@@ -26,26 +26,15 @@
             border-radius: 50%;
             transition: transform 0.3s ease;
 
-            // Bandera de España
-            background: linear-gradient(
-                to bottom,
-                #AA151B 25%,
-                #F1BF00 25% 75%,
-                #AA151B 75%
-            );
+
+            background: var(--language-toggle-first-bg)
         }
     }
 
     input:checked + .slider::before {
         transform: translateX(40px);
 
-        // Bandera de Galicia
-        background: linear-gradient(
-            to top right,
-            white 40%,
-            #0099DD 40% 60%,
-            white 60%
-        );
+        background: var(--language-toggle-second-bg)
     }
 
     input:focus-visible + .slider {
