@@ -30,6 +30,12 @@
     background-color: var(--primary-color-hover);
   }
 
+  &:hover .Task-Card-Actions-Resume, &:hover .Task-Card-Actions-Complete {
+    background-color: var(--primary-color);
+    // background-color: var(--bg-actions-color-alternative);
+    border: solid 1px var(--primary-color-border);
+  }
+
   &:hover &-Actions {
     visibility: visible;
   }

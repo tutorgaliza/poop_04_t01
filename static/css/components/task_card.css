@@ -23,6 +23,10 @@
   cursor: pointer;
   background-color: var(--primary-color-hover);
 }
+.Task-Card:hover .Task-Card-Actions-Resume, .Task-Card:hover .Task-Card-Actions-Complete {
+  background-color: var(--primary-color);
+  border: solid 1px var(--primary-color-border);
+}
 .Task-Card:hover .Task-Card-Actions {
   visibility: visible;
 }
