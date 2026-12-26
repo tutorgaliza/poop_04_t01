@@ -1,0 +1,11 @@
+{% macro show_language_toggle(first='ES', second='GL', default_first=True) %}
+<label class="Language-Toggle">
+    <span>{{first}}</span>
+
+    <input type="checkbox" {{'' if default_first else checked}}>
+
+    <span class="slider"></span>
+
+    <span>{{second}}</span>
+</label>
+{% endmacro %}

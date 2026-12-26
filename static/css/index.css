@@ -1,4 +1,5 @@
 @import 'components/task_list.css';
+@import 'components/language_toggle.css';
 #page-title {
   color: var(--secondary-color);
 }

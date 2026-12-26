@@ -5,7 +5,7 @@
   --backdrop-color: rgba(0, 0, 0, 0.6);
   --backdrop-color-hover: rgba(0, 0, 0, 0.3);
   --completed-task-color: var(--tertiary-color);
-  --primary-color: wheat;
+  --primary-color-bg: wheat;
   --primary-color-hover: gold;
   --primary-color-border: goldenrod;
   --secondary-color: brown;

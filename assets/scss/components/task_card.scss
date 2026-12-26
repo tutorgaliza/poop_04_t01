@@ -11,7 +11,7 @@
   flex-direction: column;
 
   border-radius: 5px;
-  background-color: var(--primary-color);
+  background-color: var(--primary-color-bg);
   font-size: 1rem;
 
   transition: scale 0.1s ease;
@@ -31,9 +31,9 @@
   }
 
   &:hover .Task-Card-Actions-Resume, &:hover .Task-Card-Actions-Complete {
-    background-color: var(--primary-color);
+    // background-color: var(--primary-color);
     // background-color: var(--bg-actions-color-alternative);
-    border: solid 1px var(--primary-color-border);
+    // border: solid 1px var(--primary-color-border);
   }
 
   &:hover &-Actions {
@@ -68,15 +68,23 @@
 
     &-Save,
     &-Close,
-    &-Remove,
-    &-Complete,
-    &-Resume {
+    &-Remove {
       padding: 4px;
       border-radius: 100%;
       background-color: transparent;
-      border-style: none;
+      border-style: solid;
+      border-color: transparent;
       transition: scale 0.1s ease;
       font-size: 1.2rem;
+    }
+
+    &-Complete {
+       border: solid 1px var(--primary-color-border);
+      background-color: var(--tertiary-color-bg);
+    }
+    &-Resume {
+      border: solid 1px var(--primary-color-border);
+      background-color: var(--primary-color-bg);
     }
 
     &-Save {

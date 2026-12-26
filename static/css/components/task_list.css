@@ -1,7 +1,7 @@
 @import "task_card.css";
 .Task-List {
   position: relative;
-  width: 80vw;
+  width: 70vw;
   column-width: 16rem;
   column-gap: 12px;
 }

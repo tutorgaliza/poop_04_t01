@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% from 'components/task_list.html' import show_task_list %}
+{% from 'components/language_toggle.html' import show_language_toggle %}
 {% block head %}
   <link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
   <script defer src="{{ url_for('static', filename='js/components/task_list.js') }}"></script>
@@ -7,6 +8,7 @@
 {% endblock %}
 
 {% block body %}
+  {{show_language_toggle()}}
   <h1 id="page-title">Mi Aplicación To-Do</h1>
   <form action="{{url_for('root')}}" id="form-add-task" method="POST">
     <div id="form-add-task-wrap">

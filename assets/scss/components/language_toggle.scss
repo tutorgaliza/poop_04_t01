@@ -1,0 +1,55 @@
+.Language-Toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+
+    input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .slider {
+        position: relative;
+        width: 80px;
+        height: 40px;
+        border-radius: 20px;
+        background-color: #87919f;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+
+            // Bandera de España
+            background: linear-gradient(
+                to bottom,
+                #AA151B 25%,
+                #F1BF00 25% 75%,
+                #AA151B 75%
+            );
+        }
+    }
+
+    input:checked + .slider::before {
+        transform: translateX(40px);
+
+        // Bandera de Galicia
+        background: linear-gradient(
+            to top right,
+            white 40%,
+            #0099DD 40% 60%,
+            white 60%
+        );
+    }
+
+    input:focus-visible + .slider {
+        outline: 2px solid dodgerblue;
+        outline-offset: 4px;
+    }
+}
