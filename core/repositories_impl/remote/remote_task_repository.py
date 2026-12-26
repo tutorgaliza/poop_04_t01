@@ -1,8 +1,12 @@
 from datetime import datetime
 
-from ...data.datasources.task_datasource import TaskDatasource, TaskDto
+from ...data.datasources.task_datasource import (
+    TaskDatasource,
+    TaskDto,
+    TaskFieldDatasource,
+)
 from ...entities.task import Task
-from ...repositories.task_repository import TaskRepository
+from ...repositories.task_repository import TaskRepository, TaskFieldRepository
 
 
 class RemoteTaskRepository(TaskRepository):
@@ -15,7 +19,10 @@ class RemoteTaskRepository(TaskRepository):
         content: str = '',
         completed: datetime | None = None,
     ) -> Task | None:
-        task = self._datasource.insert(title=title, content=content, completed=completed)
+        super().add(title=title, content=content, completed=completed)
+        task = self._datasource.insert(
+            title=title, content=content, completed=completed
+        )
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)
 
@@ -26,22 +33,57 @@ class RemoteTaskRepository(TaskRepository):
         content: str = '',
         completed: datetime | None = None,
     ) -> Task | None:
-        task = self._datasource.update(id=id,title=title, content=content, completed=completed)
+        super().update(id=id, title=title, content=content, completed=completed)
+        task = self._datasource.update(
+            id=id, title=title, content=content, completed=completed
+        )
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)
 
     def remove(self, id: str) -> Task | None:
+        super().remove(id=id)
         task = self._datasource.delete(id)
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)
 
-    def list_all(self) -> list[Task]:
-        return [Task(**task.to_dict()) for task in self._datasource.select_all()]
+    def get_all(
+        self,
+        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        asc: bool = False,
+    ) -> tuple[Task]:
+        super().get_all(sortedBy=sortedBy, asc=asc)
+        return tuple(
+            Task(**task.to_dict())
+            for task in self._datasource.select_all(
+                sortedBy=TaskFieldDatasource(sortedBy), asc=asc
+            )
+        )
 
-    def get(self, id: str) -> Task | None:
-        task = self._datasource.select(id)
+    def get(
+        self,
+        id: str,
+        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        asc: bool = False,
+    ) -> Task | None:
+        super().get(id=id, sortedBy=sortedBy, asc=asc)
+        task = self._datasource.select(
+            id=id, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
+        )
         if task is not None:
             return RemoteTaskRepository.task_from_dto(task)
+
+    def get_many(
+        self,
+        ids: str | tuple[str],
+        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        asc: bool = False,
+    ) -> tuple[Task] | None:
+        super().get_many(ids=ids, sortedBy=sortedBy, asc=asc)
+        tasks = self._datasource.select_many(
+            ids=ids, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
+        )
+        if tasks:
+            return tuple(RemoteTaskRepository.task_from_dto(task) for task in tasks)
 
     @staticmethod
     def task_from_dto(task: TaskDto) -> Task:

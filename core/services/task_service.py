@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from core.repositories.task_repository import Task, TaskRepository
+from core.repositories.task_repository import Task, TaskRepository, TaskFieldRepository
 
 
 class TaskService:
@@ -22,13 +22,32 @@ class TaskService:
         content: str = '',
         completed: datetime | None = None,
     ) -> Task | None:
-        return self._repo.update(id=id, title=title, content=content, completed=completed)
+        return self._repo.update(
+            id=id, title=title, content=content, completed=completed
+        )
 
     def remove(self, id: str) -> Task | None:
         return self._repo.remove(id=id)
 
-    def list_all(self) -> list[Task]:
-        return self._repo.list_all()
+    def get_all(
+        self,
+        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        asc: bool = False,
+    ) -> list[Task]:
+        return self._repo.get_all(sortedBy=sortedBy, asc=asc)
 
-    def get(self, id: str) -> Task | None:
-        return self._repo.get(id)
+    def get(
+        self,
+        id: str,
+        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        asc: bool = False,
+    ) -> Task | None:
+        return self._repo.get(id=id, sortedBy=sortedBy, asc=asc)
+
+    def get_many(
+        self,
+        ids: str | tuple[str],
+        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        asc: bool = False,
+    ) -> tuple[Task] | None:
+        return self._repo.get_many(ids=ids, sortedBy=sortedBy, asc=asc)

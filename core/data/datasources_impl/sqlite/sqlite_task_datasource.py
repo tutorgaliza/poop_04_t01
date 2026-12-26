@@ -1,11 +1,12 @@
-from sqlite3 import Connection, Row, Cursor, Error
+from sqlite3 import Connection, Row
 import secrets
 from datetime import datetime, UTC
 
-from ...datasources.task_datasource import TaskDatasource
+from ...datasources.task_datasource import TaskDatasource, TaskFieldDatasource
 from ...dtos.task_dto import TaskDto
 
 
+# en consultas se pueden utilizar ? pasa sustituir valores pero no nombres de columna o tablas
 class SqliteTaskDatasource(TaskDatasource):
     table_name = 'tasks'
 
@@ -17,6 +18,7 @@ class SqliteTaskDatasource(TaskDatasource):
         self._client.row_factory = Row
 
     def create_table(self, overwrite: bool = False):
+        super().create_table(overwrite=overwrite)
         # como usamos autocommit a False, usar with conlleva varias ventajas
         # primero hace autocommit al final de las sentencias, todo va en la misma transacción
         # si hay un error hace un rollback de la transacción, por tanto menos código
@@ -25,8 +27,9 @@ class SqliteTaskDatasource(TaskDatasource):
                 self._client.execute(
                     f'DROP TABLE IF EXISTS {SqliteTaskDatasource.table_name}'
                 )
-            self._client.execute(f"""
-                CREATE TABLE IF NOT EXISTS {SqliteTaskDatasource.table_name} (
+            self._client.execute(
+                f"""
+                    CREATE TABLE IF NOT EXISTS {SqliteTaskDatasource.table_name} (
                     id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
                     content TEXT NOT NULL,
@@ -34,7 +37,8 @@ class SqliteTaskDatasource(TaskDatasource):
                     created TEXT NOT NULL,
                     modified TEXT NOT NULL
                 )
-            """)
+            """,
+            )
 
     def insert(
         self,
@@ -52,6 +56,14 @@ class SqliteTaskDatasource(TaskDatasource):
             created = now
         if not modified:
             modified = now
+        super().insert(
+            id=id,
+            title=title,
+            content=content,
+            completed=completed,
+            created=created,
+            modified=modified,
+        )
         with self._client:
             row = self._client.execute(
                 f"""
@@ -86,6 +98,9 @@ class SqliteTaskDatasource(TaskDatasource):
             raise ValueError('El id no puede estar vacío')
         if not modified:
             modified = now
+        super().update(
+            id=id, title=title, content=content, completed=completed, modified=modified
+        )
         with self._client:
             row = self._client.execute(
                 f"""
@@ -107,6 +122,7 @@ class SqliteTaskDatasource(TaskDatasource):
     def delete(self, id: str) -> TaskDto | None:
         if not id:
             raise ValueError('El id no debe estar vacio')
+        super().delete(id=id)
         with self._client:
             row = self._client.execute(
                 f"""
@@ -119,26 +135,55 @@ class SqliteTaskDatasource(TaskDatasource):
 
         return TaskDto(**row) if row is not None else None
 
-    def select(self, id: str) -> TaskDto | None:
-        if not id:
+    def select_many(
+        self,
+        ids: str | tuple[str],
+        sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
+        asc: bool = False,
+    ) -> tuple[TaskDto] | None:
+        if not ids:
             raise ValueError('El id no debe estar vacio')
-        with self._client:
-            row = self._client.execute(
-                f"""
-                    SELECT * FROM {SqliteTaskDatasource.table_name}
-                    WHERE id = ?
-                """,
-                (id,),
-            ).fetchone()
+        super().select_many(ids=ids, sortedBy=sortedBy, asc=asc)
+        #                 """)
+        ids = f'{','.join(ids) if isinstance(ids, tuple) else ids}'
 
-        return TaskDto(**row) if row is not None else None
-
-    def select_all(self) -> list[TaskDto]:
         with self._client:
             rows = self._client.execute(
-                f'select * from {SqliteTaskDatasource.table_name}'
+                f"""
+                    SELECT * FROM {SqliteTaskDatasource.table_name}
+                    WHERE id IN (?)
+                    ORDER BY {sortedBy} {'ASC' if asc else 'DESC'}
+                """,
+                (ids,)
+            ).fetchmany(size=len(ids))
+
+        return tuple(TaskDto(**row) for row in rows) if rows else None
+
+    def select(
+        self,
+        id: str,
+        sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
+        asc: bool = False,
+    ) -> TaskDto | None:
+        if not id:
+            raise ValueError('El id no debe estar vacio')
+        super().select(id=id, sortedBy=sortedBy, asc=asc)
+        row = self.select_many(ids=(id,), sortedBy=sortedBy, asc=asc)
+        return row[0] if row is not None else None
+
+    def select_all(
+        self,
+        sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
+        asc: bool = False,
+    ) -> tuple[TaskDto]:
+        super().select_all(sortedBy=sortedBy, asc=asc)
+        with self._client:
+            rows = self._client.execute(
+                f"""select * from {SqliteTaskDatasource.table_name}
+                    ORDER BY {sortedBy} {'ASC' if asc else 'DESC'}
+                """,
             ).fetchall()
-        return [TaskDto(**row) for row in rows]
+        return tuple(TaskDto(**row) for row in rows)
 
     @staticmethod
     def generate_id() -> int:

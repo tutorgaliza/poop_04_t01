@@ -35,7 +35,7 @@ def root():
                 id = params.get('task-id')
                 return run_action_task(id, params.get('action'))
     # muestra la vista
-    return render_template('index.html', tasks=ts.list_all())
+    return render_template('index.html', tasks=ts.get_all())
 
 
 @app.route('/add-task', methods=['GET', 'POST'])
