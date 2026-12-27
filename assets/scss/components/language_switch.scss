@@ -1,0 +1,74 @@
+.Language-Switch {
+  --lang-en:
+    linear-gradient(to right, transparent 45%, #C8102E 45% 55%, transparent 55%),
+    linear-gradient(to bottom, transparent 40%, #C8102E 40% 60%, transparent 60%),
+    linear-gradient(to right, transparent 41.67%, white 41.67% 58.33%, transparent 58.33%),
+    linear-gradient(to bottom, transparent 33.33%, white 33.33% 66.67%, transparent 66.67%),
+    linear-gradient(to bottom right, transparent 48%, #C8102E 48% 52%, transparent 52%),
+    linear-gradient(to top right, transparent 48%, #C8102E 48% 52%, transparent 52%),
+    linear-gradient(to bottom right, transparent 44%, white 44% 56%, transparent 56%),
+    linear-gradient(to top right, transparent 44%, white 44% 56%, transparent 56%),
+    #012169;
+
+  --lang-es: linear-gradient(to bottom,#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%);
+
+  --lang-gl: linear-gradient(to top right,white 40%,#0099DD 40% 60%, white 60%);
+
+  display: flex;
+  align-items: center;
+  padding: 5px 5px;
+  border-radius: 30px;
+  background-color: #87919f;
+  gap: 5px;
+
+
+  .Badge {
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    opacity: 40%;
+    // z-index: 10;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 0px;
+      height: 0px;
+    }
+
+    span {
+      // background-color: rgba(0, 0, 0, 0.2);
+      background-color: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 0 5px;
+
+    }
+
+  }
+
+  .Badge:has(input:checked) {
+    opacity: 100%;
+    border: solid 2px white;
+  }
+  // Desplazamiento y cambio de bandera
+  // input:nth-of-type(2):checked .Slider.Badge {
+  //     transform: translateX(41px);
+  //     background: var(--language-switch-second-bg);
+  //     margin: 0px 0px 0px 3px;
+  // }
+
+  // Accesibilidad mediante teclado
+  input:focus-visible ~ .Slider {
+    outline: 2px solid dodgerblue;
+    outline-offset: 4px;
+  }
+}

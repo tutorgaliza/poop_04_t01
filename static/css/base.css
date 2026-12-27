@@ -1,4 +1,5 @@
 :root {
+  --bg-page-color-alpha: rgb(206, 231, 240);
   --bg-page-color: lightblue;
   --bg-actions-color-alternative: rgba(0, 0, 0, 0.15);
   --bg-actions-color: rgba(255, 255, 255, 0.7);

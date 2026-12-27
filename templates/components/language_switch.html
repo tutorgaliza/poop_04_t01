@@ -1,0 +1,15 @@
+{% macro show_language_switch(control_name='language', values=('ES','GL','EN'),
+          badges={},  selected='ES', onchange='') %}
+<div class="Language-Switch" >
+    {% for v in values %}
+    <label class = "Badge" for="{{v|lower}}" style="background: {{badges[v] if v in badges else 'var(--lang-'+v|lower+')'}}">
+      <input name="{{control_name}}"
+        type="radio" {{'checked' if v|lower == selected|lower else ''}}
+        id="{{v|lower}}"
+        value="{{v | lower}}"
+        onchange="{{onchange}}">
+        <span>{{v | upper}}</span>
+    </label>
+    {% endfor %}
+  </div>
+{% endmacro %}

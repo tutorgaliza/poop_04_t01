@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% from 'components/task_list.html' import show_task_list %}
-{% from 'components/language_toggle.html' import show_language_toggle %}
+{% from 'components/language_switch.html' import show_language_switch %}
 {% block head %}
   <link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
   <script defer src="{{ url_for('static', filename='js/components/task_list.js') }}"></script>
@@ -8,8 +8,8 @@
 {% endblock %}
 
 {% block body %}
-  <form action="{{url_for('root')}}" id="form-toggle-language" method="POST">
-    {{show_language_toggle(show_first=language=='es', onchange= "this.form.requestSubmit()")}}
+  <form action="{{url_for('root')}}" id="form-switch-language" method="POST">
+    {{show_language_switch(selected=language, onchange= "this.form.requestSubmit()")}}
   </form>
   <h1 id="page-title">{{_('index-page-title') | title}}</h1>
   <form action="{{url_for('root')}}" id="form-add-task" method="POST">

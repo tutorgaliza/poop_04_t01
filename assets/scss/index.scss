@@ -1,5 +1,5 @@
 @import 'components/task_list.css';
-@import 'components/language_toggle.css';
+@import 'components/language_switch.css';
 
 #page-title {
   color: var(--secondary-color);
@@ -23,19 +23,20 @@
   &-title {
     width: 100%;
     padding: 5px;
-    font-size: 1rem;
+    font-size: 1.5rem;
     resize: none;
+    background-color: var(--bg-page-color-alpha);
   }
 
   &-submit {
-    height: 35px;
+    // height: 35px;
     padding: 5px;
     background-color: var(--primary-color-bg);
     border-style: solid;
     border-color: var(--primary-color-border);
     border-width: 2px;
     border-radius: 50%;
-    font-size: 1rem;
+    font-size: 1.5rem;
     transition: scale 0.1s ease;
   }
 
