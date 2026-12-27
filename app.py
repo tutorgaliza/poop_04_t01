@@ -1,7 +1,8 @@
-from datetime import UTC, datetime
 import secrets
+from datetime import UTC, datetime
 
-from flask import Flask, redirect, render_template, request, url_for, session
+from flask import Flask, redirect, render_template, request, session, url_for
+from flask_babel import Babel
 
 from core.startup.app_startup import task_service
 
@@ -17,6 +18,8 @@ def get_locale():
         or 'es'
     )
 
+# configuramos babel con los idiomas soportados
+babel = Babel(app, locale_selector=get_locale)
 
 # vamos a crear la ruta raíz, si sólo escribimos el dominio o ip del servidor
 # estos se llama decorador, es una función que se le pasa otra función, como un closure
@@ -44,7 +47,6 @@ def root():
             case _:
                 id = params.get('task-id')
                 return run_action_task(id, params.get('action'))
-    print(get_locale())
     # muestra la vista
     return render_template('index.html', tasks=ts.get_all(), language=get_locale())
 

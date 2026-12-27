@@ -24,7 +24,7 @@
   font-size: 1rem;
   resize: none;
 }
-#form-add-task-create {
+#form-add-task-submit {
   height: 35px;
   padding: 5px;
   background-color: var(--primary-color-bg);
@@ -35,7 +35,7 @@
   font-size: 1rem;
   transition: scale 0.1s ease;
 }
-#form-add-task-create:hover {
+#form-add-task-submit:hover {
   background-color: var(--primary-color-hover);
   scale: 1.1;
   cursor: pointer;

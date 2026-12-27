@@ -63,14 +63,6 @@
   transition: scale 0.1s ease;
   font-size: 1.2rem;
 }
-.Task-Card-Actions-Complete {
-  border: solid 1px transparent;
-  background-color: transparent;
-}
-.Task-Card-Actions-Resume {
-  border: solid 1px transparent;
-  background-color: transparent;
-}
 .Task-Card-Actions-Save {
   border-radius: 5px;
 }
@@ -79,16 +71,25 @@
   padding: 2px;
   border-radius: 3px;
   font-weight: bold;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
+}
+.Task-Card-Actions-Complete, .Task-Card-Actions-Resume {
+  border: solid 1px transparent;
+  background-color: transparent;
 }
 .Task-Card-Actions-Remove {
   color: var(--remove-color);
 }
 .Task-Card-Actions-Resume {
   color: var(--resume-color);
+  font-size: 1.4rem;
+  width: 2rem;
+  padding: 0px;
 }
 .Task-Card-Actions-Complete {
   color: var(--complete-color);
+  height: 2rem;
+  padding: 0px 2px;
 }
 .Task-Card-Actions-Save:hover, .Task-Card-Actions-Close:hover, .Task-Card-Actions-Remove:hover, .Task-Card-Actions-Complete:hover, .Task-Card-Actions-Resume:hover {
   scale: 0.85;

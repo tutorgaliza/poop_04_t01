@@ -4,14 +4,14 @@
 {% block head %}
   <link rel="stylesheet" href="{{url_for('static', filename= 'css/index.css')}}"></link>
   <script defer src="{{ url_for('static', filename='js/components/task_list.js') }}"></script>
-  <title>Mi Aplicación To-Do</title>
+  <title>{{_('aplication-title')}}</title>
 {% endblock %}
 
 {% block body %}
   <form action="{{url_for('root')}}" id="form-toggle-language" method="POST">
     {{show_language_toggle(show_first=language=='es', onchange= "this.form.requestSubmit()")}}
   </form>
-  <h1 id="page-title">Mi Aplicación To-Do</h1>
+  <h1 id="page-title">{{_('index-page-title') | title}}</h1>
   <form action="{{url_for('root')}}" id="form-add-task" method="POST">
     <div id="form-add-task-wrap">
       <!--
@@ -20,8 +20,8 @@
           rows="3"
           placeholder="Escribe tu mensaje..."></textarea>
       -->
-      <input type="text" id="form-add-task-title" maxlength="150" placeholder="Título de la tarea" name="task-title">
-      <button type="submit" id ="form-add-task-create" name="action" value="add-task">➕</button>
+      <input type="text" id="form-add-task-title" maxlength="150" placeholder="{{_('form-add-task-title')}}" name="task-title">
+      <button type="submit" id ="form-add-task-submit" name="action" value="add-task">➕</button>
     </div>
   </form>
   {% if tasks | length < 1 %}

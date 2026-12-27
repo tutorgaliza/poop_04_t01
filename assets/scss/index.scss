@@ -27,7 +27,7 @@
     resize: none;
   }
 
-  &-create {
+  &-submit {
     height: 35px;
     padding: 5px;
     background-color: var(--primary-color-bg);
@@ -39,7 +39,7 @@
     transition: scale 0.1s ease;
   }
 
-  &-create:hover {
+  &-submit:hover {
     background-color: var(--primary-color-hover);
     scale: 1.1;
     cursor: pointer;

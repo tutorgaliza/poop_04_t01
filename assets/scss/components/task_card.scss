@@ -32,7 +32,7 @@
 
   &:hover .Task-Card-Actions-Resume {
     background-color: var(--primary-color-bg);
-    border-color: var(--primary-color-border)
+    border-color: var(--primary-color-border);
   }
   &:hover .Task-Card-Actions-Complete {
     background-color: var(--tertiary-color-bg);
@@ -81,16 +81,7 @@
       font-size: 1.2rem;
     }
 
-    &-Complete {
-      border: solid 1px transparent;
-      background-color: transparent;
-      // background-color: var(--tertiary-color-bg);
-    }
-    &-Resume {
-      border: solid 1px transparent;
-      background-color: transparent;
-      // background-color: var(--primary-color-bg);
-    }
+
 
     &-Save {
       border-radius: 5px;
@@ -103,7 +94,13 @@
       padding: 2px;
       border-radius: 3px;
       font-weight: bold;
-      font-size: 1.6rem;
+      font-size: 1.8rem;
+    }
+
+    &-Complete, &-Resume {
+      border: solid 1px transparent;
+      background-color: transparent;
+      // background-color: var(--tertiary-color-bg);
     }
 
     &-Remove {
@@ -112,10 +109,16 @@
 
     &-Resume {
       color: var(--resume-color);
+      font-size:1.4rem;
+      width: 2rem;
+      // height: 1.9rem;
+      padding: 0px;
     }
 
     &-Complete {
       color: var(--complete-color);
+      height: 2rem;
+      padding: 0px 2px;
     }
 
     &-Save:hover,

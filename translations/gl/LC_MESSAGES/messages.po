@@ -1,0 +1,59 @@
+# Galician translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 14:33+0100\n"
+"PO-Revision-Date: 2026-12-27 13:48+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: gl\n"
+"Language-Team: gl <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: templates/index.html:7
+msgid "aplication-title"
+msgstr "mi aplicación To-Do"
+
+#: templates/index.html:14
+msgid "index-page-title"
+msgstr "A miña aplicación To-Do"
+
+#: templates/index.html:23
+msgid "form-add-task-title"
+msgstr "título da tarefa"
+
+#: templates/components/task_card.html:17
+msgid "resume task"
+msgstr "retomar tarefa"
+
+#: templates/components/task_card.html:19
+msgid "finish task"
+msgstr "rematar tarefa"
+
+#: templates/components/task_card.html:31
+msgid "created"
+msgstr "creado"
+
+#: templates/components/task_card.html:37
+msgid "save task"
+msgstr "gardar tarefa"
+
+#: templates/components/task_card.html:38
+msgid "quit without saving"
+msgstr "saír sen gardar"
+
+#: templates/components/task_card.html:41
+msgid "remove task"
+msgstr "eliminar tarefa"
+
+#: templates/components/task_card.html:45
+msgid "modified"
+msgstr "modificado"
