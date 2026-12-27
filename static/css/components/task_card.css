@@ -23,6 +23,14 @@
   cursor: pointer;
   background-color: var(--primary-color-hover);
 }
+.Task-Card:hover .Task-Card-Actions-Resume {
+  background-color: var(--primary-color-bg);
+  border-color: var(--primary-color-border);
+}
+.Task-Card:hover .Task-Card-Actions-Complete {
+  background-color: var(--tertiary-color-bg);
+  border-color: var(--tertiary-color-border);
+}
 .Task-Card:hover .Task-Card-Actions {
   visibility: visible;
 }
@@ -56,12 +64,12 @@
   font-size: 1.2rem;
 }
 .Task-Card-Actions-Complete {
-  border: solid 1px var(--primary-color-border);
-  background-color: var(--tertiary-color-bg);
+  border: solid 1px transparent;
+  background-color: transparent;
 }
 .Task-Card-Actions-Resume {
-  border: solid 1px var(--primary-color-border);
-  background-color: var(--primary-color-bg);
+  border: solid 1px transparent;
+  background-color: transparent;
 }
 .Task-Card-Actions-Save {
   border-radius: 5px;
