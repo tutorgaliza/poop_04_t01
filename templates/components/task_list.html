@@ -1,8 +1,19 @@
-{% macro show_task_list(tasks) %}
+{% macro show_task_list(tasks, task_class, sorted_by='created', sorted_how='desc') %}
 {% from 'components/task_card.html' import show_task_card %}
+{% from 'components/toggle.html' import show_toggle %}
 <section class="Task-List">
-    {% for task in tasks %}
-      {{ show_task_card(task) }}
-    {% endfor %}
+    <form class ="Filter" action="{{url_for('root')}}" method="POST">
+      <select name="task-list-sorted-by" id="task-list-field">
+        {% for field in get_fields(task_class) %}
+        <option value="{{field}}" {{'selected' if sorted_by|lower == field else ''}}>{{_(field)}}</option>
+        {% endfor %}
+      </select>
+      {{ show_toggle(control_name='task-list-sorted-how', values=('ASC', 'DESC'), selected=sorted_how|lower, onchange= "this.form.requestSubmit()") }}
+    </form>
+    <div class="List">
+      {% for task in tasks %}
+        {{ show_task_card(task) }}
+      {% endfor %}
+    </div>
 </section>
 {% endmacro %}

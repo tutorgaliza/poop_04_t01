@@ -4,12 +4,20 @@ from datetime import UTC, datetime
 from flask import Flask, redirect, render_template, request, session, url_for
 from flask_babel import Babel
 
-from core.startup.app_startup import task_service
+from core.startup.app_startup import task_service, Task
 
-# Crear la aplicación, pasándole el nombre de módulo, que es app
-# flash lo usará para importar este módulo al crear la aplicación flask
-app = Flask(__name__)
-app.secret_key = secrets.token_hex(32)
+def get_properties(obj):
+    return {
+        name: getattr(obj, name)
+        for name in dir(obj)
+        if isinstance(getattr(type(obj), name, None), property)
+    }
+
+def get_fields(cls):
+    return [
+        name for name in dir(cls)
+        if isinstance(getattr(cls, name), property)
+    ]
 
 def get_locale():
     return (
@@ -18,8 +26,16 @@ def get_locale():
         or 'es'
     )
 
+# Crear la aplicación, pasándole el nombre de módulo, que es app
+# flash lo usará para importar este módulo al crear la aplicación flask
+app = Flask(__name__)
+app.secret_key = secrets.token_hex(32)
+
 # configuramos babel con los idiomas soportados
 babel = Babel(app, locale_selector=get_locale)
+
+app.jinja_env.globals['get_properties'] = get_properties
+app.jinja_env.globals['get_fields'] = get_fields
 
 # vamos a crear la ruta raíz, si sólo escribimos el dominio o ip del servidor
 # estos se llama decorador, es una función que se le pasa otra función, como un closure
@@ -48,7 +64,7 @@ def root():
                 id = params.get('task-id')
                 return run_action_task(id, params.get('action'))
     # muestra la vista
-    return render_template('index.html', tasks=ts.get_all(), language=get_locale())
+    return render_template('index.html', tasks=ts.get_all(), task_class= Task, language=get_locale(), sorted_by="created", sorted_how="desc")
 
 
 @app.route('/add-task', methods=['GET', 'POST'])

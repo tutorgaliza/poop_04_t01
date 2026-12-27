@@ -1,11 +1,15 @@
 @import "task_card.css";
-.Task-List {
+@import "toggle.css";
+.Task-List .Filter {
+  margin: 5px;
+}
+.Task-List .List {
   position: relative;
   width: 70vw;
   column-width: 16rem;
   column-gap: 12px;
 }
-.Task-List > .Task-Card {
+.Task-List .List > .Task-Card {
   break-inside: avoid;
   margin-bottom: 12px;
 }

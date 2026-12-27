@@ -1,4 +1,5 @@
 @import "task_card.css";
+@import "toggle.css";
 
 // .Task-List {
 //   width: 80vw;
@@ -10,14 +11,23 @@
 // }
 
 .Task-List {
-  // necesario si quieres animar cada tarjeta por separado, así es el punto de anclaje
-  position: relative;
-  width: 70vw;
-  column-width: 16rem;
-  column-gap: 12px;
 
-  > .Task-Card {
-    break-inside: avoid;
-    margin-bottom: 12px;
+  .Filter {
+    margin: 5px;
   }
+
+  .List {
+    // necesario si quieres animar cada tarjeta por separado, así es el punto de anclaje
+    position: relative;
+    width: 70vw;
+    column-width: 16rem;
+    column-gap: 12px;
+
+    > .Task-Card {
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+  }
+
+
 }

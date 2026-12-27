@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:33+0100\n"
+"POT-Creation-Date: 2026-12-27 20:07+0100\n"
 "PO-Revision-Date: 2026-12-27 13:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -58,3 +58,19 @@ msgstr "eliminar tarea"
 #: templates/components/task_card.html:45
 msgid "modified"
 msgstr "modificado"
+
+#: templates/components/task_list.html:8
+msgid "completed"
+msgstr "completado"
+
+#: templates/components/task_list.html:8
+msgid "content"
+msgstr "contenido"
+
+#: templates/components/task_list.html:8
+msgid "identifier"
+msgstr "identificador"
+
+#: templates/components/task_list.html:8
+msgid "title"
+msgstr "título"

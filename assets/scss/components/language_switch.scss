@@ -42,6 +42,13 @@
       height: 0px;
     }
 
+
+    // Accesibilidad mediante teclado
+    input:focus-visible ~ .Slider {
+      outline: 2px solid dodgerblue;
+      outline-offset: 4px;
+    }
+
     span {
       // background-color: rgba(0, 0, 0, 0.2);
       background-color: rgba(255, 255, 255, 0.7);
@@ -59,16 +66,5 @@
     opacity: 100%;
     border: solid 2px white;
   }
-  // Desplazamiento y cambio de bandera
-  // input:nth-of-type(2):checked .Slider.Badge {
-  //     transform: translateX(41px);
-  //     background: var(--language-switch-second-bg);
-  //     margin: 0px 0px 0px 3px;
-  // }
 
-  // Accesibilidad mediante teclado
-  input:focus-visible ~ .Slider {
-    outline: 2px solid dodgerblue;
-    outline-offset: 4px;
-  }
 }

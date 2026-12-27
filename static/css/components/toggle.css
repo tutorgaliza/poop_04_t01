@@ -1,0 +1,54 @@
+.Toggle {
+  --bg-1: var(--primary-color-bg, wheat);
+  --bg-2: var(--tertiary-color-bg, lightgreen);
+  --default-diameter: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 5px;
+  border-radius: 30px;
+  background-color: #87919f;
+  gap: 5px;
+  max-width: fit-content;
+}
+.Toggle .Badge {
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--badge-diameter, 16px);
+  height: var(--badge-diameter, 16px);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  background: transparent;
+}
+.Toggle .Badge input {
+  position: absolute;
+  opacity: 0;
+  width: 0px;
+  height: 0px;
+}
+.Toggle .Badge input:focus-visible ~ .Slider {
+  outline: 2px solid dodgerblue;
+  outline-offset: 4px;
+}
+.Toggle .Badge span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
+  font-size: 50%;
+}
+.Toggle .Badge:has(input:checked) {
+  opacity: 100%;
+  border: solid 2px white;
+}
+.Toggle .Badge:nth-of-type(1):has(input:checked) {
+  background: var(--bg-1);
+}
+.Toggle .Badge:nth-of-type(2):has(input:checked) {
+  background: var(--bg-2);
+}
+
+/*# sourceMappingURL=toggle.css.map */
