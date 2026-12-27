@@ -1,13 +1,21 @@
 from datetime import UTC, datetime
+import secrets
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request, url_for, session
 
 from core.startup.app_startup import task_service
 
 # Crear la aplicación, pasándole el nombre de módulo, que es app
 # flash lo usará para importar este módulo al crear la aplicación flask
 app = Flask(__name__)
-# Scss(app)
+app.secret_key = secrets.token_hex(32)
+
+def get_locale():
+    return (
+        session.get('language')
+        or request.accept_languages.best_match(['es', 'gl'])
+        or 'es'
+    )
 
 
 # vamos a crear la ruta raíz, si sólo escribimos el dominio o ip del servidor
@@ -16,7 +24,9 @@ app = Flask(__name__)
 def root():
     ts = task_service()
     params = dict(request.form)
-    if 'action' in params:
+    if 'language' in params:
+        session['language'] = params.get('language').lower()
+    elif 'action' in params:
         match params.get('action'):
             case 'add-task':
                 return add_task()
@@ -34,8 +44,9 @@ def root():
             case _:
                 id = params.get('task-id')
                 return run_action_task(id, params.get('action'))
+    print(get_locale())
     # muestra la vista
-    return render_template('index.html', tasks=ts.get_all())
+    return render_template('index.html', tasks=ts.get_all(), language=get_locale())
 
 
 @app.route('/add-task', methods=['GET', 'POST'])

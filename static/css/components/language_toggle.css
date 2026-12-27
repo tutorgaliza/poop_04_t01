@@ -2,18 +2,27 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  cursor: pointer;
 }
 .Language-Toggle input {
   position: absolute;
   opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.Language-Toggle label {
+  cursor: pointer;
 }
 .Language-Toggle .slider {
   position: relative;
+  display: flex;
   width: 80px;
   height: 40px;
   border-radius: 20px;
   background-color: #87919f;
+}
+.Language-Toggle .slider label {
+  flex: 1;
+  z-index: 1;
 }
 .Language-Toggle .slider::before {
   content: "";
@@ -23,14 +32,15 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  transition: transform 0.3s ease;
   background: var(--language-toggle-first-bg);
+  transition: transform 0.3s ease;
+  pointer-events: none;
 }
-.Language-Toggle input:checked + .slider::before {
+.Language-Toggle input[value=gl]:checked ~ .slider::before {
   transform: translateX(40px);
   background: var(--language-toggle-second-bg);
 }
-.Language-Toggle input:focus-visible + .slider {
+.Language-Toggle input:focus-visible ~ .slider {
   outline: 2px solid dodgerblue;
   outline-offset: 4px;
 }

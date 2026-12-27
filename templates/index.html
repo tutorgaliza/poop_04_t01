@@ -8,7 +8,9 @@
 {% endblock %}
 
 {% block body %}
-  {{show_language_toggle()}}
+  <form action="{{url_for('root')}}" id="form-toggle-language" method="POST">
+    {{show_language_toggle(show_first=language=='es', onchange= "this.form.requestSubmit()")}}
+  </form>
   <h1 id="page-title">Mi Aplicación To-Do</h1>
   <form action="{{url_for('root')}}" id="form-add-task" method="POST">
     <div id="form-add-task-wrap">

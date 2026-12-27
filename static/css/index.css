@@ -27,7 +27,7 @@
 #form-add-task-create {
   height: 35px;
   padding: 5px;
-  background-color: var(--primary-color);
+  background-color: var(--primary-color-bg);
   border-style: solid;
   border-color: var(--primary-color-border);
   border-width: 2px;
