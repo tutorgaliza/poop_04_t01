@@ -2,7 +2,7 @@ from sqlite3 import Connection, connect
 
 from ..config.app_config import AppConfig, DatasourceType, RepositoryType, app_config
 from ..data.datasources_impl.sqlite.sqlite_task_datasource import SqliteTaskDatasource
-from ..repositories_impl.remote.remote_task_repository import RemoteTaskRepository, Task
+from ..repositories_impl.remote.remote_task_repository import RemoteTaskRepository
 from ..services.task_service import TaskService
 
 

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from core.repositories.task_repository import Task, TaskRepository, TaskFieldRepository
+from core.repositories.task_repository import Task, TaskField, TaskRepository
 
 
 class TaskService:
@@ -31,15 +31,15 @@ class TaskService:
 
     def get_all(
         self,
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
-        asc: bool = False,
+        sortedBy: TaskField= TaskField.MODIFIED,
+        sortedHow: str = 'asc',
     ) -> list[Task]:
-        return self._repo.get_all(sortedBy=sortedBy, asc=asc)
+        return self._repo.get_all(sortedBy=sortedBy, asc=sortedHow.lower()=='asc')
 
     def get(
         self,
         id: str,
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> Task | None:
         return self._repo.get(id=id, sortedBy=sortedBy, asc=asc)
@@ -47,7 +47,7 @@ class TaskService:
     def get_many(
         self,
         ids: str | tuple[str],
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> tuple[Task] | None:
         return self._repo.get_many(ids=ids, sortedBy=sortedBy, asc=asc)

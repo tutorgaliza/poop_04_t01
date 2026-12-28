@@ -1,0 +1,40 @@
+.Switch {
+  display: flex;
+  align-items: center;
+  padding: 5px 5px;
+  border-radius: 30px;
+  background-color: #87919f;
+  gap: 5px;
+  border: solid 1px white;
+}
+.Switch .Badge {
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+  transition: transform 0.3s ease;
+}
+.Switch .Badge input {
+  position: absolute;
+  visibility: hidden;
+  width: 0px;
+  height: 0px;
+}
+.Switch .Badge span {
+  display: flex;
+  justify-content: center;
+  padding: 5px;
+  align-items: center;
+  font-size: var(--label-size, 75%);
+}
+.Switch .Badge input:not(:checked) + span:hover {
+  color: white;
+}
+.Switch .Badge:has(input:checked) {
+  border: solid 2px white;
+  background: var(--selected-bg, var(--tertiary-color-bg));
+}
+
+/*# sourceMappingURL=switch.css.map */

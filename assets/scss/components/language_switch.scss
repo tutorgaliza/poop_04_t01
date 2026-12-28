@@ -20,6 +20,7 @@
   border-radius: 30px;
   background-color: #87919f;
   gap: 5px;
+  border: solid 1px white;
 
 
   .Badge {
@@ -43,11 +44,11 @@
     }
 
 
-    // Accesibilidad mediante teclado
-    input:focus-visible ~ .Slider {
-      outline: 2px solid dodgerblue;
-      outline-offset: 4px;
-    }
+    // // Accesibilidad mediante teclado
+    // input:focus-visible ~ .Slider {
+    //   outline: 2px solid dodgerblue;
+    //   outline-offset: 4px;
+    // }
 
     span {
       // background-color: rgba(0, 0, 0, 0.2);

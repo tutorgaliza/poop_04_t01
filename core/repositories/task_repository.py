@@ -3,17 +3,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Protocol
 
-from ..entities.task import Task
-
-
-class TaskFieldRepository(StrEnum):
-    ID = 'id'
-    TITLE = 'title'
-    CONTENT = 'content'
-    COMPLETED = 'completed'
-    CREATED = 'created'
-    MODIFIED = 'modified'
-
+from ..entities.task import Task, TaskField
 
 class TaskRepository(Protocol):
     @abstractmethod
@@ -49,7 +39,7 @@ class TaskRepository(Protocol):
 
     @abstractmethod
     def get_all(
-        self, sortedBy: TaskFieldRepository, asc: bool = False
+        self, sortedBy: TaskField, asc: bool = False
     ) -> list[Task]:
         if not isinstance(sortedBy, str):
             raise TypeError(f'sortedBy: {sortedBy} debe ser un campo válido de la tarea')
@@ -60,7 +50,7 @@ class TaskRepository(Protocol):
     def get_many(
         self,
         ids: str | tuple[str],
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> tuple[Task] | None:
         if not isinstance(ids, (str, tuple)):
@@ -72,7 +62,7 @@ class TaskRepository(Protocol):
 
     @abstractmethod
     def get(
-        self, id: str, sortedBy: TaskFieldRepository, asc: bool = False
+        self, id: str, sortedBy: TaskField, asc: bool = False
     ) -> Task | None:
         if not isinstance(id, str):
             raise TypeError(f'id: {id} debe ser una cadena')

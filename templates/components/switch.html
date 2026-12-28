@@ -1,0 +1,17 @@
+{% macro show_switch(control_name='switch', values=(), label_size='60%',
+         selected_bg='',  selected='', onchange='') %}
+<div class="Switch" >
+    {% for v in values %}
+    <label class = "Badge" for="{{control_name}}-{{v|lower}}"
+        style="--label-size:{{label_size}};{{'--selected-bg:'+ selected_bg if selected_bg else ''}}">
+      <input
+        name="{{control_name}}"
+        type="radio" {{'checked' if v|lower == selected|lower else ''}}
+        id="{{control_name}}-{{v|lower}}"
+        value="{{v | lower}}"
+        onchange="{{onchange}}">
+        <span>{{_(v)}}</span>
+    </label>
+    {% endfor %}
+  </div>
+{% endmacro %}

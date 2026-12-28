@@ -27,7 +27,7 @@
   {% if tasks | length < 1 %}
   <strong>No hay Tareas todavía</strong>
   {% else %}
-    {{ show_task_list(tasks, task_class, sorted_by, sorted_how) }}
+    {{ show_task_list(tasks=tasks, task_fields=task_fields, sorted_by=sorted_by, sorted_how=sorted_how) }}
     <dialog id="dialog-task-card" closedby="any">
 
     </dialog>

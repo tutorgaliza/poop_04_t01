@@ -1,6 +1,15 @@
 import inspect
 from datetime import datetime
+from enum import StrEnum
 
+
+class TaskField(StrEnum):
+    ID = 'id'
+    TITLE = 'title'
+    CONTENT = 'content'
+    COMPLETED = 'completed'
+    CREATED = 'created'
+    MODIFIED = 'modified'
 
 class Task:
     def __init__(

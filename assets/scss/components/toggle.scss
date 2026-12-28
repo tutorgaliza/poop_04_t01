@@ -19,9 +19,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--badge-diameter, 16px);
-    height: var(--badge-diameter, 16px);
-    border-radius: 50%;
+    // width: var(--badge-diameter, 16px);
+    // height: var(--badge-diameter, 16px);
+    border-radius: 25px;
     transition: transform 0.3s ease;
     background: transparent;
 
@@ -44,7 +44,7 @@
       justify-content: center;
       align-items: center;
       padding: 0 5px;
-      font-size: 50%;
+      font-size: var(--label-size, 75%)
 
     }
 

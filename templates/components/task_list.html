@@ -1,15 +1,23 @@
-{% macro show_task_list(tasks, task_class, sorted_by='created', sorted_how='desc') %}
+{% macro show_task_list(tasks, task_fields, sorted_by='created', sorted_how='desc') %}
 {% from 'components/task_card.html' import show_task_card %}
 {% from 'components/toggle.html' import show_toggle %}
+{% from 'components/switch.html' import show_switch %}
 <section class="Task-List">
-    <form class ="Filter" action="{{url_for('root')}}" method="POST">
-      <select name="task-list-sorted-by" id="task-list-field">
-        {% for field in get_fields(task_class) %}
-        <option value="{{field}}" {{'selected' if sorted_by|lower == field else ''}}>{{_(field)}}</option>
-        {% endfor %}
-      </select>
-      {{ show_toggle(control_name='task-list-sorted-how', values=('ASC', 'DESC'), selected=sorted_how|lower, onchange= "this.form.requestSubmit()") }}
-    </form>
+    <div class ="Filter">
+      <form action="{{url_for('root')}}" method="POST">
+        <input type="hidden" name="action" value="sorted-by">
+        <!--<select name="sorted-by" id="task-list-field" size="6">
+          {% for field in task_fields %}
+          <option value="{{field}}" {{'selected' if sorted_by|lower == field else ''}}>{{_(field)}}</option>
+          {% endfor %}
+        </select>-->
+        {{show_switch(control_name='sorted-by', values=task_fields, selected=sorted_by|lower, onchange= "this.form.requestSubmit()")}}
+      </form>
+      <form action="{{url_for('root')}}" method="POST">
+        <input type="hidden" name="action" value="sorted-how">
+        {{ show_switch(control_name='sorted-how', values=('asc', 'desc'), selected=sorted_how|lower, onchange= "this.form.requestSubmit()") }}
+      </form>
+    </div>
     <div class="List">
       {% for task in tasks %}
         {{ show_task_card(task) }}

@@ -5,8 +5,8 @@ from ...data.datasources.task_datasource import (
     TaskDto,
     TaskFieldDatasource,
 )
-from ...entities.task import Task
-from ...repositories.task_repository import TaskRepository, TaskFieldRepository
+from ...entities.task import Task, TaskField
+from ...repositories.task_repository import TaskRepository
 
 
 class RemoteTaskRepository(TaskRepository):
@@ -48,7 +48,7 @@ class RemoteTaskRepository(TaskRepository):
 
     def get_all(
         self,
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> tuple[Task]:
         super().get_all(sortedBy=sortedBy, asc=asc)
@@ -62,7 +62,7 @@ class RemoteTaskRepository(TaskRepository):
     def get(
         self,
         id: str,
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> Task | None:
         super().get(id=id, sortedBy=sortedBy, asc=asc)
@@ -75,7 +75,7 @@ class RemoteTaskRepository(TaskRepository):
     def get_many(
         self,
         ids: str | tuple[str],
-        sortedBy: TaskFieldRepository = TaskFieldRepository.MODIFIED,
+        sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> tuple[Task] | None:
         super().get_many(ids=ids, sortedBy=sortedBy, asc=asc)

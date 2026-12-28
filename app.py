@@ -4,7 +4,9 @@ from datetime import UTC, datetime
 from flask import Flask, redirect, render_template, request, session, url_for
 from flask_babel import Babel
 
-from core.startup.app_startup import task_service, Task
+from core.entities.task import Task, TaskField
+from core.startup.app_startup import task_service
+
 
 def get_properties(obj):
     return {
@@ -13,11 +15,10 @@ def get_properties(obj):
         if isinstance(getattr(type(obj), name, None), property)
     }
 
+
 def get_fields(cls):
-    return [
-        name for name in dir(cls)
-        if isinstance(getattr(cls, name), property)
-    ]
+    return [name for name in dir(cls) if isinstance(getattr(cls, name), property)]
+
 
 def get_locale():
     return (
@@ -25,6 +26,7 @@ def get_locale():
         or request.accept_languages.best_match(['es', 'gl'])
         or 'es'
     )
+
 
 # Crear la aplicación, pasándole el nombre de módulo, que es app
 # flash lo usará para importar este módulo al crear la aplicación flask
@@ -37,18 +39,25 @@ babel = Babel(app, locale_selector=get_locale)
 app.jinja_env.globals['get_properties'] = get_properties
 app.jinja_env.globals['get_fields'] = get_fields
 
+
 # vamos a crear la ruta raíz, si sólo escribimos el dominio o ip del servidor
 # estos se llama decorador, es una función que se le pasa otra función, como un closure
 @app.route('/', methods=['GET', 'POST'])
 def root():
-    ts = task_service()
+    # ts = task_service()
     params = dict(request.form)
     if 'language' in params:
         session['language'] = params.get('language').lower()
     elif 'action' in params:
+        action = params.get('action')
         match params.get('action'):
             case 'add-task':
                 return add_task()
+            case 'sorted-by' | 'sorted-how':
+                return tasks(
+                    action=action,
+                    param=params.get(action),
+                )
             # case 'remove-task':
             #     id = params.get('task-id')
             # url_for recibe el nombre de la función asociada a la ruta
@@ -62,9 +71,38 @@ def root():
             # return remove_task(id)
             case _:
                 id = params.get('task-id')
-                return run_action_task(id, params.get('action'))
+                return run_action_task(id=id, action=action)
     # muestra la vista
-    return render_template('index.html', tasks=ts.get_all(), task_class= Task, language=get_locale(), sorted_by="created", sorted_how="desc")
+    return tasks()
+
+
+@app.route('/tasks/<action>/<param>', methods=['GET', 'POST'])
+def tasks(action: str = '', param: str = ''):
+    action = action.lower()
+    ts = task_service()
+    if not 'sorted-how' in session:
+        session['sorted-how'] = 'desc'
+    if not 'sorted-by' in session:
+        session['sorted-by'] = 'created'
+    match action:
+        case 'sorted-how':
+            if param.lower() in ('asc', 'desc'):
+                session['sorted-how'] = param
+        case 'sorted-by':
+            if param in TaskField:
+                session['sorted-by'] = param
+
+    return render_template(
+        'index.html',
+        tasks=ts.get_all(
+            sortedBy=TaskField(session.get('sorted-by')),
+            sortedHow=session.get('sorted-how'),
+        ),
+        task_fields=tuple(map(str, TaskField)),
+        language=get_locale(),
+        sorted_by=session.get('sorted-by'),
+        sorted_how=session.get('sorted-how'),
+    )
 
 
 @app.route('/add-task', methods=['GET', 'POST'])

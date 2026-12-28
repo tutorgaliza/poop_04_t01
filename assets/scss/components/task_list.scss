@@ -1,5 +1,6 @@
 @import "task_card.css";
 @import "toggle.css";
+@import "switch.css";
 
 // .Task-List {
 //   width: 80vw;
@@ -14,6 +15,8 @@
 
   .Filter {
     margin: 5px;
+    display: flex;
+    gap: 5px;
   }
 
   .List {

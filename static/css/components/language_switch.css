@@ -17,6 +17,7 @@
   border-radius: 30px;
   background-color: #87919f;
   gap: 5px;
+  border: solid 1px white;
 }
 .Language-Switch .Badge {
   cursor: pointer;
@@ -35,10 +36,6 @@
   opacity: 0;
   width: 0px;
   height: 0px;
-}
-.Language-Switch .Badge input:focus-visible ~ .Slider {
-  outline: 2px solid dodgerblue;
-  outline-offset: 4px;
 }
 .Language-Switch .Badge span {
   background-color: rgba(255, 255, 255, 0.7);
