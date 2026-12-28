@@ -1,41 +1,47 @@
 // Theme
 :root {
-    --bg-page-color-alpha: rgb(206, 231, 240);
-    --bg-page-color: lightblue;
-    --bg-actions-color-alternative: rgba(0, 0, 0, 0.15);
-    --bg-actions-color: rgba(255, 255, 255, 0.7);
+  --bg-page-color-alpha: rgb(206, 231, 240);
+  --bg-page-color: lightblue;
+  --bg-actions-color-alternative: rgba(0, 0, 0, 0.15);
+  --bg-actions-color: rgba(255, 255, 255, 0.7);
 
-    --backdrop-color: rgba(0, 0, 0, 0.6);
-    --backdrop-color-hover: rgba(0, 0, 0, 0.3);
-    --completed-task-color: var(--tertiary-color);
+  --backdrop-color: rgba(0, 0, 0, 0.6);
+  --backdrop-color-hover: rgba(0, 0, 0, 0.3);
+  --completed-task-color: var(--tertiary-color);
 
-    --primary-color-bg: wheat;
-    --primary-color-hover: gold;
-    --primary-color-border: goldenrod;
+  --primary-color: burlywood;
+  --primary-color-bg: wheat;
+  --primary-color-hover: gold;
+  --primary-color-border: goldenrod;
 
-    --secondary-color: brown;
-    --secondary-color-bg:rgb(247, 233, 213);
+  --secondary-color: chocolate;
+  --secondary-color-bg: rgb(247, 233, 213);
+  --secondary-color-hover: orange;
+  --secondary-color-border: brown;
 
-    --tertiary-color: lightgreen;
-    --tertiary-color-bg: rgb(201, 245, 201);
+  --tertiary-color: lightgreen;
+  --tertiary-color-bg: rgb(201, 245, 201);
+  --tertiary-color-hover: lime;
+  --tertiary-color-border: darkgreen;
 
-    --remove-color: salmon;
-    --remove-color-hover: red;
+  --remove-color: salmon;
+  --remove-color-hover: red;
 
-    --complete-color: teal;
-    --complete-color-hover: blueviolet;
+  --complete-color: teal;
+  --complete-color-hover: blueviolet;
 
-    --resume-color: green;
-    --resume-color-hover: blueviolet;
+  --resume-color: green;
+  --resume-color-hover: blueviolet;
 }
 
 body {
   font-size: 1.5rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: var(--bg-page-color);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  color: gre;
 }

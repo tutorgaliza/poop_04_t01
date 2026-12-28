@@ -12,7 +12,6 @@
 // }
 
 .Task-List {
-
   .Filter {
     margin: 5px;
     display: flex;
@@ -32,5 +31,9 @@
     }
   }
 
-
+  hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, transparent, gray, transparent);
+  }
 }

@@ -6,11 +6,6 @@
     <div class ="Filter">
       <form action="{{url_for('root')}}" method="POST">
         <input type="hidden" name="action" value="sorted-by">
-        <!--<select name="sorted-by" id="task-list-field" size="6">
-          {% for field in task_fields %}
-          <option value="{{field}}" {{'selected' if sorted_by|lower == field else ''}}>{{_(field)}}</option>
-          {% endfor %}
-        </select>-->
         {{show_switch(control_name='sorted-by', values=task_fields, selected=sorted_by|lower, onchange= "this.form.requestSubmit()")}}
       </form>
       <form action="{{url_for('root')}}" method="POST">
@@ -18,6 +13,7 @@
         {{ show_switch(control_name='sorted-how', values=('asc', 'desc'), selected=sorted_how|lower, onchange= "this.form.requestSubmit()") }}
       </form>
     </div>
+    <hr>
     <div class="List">
       {% for task in tasks %}
         {{ show_task_card(task) }}

@@ -46,7 +46,7 @@
   display: flex;
 }
 .Task-Card-Actions-Left {
-  color: var(--secondary-color);
+  color: var(--secondary-color-border);
   flex: 1;
   font-weight: bold;
 }
@@ -131,17 +131,33 @@
 }
 .Task-Card-Title, .Task-Card-Content {
   box-sizing: border-box;
+  border: none;
   padding: 5px;
   resize: none;
   width: 100%;
   font-size: 1.1rem;
   background-color: var(--secondary-color-bg);
 }
-.Task-Card:has(.Task-Card-Completed) .Task-Card-Title, .Task-Card:has(.Task-Card-Completed) .Task-Card-Content {
+.Task-Card:has(.Task-Card-Completed) .Task-Card-Content {
   background-color: var(--tertiary-color-bg);
+}
+.Task-Card-Title {
+  border: none;
+  border-bottom: 2px solid var(--complete-color);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+}
+.Task-Card-Title:focus {
+  border-bottom-color: var(--secondary-color-border);
 }
 .Task-Card-Content {
   field-sizing: content;
+  padding: 10px;
+  border-radius: 7px;
+}
+.Task-Card-Content:focus {
+  outline-color: var(--secondary-color-border);
 }
 .Task-Card-Header {
   margin: 0px;

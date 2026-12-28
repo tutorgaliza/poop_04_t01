@@ -37,6 +37,8 @@ app = Flask(__name__)
 
 # usamos la variable de entorno para la clave secreta con la que se firma las sesiones
 # los datos no van cifrados, sólo firmados y se guardan en el navegador cliente
+# si se quiere usar esta aplicación crea el fichero .env y crea esta clave dentro del mismo
+#     APP_SECRET_KEY=pon aqui tu clave sin comillas
 app.secret_key = os.environ["APP_SECRET_KEY"]
 
 # configuramos babel con los idiomas soportados

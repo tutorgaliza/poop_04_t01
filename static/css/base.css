@@ -6,13 +6,18 @@
   --backdrop-color: rgba(0, 0, 0, 0.6);
   --backdrop-color-hover: rgba(0, 0, 0, 0.3);
   --completed-task-color: var(--tertiary-color);
+  --primary-color: burlywood;
   --primary-color-bg: wheat;
   --primary-color-hover: gold;
   --primary-color-border: goldenrod;
-  --secondary-color: brown;
-  --secondary-color-bg:rgb(247, 233, 213);
+  --secondary-color: chocolate;
+  --secondary-color-bg: rgb(247, 233, 213);
+  --secondary-color-hover: orange;
+  --secondary-color-border: brown;
   --tertiary-color: lightgreen;
   --tertiary-color-bg: rgb(201, 245, 201);
+  --tertiary-color-hover: lime;
+  --tertiary-color-border: darkgreen;
   --remove-color: salmon;
   --remove-color-hover: red;
   --complete-color: teal;
@@ -30,6 +35,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  color: gre;
 }
 
 /*# sourceMappingURL=base.css.map */

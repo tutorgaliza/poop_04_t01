@@ -16,5 +16,10 @@
   break-inside: avoid;
   margin-bottom: 12px;
 }
+.Task-List hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, transparent, gray, transparent);
+}
 
 /*# sourceMappingURL=task_list.css.map */
