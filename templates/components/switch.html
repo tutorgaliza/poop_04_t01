@@ -3,7 +3,7 @@
 <div class="Switch" >
     {% for v in values %}
     <label class = "Badge" for="{{control_name}}-{{v|lower}}"
-        style="--label-size:{{label_size}};{{'--selected-bg:'+ selected_bg if selected_bg else ''}}">
+        style="--label-size:{{label_size}};{{'--selected-bg:' ~ selected_bg if selected_bg else ''}}">
       <input
         name="{{control_name}}"
         type="radio" {{'checked' if v|lower == selected|lower else ''}}
