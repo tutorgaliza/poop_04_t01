@@ -2,7 +2,7 @@ from sqlite3 import Connection, connect
 
 from ..config.app_config import AppConfig, DatasourceType, RepositoryType, app_config
 from ..data.datasources_impl.sqlite.sqlite_task_datasource import SqliteTaskDatasource
-from ..repositories_impl.remote.remote_task_repository import RemoteTaskRepository
+from ..repositories_impl.local.local_task_repository import LocalTaskRepository
 from ..services.task_service import TaskService
 
 
@@ -27,9 +27,9 @@ def task_service(
             datasource = SqliteTaskDatasource(sqlite_init(overwrite=app_config.overwrite_database))
 
     match app_config.repository_type:
-        case RepositoryType.LOCAL:
-            ...
         case RepositoryType.REMOTE:
-            repository = RemoteTaskRepository(datasource)
+            ...
+        case RepositoryType.LOCAL:
+            repository = LocalTaskRepository(datasource)
 
     return TaskService(repository)

@@ -28,6 +28,6 @@ class AppConfig:
 
 app_config = AppConfig(
     database_name='todo.db',
-    repository_type=RepositoryType.REMOTE,
+    repository_type=RepositoryType.LOCAL,
     datasource_type=DatasourceType.SQLITE,
 )

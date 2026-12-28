@@ -9,7 +9,7 @@ from ...entities.task import Task, TaskField
 from ...repositories.task_repository import TaskRepository
 
 
-class RemoteTaskRepository(TaskRepository):
+class LocalTaskRepository(TaskRepository):
     def __init__(self, datasource: TaskDatasource):
         self._datasource = datasource
 
@@ -24,7 +24,7 @@ class RemoteTaskRepository(TaskRepository):
             title=title, content=content, completed=completed
         )
         if task is not None:
-            return RemoteTaskRepository.task_from_dto(task)
+            return LocalTaskRepository.task_from_dto(task)
 
     def update(
         self,
@@ -38,13 +38,13 @@ class RemoteTaskRepository(TaskRepository):
             id=id, title=title, content=content, completed=completed
         )
         if task is not None:
-            return RemoteTaskRepository.task_from_dto(task)
+            return LocalTaskRepository.task_from_dto(task)
 
     def remove(self, id: str) -> Task | None:
         super().remove(id=id)
         task = self._datasource.delete(id)
         if task is not None:
-            return RemoteTaskRepository.task_from_dto(task)
+            return LocalTaskRepository.task_from_dto(task)
 
     def get_all(
         self,
@@ -70,7 +70,7 @@ class RemoteTaskRepository(TaskRepository):
             id=id, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
         )
         if task is not None:
-            return RemoteTaskRepository.task_from_dto(task)
+            return LocalTaskRepository.task_from_dto(task)
 
     def get_many(
         self,
@@ -83,7 +83,7 @@ class RemoteTaskRepository(TaskRepository):
             ids=ids, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
         )
         if tasks:
-            return tuple(RemoteTaskRepository.task_from_dto(task) for task in tasks)
+            return tuple(LocalTaskRepository.task_from_dto(task) for task in tasks)
 
     @staticmethod
     def task_from_dto(task: TaskDto) -> Task:

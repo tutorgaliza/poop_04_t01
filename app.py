@@ -1,10 +1,11 @@
-import secrets
+import os
 from datetime import UTC, datetime
 
+from dotenv import load_dotenv
 from flask import Flask, redirect, render_template, request, session, url_for
 from flask_babel import Babel
 
-from core.entities.task import Task, TaskField
+from core.entities.task import TaskField
 from core.startup.app_startup import task_service
 
 
@@ -27,15 +28,21 @@ def get_locale():
         or 'es'
     )
 
+# carga las variables de entorno
+load_dotenv()
 
 # Crear la aplicación, pasándole el nombre de módulo, que es app
 # flash lo usará para importar este módulo al crear la aplicación flask
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(32)
+
+# usamos la variable de entorno para la clave secreta con la que se firma las sesiones
+# los datos no van cifrados, sólo firmados y se guardan en el navegador cliente
+app.secret_key = os.environ["APP_SECRET_KEY"]
 
 # configuramos babel con los idiomas soportados
 babel = Babel(app, locale_selector=get_locale)
 
+# si queremos que en las plantillas jinja se puedan usar ciertas funciones globales
 app.jinja_env.globals['get_properties'] = get_properties
 app.jinja_env.globals['get_fields'] = get_fields
 
@@ -89,7 +96,7 @@ def tasks(action: str = '', param: str = ''):
             if param.lower() in ('asc', 'desc'):
                 session['sorted-how'] = param
         case 'sorted-by':
-            if param in TaskField:
+            if param.lower() in tuple(map(str, TaskField)):
                 session['sorted-by'] = param
 
     return render_template(
