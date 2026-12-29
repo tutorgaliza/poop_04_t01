@@ -2,36 +2,45 @@
 @import "toggle.css";
 @import "switch.css";
 
-// .Task-List {
-//   width: 80vw;
-//   display: flex;
-//   flex-direction: row;
-//   justify-content: center;
-//   flex-wrap: wrap;
-//   gap: 10px;
-// }
-
 .Task-List {
+  padding: 5px;
+
+  // permite romper los filtros en la siguiente línea
   .Filter {
     margin: 5px;
     display: flex;
-    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
   }
 
   .List {
-    // necesario si quieres animar cada tarjeta por separado, así es el punto de anclaje
+    // necesario si quieres animar cada tarjeta por separado,
+    // así es el punto de anclaje
     position: relative;
-    width: 70vw;
-    column-width: 16rem;
+    // hace falta para coger el ancho del padre
+    width: 100%;
+    // es el ancho de columna, la tarjeta debe ser de menos ancho
+    column-width: 18rem;
+    // column-rule: solid 1px red;
     column-gap: 12px;
 
-    > .Task-Card {
+    .Task-Card {
       break-inside: avoid;
       margin-bottom: 12px;
+      width: 17rem;
+
+      &-Content {
+        max-height: max(800px, 50vh);
+        min-height: 40px;
+      }
     }
   }
 
+  // separación entre el filtro y la lista
   hr {
+    margin: 1rem;
     border: none;
     height: 2px;
     background: linear-gradient(to right, transparent, gray, transparent);

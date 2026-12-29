@@ -4,11 +4,11 @@
 {% from 'components/switch.html' import show_switch %}
 <section class="Task-List">
     <div class ="Filter">
-      <form action="{{url_for('root')}}" method="POST">
+      <form class="Sorted-By" action="{{url_for('root')}}" method="POST">
         <input type="hidden" name="action" value="sorted-by">
         {{show_switch(control_name='sorted-by', values=task_fields, selected=sorted_by|lower, onchange= "this.form.requestSubmit()")}}
       </form>
-      <form action="{{url_for('root')}}" method="POST">
+      <form class="Sorted-How" action="{{url_for('root')}}" method="POST">
         <input type="hidden" name="action" value="sorted-how">
         {{ show_switch(control_name='sorted-how', values=('asc', 'desc'), selected=sorted_how|lower, onchange= "this.form.requestSubmit()") }}
       </form>

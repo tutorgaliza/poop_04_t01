@@ -11,13 +11,18 @@
     #012169;
   --lang-es: linear-gradient(to bottom,#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%);
   --lang-gl: linear-gradient(to top right,white 40%,#0099DD 40% 60%, white 60%);
+  --color-bg: #87919f;
+  --color-border:white;
+  --badge-color-border: white;
+  --badge-size: 32px;
   display: flex;
   align-items: center;
   padding: 5px 5px;
   border-radius: 30px;
-  background-color: #87919f;
+  background-color: var(--color-bg);
   gap: 5px;
-  border: solid 1px white;
+  border: solid 1px var(--color-border);
+  width: fit-content;
 }
 .Language-Switch .Badge {
   cursor: pointer;
@@ -25,10 +30,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--badge-size);
+  height: var(--badge-size);
   border-radius: 50%;
-  transition: transform 0.3s ease;
+  transition: opacity 0.3s ease;
   opacity: 40%;
 }
 .Language-Switch .Badge input {
@@ -40,14 +45,14 @@
 .Language-Switch .Badge span {
   background-color: rgba(255, 255, 255, 0.7);
   border-radius: 50%;
-  width: 100%;
   display: flex;
   justify-content: center;
-  padding: 0 5px;
+  align-items: center;
+  padding: 0px 5px;
 }
 .Language-Switch .Badge:has(input:checked) {
   opacity: 100%;
-  border: solid 2px white;
+  border: solid 2px var(--badge-color-border);
 }
 
 /*# sourceMappingURL=language_switch.css.map */

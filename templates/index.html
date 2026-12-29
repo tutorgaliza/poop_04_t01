@@ -8,10 +8,12 @@
 {% endblock %}
 
 {% block body %}
-  <form action="{{url_for('root')}}" id="form-switch-language" method="POST">
-    {{show_language_switch(selected=language, onchange= "this.form.requestSubmit()")}}
-  </form>
-  <h1 id="page-title">{{_('index-page-title') | title}}</h1>
+  <header class="Header">
+    <h1 id="page-title">{{_('index-page-title') | title}}</h1>
+    <form class="Language" action="{{url_for('root')}}" id="form-switch-language" method="POST">
+      {{show_language_switch(selected=language, onchange= "this.form.requestSubmit()")}}
+    </form>
+  </header>
   <form action="{{url_for('root')}}" id="form-add-task" method="POST">
     <div id="form-add-task-wrap">
       <!--
@@ -27,9 +29,9 @@
   {% if tasks | length < 1 %}
   <strong>No hay Tareas todavía</strong>
   {% else %}
-    {{ show_task_list(tasks=tasks, task_fields=task_fields, sorted_by=sorted_by, sorted_how=sorted_how) }}
-    <dialog id="dialog-task-card" closedby="any">
+  {{ show_task_list(tasks=tasks, task_fields=task_fields, sorted_by=sorted_by, sorted_how=sorted_how) }}
+  <dialog id="dialog-task-card" closedby="any">
 
-    </dialog>
+  </dialog>
   {% endif %}
 {% endblock %}

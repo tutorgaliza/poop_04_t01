@@ -1,8 +1,16 @@
 {% macro show_language_switch(control_name='language', values=('ES','GL','EN'),
-          badges={},  selected='ES', onchange='') %}
-<div class="Language-Switch" >
+          badges={},  selected='ES', onchange='', color_bg="", color_border="",
+          badge_color_border="", badge_size="") %}
+  <div class="Language-Switch"
+    style="
+      {{'--color-bg:' ~ color_bg if color_bg else ''}};
+      {{'--color-border:' ~ color_border if color_border else ''}};
+      {{'--badge-color-border:' ~ badge_color_border if badge_color_border else ''}};
+      {{'--badge-size:' ~ badge_size if badge_size else ''}};
+  ">
     {% for v in values %}
-    <label class = "Badge" for="{{v|lower}}" style="background: {{badges[v] if v in badges else 'var(--lang-'+v|lower+')'}}">
+    <label class = "Badge" for="{{v|lower}}"
+        style="background: {{badges[v] if v in badges else 'var(--lang-'+v|lower+')'}}">
       <input name="{{control_name}}"
         type="radio" {{'checked' if v|lower == selected|lower else ''}}
         id="{{v|lower}}"

@@ -1,16 +1,22 @@
-{% macro show_toggle(control_name='toggle', values=('off', 'on'), selected='on',  badges_bg={}, onchange='', badge_diameter="16px") %}
-<label for="" class="Toggle">
-  {% for v in values %}
-  <label class="Badge" for="{{control_name}}-{{v|lower}}"
-      style="--badge-diameter:{{badge_diameter}};bg-{{loop.index|string}}: {{badges_bg[v] if v in badges else 'var(--bg-' ~ loop.index ~')'}}">
-    <input
-      name="{{control_name}}"
-      id="{{control_name}}-{{v|lower}}"
-      type="radio"
-      value="{{v}}" {{'checked' if v|lower == selected|lower else ''}}
-      onchange="{{onchange}}">
-    <span>{{_(v)}}</span>
+{% macro show_toggle(control_name='toggle', values=('off', 'on'),
+    selected='on', badge_color_bg_1='', badge_color_bg_2='', label_size='',
+    onchange='', badge_diameter='') %}
+  <label for="" class="Toggle"
+    style="
+    {{'--badge-color-bg-1:' ~ badge_color_bg_1 if badge_color_bg_1 else ''}};
+    {{'--badge-color-bg-2:' ~ badge_color_bg_2 if badge_color_bg_2 else ''}};
+    {{'--label-size:' ~ label_size if label_size else ''}};
+  ">
+    {% for v in values %}
+    <label class="Badge" for="{{control_name}}-{{v|lower}}">
+      <input
+        name="{{control_name}}"
+        id="{{control_name}}-{{v|lower}}"
+        type="radio"
+        value="{{v}}" {{'checked' if v|lower == selected|lower else ''}}
+        onchange="{{onchange}}">
+      <span>{{_(v)}}</span>
+    </label>
+    {% endfor %}
   </label>
-  {% endfor %}
-</label>
 {% endmacro %}

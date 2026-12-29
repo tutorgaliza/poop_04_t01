@@ -1,12 +1,21 @@
 @import 'components/task_list.css';
 @import 'components/language_switch.css';
 
+
+.Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: max(70vw, 700px);
+}
+
 #page-title {
   color: var(--secondary-color-border);
 }
 
+// es único en la página, es el formulario para añadir tarea
 #form-add-task {
-  width: 50vw;
+  width: max(50vw, 500px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -17,9 +26,9 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
-    height: fit-content;
   }
 
+  // título de la tarea
   &-title {
     width: 100%;
     padding: 5px;
@@ -28,9 +37,9 @@
     background-color: var(--bg-page-color-alpha);
   }
 
+  // botón de envío
   &-submit {
-    // height: 35px;
-    padding: 5px;
+    padding: 7px;
     background-color: var(--primary-color-bg);
     border-style: solid;
     border-color: var(--primary-color-border);
@@ -45,6 +54,28 @@
     scale: 1.1;
     cursor: pointer;
   }
+
+}
+.Task-List {
+  width: max(70vw, 400px);
+
+  @media (width < 900px) {
+    .Filter {
+      justify-content: center;
+    }
+  }
+
+  @media (width < 850px) {
+    .List {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .Task-Card {
+        width: 80%;
+      }
+    }
+  }
 }
 
 // el fondo del diálogo
@@ -52,28 +83,31 @@
     background-color: var(--backdrop-color);
 }
 
-// el tamaño máximo del diálogo
+// el diálogo en sí, como vamos a reutilizar la tarjeta
+// simplemente limitamos el tamaño máximo y ocultamos lo innecesario
 #dialog-task-card {
     border: none;
     padding: 0;
     background: transparent;
-    max-width: 90vw;
-    max-height: 90vh;
+    // max-width: 90vw;
+    // max-height: 90vh;
     overflow: visible;
 }
 
-
+// la tarjeta de tarea que se va a abrir dentro del diálogo
+// establecemos sus dimensiones
 #dialog-task-card .Task-Card {
     width: min(500px, 85vw);
     min-height: 200px;
+    max-height: 85vh;
 }
 
 
-/* El origen y destino deben compartir este nombre, se hace en JS */
+// El origen y destino deben compartir este nombre, se hace en JS
+// en este caso en javascript usará current-task como nombre de origen y destino
 ::view-transition-group(current-task) {
     animation-duration: 250ms;
     animation-timing-function: ease-in-out;
-    // animation-timing-function: cubic-bezier(.2, .8, .2, 1);
 }
 
 // Animación del resto de la página, básicamente del backdrop

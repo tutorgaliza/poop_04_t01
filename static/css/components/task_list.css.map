@@ -1,1 +1,1 @@
-{"version":3,"sourceRoot":"","sources":["../../../assets/scss/components/task_list.scss"],"names":[],"mappings":"AAAQ;AACA;AACA;AAYN;EACE;EACA;EACA;;AAGF;EAEE;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAIJ;EACE;EACA;EACA","file":"task_list.css"}
+{"version":3,"sourceRoot":"","sources":["../../../assets/scss/components/task_list.scss"],"names":[],"mappings":"AAAQ;AACA;AACA;AAER;EACE;;AAGA;EACE;EACA;EACA;EACA;EACA;EACA;;AAGF;EAGE;EAEA;EAEA;EAEA;;AAEA;EACE;EACA;EACA;;AAEA;EACE;EACA;;AAMN;EACE;EACA;EACA;EACA","file":"task_list.css"}

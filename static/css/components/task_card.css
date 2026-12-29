@@ -1,14 +1,12 @@
 .Task-Card {
-  width: 16rem;
-  min-height: 150px;
-  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  width: 17rem;
   height: fit-content;
   padding: 5px 10px;
   gap: 3px;
-  display: flex;
-  flex-direction: column;
   border-radius: 5px;
-  background-color: var(--primary-color-bg);
+  background-color: var(--primary-color);
   font-size: 1rem;
   transition: scale 0.1s ease;
 }
@@ -49,10 +47,6 @@
   color: var(--secondary-color-border);
   flex: 1;
   font-weight: bold;
-}
-.Task-Card-Actions-Right {
-  flex-direction: column-reverse;
-  align-items: end;
 }
 .Task-Card-Actions-Save, .Task-Card-Actions-Close, .Task-Card-Actions-Remove {
   padding: 4px;
@@ -136,10 +130,6 @@
   resize: none;
   width: 100%;
   font-size: 1.1rem;
-  background-color: var(--secondary-color-bg);
-}
-.Task-Card:has(.Task-Card-Completed) .Task-Card-Content {
-  background-color: var(--tertiary-color-bg);
 }
 .Task-Card-Title {
   border: none;
@@ -152,12 +142,19 @@
   border-bottom-color: var(--secondary-color-border);
 }
 .Task-Card-Content {
+  background-color: var(--primary-color-bg);
   field-sizing: content;
   padding: 10px;
   border-radius: 7px;
+  scrollbar-width: none;
+  scrollbar-color: var(--secondary-color-border) var(--secondary-color-bg);
 }
-.Task-Card-Content:focus {
+.Task-Card-Content:focus, .Task-Card-Content:hover {
   outline-color: var(--secondary-color-border);
+  scrollbar-width: thin;
+}
+.Task-Card:has(.Task-Card-Completed) .Task-Card-Content {
+  background-color: var(--tertiary-color-bg);
 }
 .Task-Card-Header {
   margin: 0px;

@@ -1,12 +1,33 @@
 .Switch {
+
+  // Valores por defecto
+
+  // colores
+
+  // fondo del switch
+  --color-bg: #87919f;
+  // borde del switch
+  --color-border:white;
+  // borde del badge
+  --badge-color-border: white;
+  // fondo del badge seleccionado
+  --badge-selected-color-bg: var(--tertiary-color-bg);
+  // color de fuente del seleccionado
+  --font-selected-color: white;
+  // color de fuente no seleccionado
+  --font-color: black;
+
+  // tamaños
+  --label-size: 1rem;
+
+
   display: flex;
   align-items: center;
   padding: 5px 5px;
   border-radius: 30px;
-  background-color: #87919f;
+  background-color: var(--color-bg);
   gap: 5px;
-  border: solid 1px white;
-  // outline: solid 1px white;
+  border: solid 1px var(--color-border);
 
 
   .Badge {
@@ -16,7 +37,6 @@
     align-items: center;
     justify-content: center;
     border-radius: 25px;
-    transition: transform 0.3s ease;
 
     input {
       position: absolute;
@@ -30,17 +50,18 @@
       justify-content: center;
       padding: 5px;
       align-items: center;
-      font-size: var(--label-size, 75%)
+      font-size: var(--label-size);
+      color: var(--font-color);
     }
 
     input:not(:checked) + span:hover {
-      color: white;
+      color: var(--font-selected-color);
     }
   }
 
   .Badge:has(input:checked) {
-    border: solid 2px white;
-    background: var(--selected-bg, var(--tertiary-color-bg));
+    border: solid 2px var(--badge-color-border);
+    background: var(--badge-selected-color-bg);
   }
 
 }

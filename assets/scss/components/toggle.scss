@@ -1,7 +1,12 @@
 .Toggle {
-  --bg-1: var(--primary-color-bg, wheat);
-  --bg-2: var(--tertiary-color-bg, lightgreen);
-  --default-diameter: 16px;
+  // valores por defecto
+
+  // colores
+  --badge-color-bg-1: var(--primary-color-bg);
+  --badge-color-bg-2: var(--tertiary-color-bg);
+
+  // tamaños
+  --label-size: 75%;
 
   display: inline-flex;
   align-items: center;
@@ -19,8 +24,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    // width: var(--badge-diameter, 16px);
-    // height: var(--badge-diameter, 16px);
     border-radius: 25px;
     transition: transform 0.3s ease;
     background: transparent;
@@ -31,7 +34,6 @@
       width: 0px;
       height: 0px;
     }
-
 
     // Accesibilidad mediante teclado
     input:focus-visible ~ .Slider {
