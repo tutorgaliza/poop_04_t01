@@ -1,3 +1,12 @@
+{#
+Componente Task-List
+
+tasks: tuple[Task]|list[Task] -> lista de tareas
+task_fields: tuple[str] -> nombres de las columnas|campos, para ordenar
+sorted_by: str -> nombre de la columna o campo para ordenar
+sorted_how: str -> modo de ordenación: asc | desc
+ #}
+
 {% macro show_task_list(tasks, task_fields, sorted_by='created', sorted_how='desc') %}
 {% from 'components/task_card.html' import show_task_card %}
 {% from 'components/toggle.html' import show_toggle %}

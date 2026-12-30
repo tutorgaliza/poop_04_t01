@@ -1,52 +1,70 @@
-{% macro show_task_card(task) %}
-<form action="{{url_for('root')}}" method="POST" class="Task-Card" data-task-id="{{task.id}}">
-  <div class="Task-Card-Actions">
-    <div class="Task-Card-Actions-Left">
-      <input type="hidden" name="task-id" value="{{task.id}}">
-      {{task.id}}
-    </div>
+{# Componente Task-Card
 
-    <div class="Task-Card-Actions-Right">
-      <input type="hidden" name='task-completed' value="{{task.completed}}">
-      <!--<input type="checkbox" class="Task-Card-Actions-Complete" {{ 'checked' if task.completed else '' }}>-->
-      {% if task.completed %}
-        <div class="Task-Card-Completed">
-          <span>{{ task.completed.strftime("%d-%m-%y") }}</span>
-          <span>{{ task.completed.strftime("%H:%M:%S") }}</span>
-        </div>
-        <button class="Task-Card-Actions-Resume" type="submit" name="action" value="resume-task" title="{{_('resume task')}}">✔</button>
-      {% else %}
-          <button class="Task-Card-Actions-Complete" type="submit" name="action" value="complete-task" title="{{_('finish task')}}">◷</button>
-      {% endif %}
-    </div>
-  </div>
-  <div class="Task-Card-Header">
-    <input type="text" class="Task-Card-Title" name="task-title" value ="{{ task.title }}">
-  </div>
-  <div class="Task-Card-Body">
-    <textarea name="task-content" value="{{ task.content }}" class="Task-Card-Content">{{ task.content }}</textarea>
-  </div>
-  <div class="Task-Card-Footer">
-    <div class="Task-Card-Created">
-      <span>{{_('created') | title}}</span>
-      <span>{{ task.created.strftime("%d-%m-%y") }}</span>
-      <span>{{ task.created.strftime("%H:%M:%S") }}</span>
-    </div>
+  task: Task -> recibe una instancia de Task #}
+
+{% macro show_task_card(task) %}
+  <form action="{{ url_for('root') }}" method="POST" class="Task-Card" data-task-id="{{ task.id }}">
     <div class="Task-Card-Actions">
       <div class="Task-Card-Actions-Left">
-        <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task" title="{{_('save task')}}">💾</button>
-        <button class="Task-Card-Actions-Close" type="submit" name="action" value="restore-task" title="{{_('quit without saving')}}">❌</button>
+        <input type="hidden" name="task-id" value="{{ task.id }}">
+        {{ task.id }}
       </div>
-      <div class="Task-Card-Actions-Right">
-        <button class="Task-Card-Actions-Remove" type="submit" name="action" value="remove-task" title="{{_('remove task')}}">🗑</button>
-      </div>
-    </div>
-    <div class="Task-Card-Modified">
-      <span>{{_('modified') | title}}</span>
-      <span>{{ task.modified.strftime("%d-%m-%y") }}</span>
-      <span>{{ task.modified.strftime("%H:%M:%S") }}</span>
-    </div>
-  </div>
 
-</form>
+      <div class="Task-Card-Actions-Right">
+        <input type="hidden" name='task-completed' value="{{ task.completed }}">
+        {# <input type="checkbox" class="Task-Card-Actions-Complete"
+        {{ 'checked' if task.completed else '' }}> #}
+        {% if task.completed %}
+          {# La fecha cuando se completó la tarea #}
+          <div class="Task-Card-Completed">
+            <span>{{ task.completed.strftime("%d-%m-%y") }}</span>
+            <span>{{ task.completed.strftime("%H:%M:%S") }}</span>
+          </div>
+          {# Reanudar tarea, el símbolo es el de tarea completada #}
+          <button class="Task-Card-Actions-Resume" type="submit" name="action" value="resume-task"
+            title="{{ _('resume task') }}">✔</button>
+        {% else %}
+          {# finalizar tarea #}
+          <button class="Task-Card-Actions-Complete" type="submit" name="action" value="complete-task"
+            title="{{ _('finish task') }}">◷</button>
+        {% endif %}
+      </div>
+    </div>
+    <div class="Task-Card-Header">
+      <input type="text" class="Task-Card-Title" name="task-title" value="{{ task.title }}">
+    </div>
+    <div class="Task-Card-Body">
+      <textarea name="task-content" class="Task-Card-Content" value="{{ task.content }}" >{{ task.content }}</textarea>
+    </div>
+    <div class="Task-Card-Footer">
+      {# fecha de creación de la tarea #}
+      <div class="Task-Card-Created">
+        <span>{{ _('created') | title }}</span>
+        <span>{{ task.created.strftime("%d-%m-%y") }}</span>
+        <span>{{ task.created.strftime("%H:%M:%S") }}</span>
+      </div>
+      <div class="Task-Card-Actions">
+        <div class="Task-Card-Actions-Left">
+          {# guardar la tarea #}
+          <button class="Task-Card-Actions-Save" type="submit" name="action" value="update-task"
+            title="{{ _('save task') }}">💾</button>
+          {# cerrar la tarea y no la guarda #}
+          <button class="Task-Card-Actions-Close" type="submit" name="action" value="restore-task"
+            title="{{ _('quit without saving') }}">❌</button>
+        </div>
+        <div class="Task-Card-Actions-Right">
+          {# eliminar la tarea #}
+          <button class="Task-Card-Actions-Remove" type="submit" name="action" value="remove-task"
+            title="{{ _('remove task') }}">🗑</button>
+        </div>
+      </div>
+      {# fecha de modificación de la tarea #}
+      <div class="Task-Card-Modified">
+        <span>{{ _('modified') | title }}</span>
+        <span>{{ task.modified.strftime("%d-%m-%y") }}</span>
+        <span>{{ task.modified.strftime("%H:%M:%S") }}</span>
+      </div>
+    </div>
+
+  </form>
 {% endmacro %}

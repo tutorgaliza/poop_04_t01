@@ -1,7 +1,24 @@
-{% macro show_switch(control_name='switch', values=(), selected_bg='',  selected='',
-        onchange='', color_bg='', color_border='',
-        badge_selected_color_bg='', badge_color_border='' ,font_selected_color='',
-        font_color='', label_size='') %}
+{#
+Componente Switch
+
+control-name: el nombre del control que se va a usar en el formulario
+values: tuple[str] -> valores que se visualizan en el Switch
+selected: str -> el valor escogido dentro de los valores suministrados
+selected_bg: str -> el fondo del valor escogido dentro de los valores suministrados
+color_bg: str -> El color de fondo de switch
+color_border: str -> El color de fondo de switch
+badge_selected_color_bg: str -> color de fondo del badge seleccionado
+badges_bg: dict[str, str] -> Los background del badge
+badge_color_border: str -> El color de borde del badge
+font_selected_color: str -> color de fuente seleccionado
+font_color: str -> color de fuente de los no seleccionados
+label_size: str -> tamaño de la etiqueta dentro del badge en formato css
+onchange: str -> función (en JS se pone el cuerpo de la función, el código a ejecutar)
+#}
+
+{% macro show_switch(control_name='switch', values=(), selected='', selected_bg='',
+        color_bg='', color_border='', badge_selected_color_bg='', badge_color_border='',
+        font_selected_color='', font_color='', label_size='', onchange='') %}
   <div class="Switch"
       style="{{'--label-size:' ~ label_size if label_size else ''}};
         {{'--color-bg:' ~ color_bg if color_bg else ''}};

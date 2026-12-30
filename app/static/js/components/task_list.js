@@ -189,7 +189,7 @@ window.addEventListener("load", () => {
 // esta parte anima la fluidez y colocación de las tarjetas en el grid o columnas
 // para eso debemos llevar las posiciones y las animaciones de cada tarjeta individualmente
 const taskList = document.querySelector(".Task-List");
-const taskCards = taskList.querySelectorAll(":scope > .Task-Card");
+const taskCards = taskList.querySelectorAll(":scope .Task-Card");
 
 const positions = new WeakMap();
 const animations = new WeakMap();

@@ -1,6 +1,23 @@
-{% macro show_toggle(control_name='toggle', values=('off', 'on'),
-    selected='on', badge_color_bg_1='', badge_color_bg_2='', label_size='',
-    onchange='', badge_diameter='') %}
+{#
+Componente Toogle
+
+control-name: el nombre del control que se va a usar en el formulario
+values: tuple[str] -> valores que se visualizan en el Switch
+selected: str -> el valor escogido dentro de los valores suministrados
+badge_color_bg_1: str -> El color de fondo del badge 1
+badge_color_bg_2: str -> El color de fondo del badge 2
+badge_color_border_1: str -> El color de borde del badge 1
+badge_color_border_2: str -> El color de borde del badge 2
+font_color_1: str -> color de fuente del primer elemento
+font_color_2: str -> color de fuente del segundo elemento
+badge_diameter: str -> El tamaño del badge seleccionado
+label_size: str -> tamaño de la etiqueta dentro del badge en formato css
+onchange: str -> función (en JS se pone el cuerpo de la función, el código a ejecutar)
+#}
+
+{% macro show_toggle(control_name='toggle', values=('off', 'on'), selected='on',
+            badge_color_bg_1='', badge_color_bg_2='', badge_diameter='',
+            label_size='', onchange='') %}
   <label for="" class="Toggle"
     style="
     {{'--badge-color-bg-1:' ~ badge_color_bg_1 if badge_color_bg_1 else ''}};

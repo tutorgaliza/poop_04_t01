@@ -1,23 +1,33 @@
-{% macro show_language_switch(control_name='language', values=('ES','GL','EN'),
-          badges={},  selected='ES', onchange='', color_bg="", color_border="",
-          badge_color_border="", badge_size="") %}
-  <div class="Language-Switch"
-    style="
-      {{'--color-bg:' ~ color_bg if color_bg else ''}};
-      {{'--color-border:' ~ color_border if color_border else ''}};
-      {{'--badge-color-border:' ~ badge_color_border if badge_color_border else ''}};
-      {{'--badge-size:' ~ badge_size if badge_size else ''}};
+{# Componente Language-Switch
+
+control-name: el nombre del control que se va a usar en el formulario
+values: tuple[str] -> valores que se visualizan en el Switch
+selected: str -> el valor escogido dentro de los valores suministrados
+color_bg: str -> El color de fondo de language-switch
+color_border: str -> El color de fondo de language-switch
+badges_bg: dict[str, str] -> Los background del badge
+badge_color_border: str -> El color de borde del badge
+badge_size: str -> tamaño del badge en formato css
+onchange: str -> función (en JS se pone el cuerpo de la función, el código a ejecutar) #}
+
+{% macro show_language_switch(control_name='language',
+          values=('ES','GL','EN'), selected='ES',
+          color_bg="", color_border="", badges_bg={},
+          badge_color_border="", badge_size="", onchange='') %}
+<div class="Language-Switch" style="
+      {{ '--color-bg:' ~ color_bg if color_bg else '' }};
+      {{ '--color-border:' ~ color_border if color_border else '' }};
+      {{ '--badge-color-border:' ~ badge_color_border if badge_color_border else '' }};
+      {{ '--badge-size:' ~ badge_size if badge_size else '' }};
   ">
-    {% for v in values %}
-    <label class = "Badge" for="{{v|lower}}"
-        style="background: {{badges[v] if v in badges else 'var(--lang-'+v|lower+')'}}">
-      <input name="{{control_name}}"
-        type="radio" {{'checked' if v|lower == selected|lower else ''}}
-        id="{{v|lower}}"
-        value="{{v | lower}}"
-        onchange="{{onchange}}">
-        <span>{{v | upper}}</span>
+  {% for v in values %}
+    <label class="Badge" for="{{ v|lower }}"
+      style="background: {{ badges_bg[v] if v in badges_bg else 'var(--lang-'+v|lower+')' }}">
+      <input name="{{ control_name }}" type="radio"
+        {{ 'checked' if v|lower == selected|lower else '' }} id="{{ v|lower }}"
+        value="{{ v | lower }}" onchange="{{ onchange }}">
+      <span>{{ v | upper }}</span>
     </label>
-    {% endfor %}
-  </div>
+  {% endfor %}
+</div>
 {% endmacro %}
