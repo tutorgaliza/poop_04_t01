@@ -1,13 +1,13 @@
-from datetime import UTC, datetime
 from contextlib import closing
+from datetime import UTC, datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 
+from core.bootstrap.databases_bootstrap import create_connection
 from core.entities.task import TaskField
 
-from core.bootstrap.app_bootstrap import create_task_service, create_connection
-
 from .extensions import app_config
+from .extensions import task_service as ts
 
 
 def get_locale():
@@ -69,7 +69,8 @@ def register_routes(app: Flask):
                 if param.lower() in tuple(map(str, TaskField)):
                     session['sorted-by'] = param
         with closing(create_connection(db_config=app_config.db)) as conn:
-            ts = create_task_service(db_conn=conn, db_config=app_config.db)
+            # ts = create_task_service(db_conn=conn, db_config=app_config.db)
+            ts.refresh(conn, db_config=app_config.db)
             return render_template(
                 'index.html',
                 tasks=ts.get_all(
@@ -93,7 +94,8 @@ def register_routes(app: Flask):
         completed = datetime.fromisoformat(completed) if completed else None
 
         with closing(create_connection(db_config=app_config.db)) as conn:
-            ts = create_task_service(conn, db_config=app_config.db)
+            # ts = create_task_service(conn, db_config=app_config.db)
+            ts.refresh(conn, db_config=app_config.db)
             ts.add(title=title, content=content, completed=completed)
 
         return redirect(url_for('root'))
@@ -104,7 +106,8 @@ def register_routes(app: Flask):
         action = action.lower()
 
         with closing(create_connection(db_config=app_config.db)) as conn:
-            ts = create_task_service(conn, db_config=app_config.db)
+            # ts = create_task_service(conn, db_config=app_config.db)
+            ts.refresh(conn, db_config=app_config.db)
             match action:
                 case 'edit-task':
                     # esto permite pasar esa url directamente al navegador sin que haya redirección

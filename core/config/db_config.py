@@ -21,3 +21,4 @@ class DbConfig:
 
     def to_dict(self) -> dict:
         asdict(self)
+

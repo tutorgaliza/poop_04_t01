@@ -4,12 +4,21 @@ from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask
 
-from core.bootstrap.app_bootstrap import sqlite_init
+from core.bootstrap.databases_bootstrap import sqlite_init
 
 from .config import Config
 from .extensions import app_config
 
+"""
+Se podría crear un archivo a parte: app.py
+y desde aqui importarlo y exportarlo de nuevo
 
+Esto es la configuración concreta de una instancia de la aplicación
+- Configuraciones de instancia: base de datos, tema, idiomas, rutas, variables de entorno
+- Inicializaciones y registros de instancia: Bases de datos, Flask, rutas
+"""
+
+# recupera las propiedades de un objeto: nombre y valor
 def get_properties(obj):
     return {
         name: getattr(obj, name)
@@ -17,12 +26,12 @@ def get_properties(obj):
         if isinstance(getattr(type(obj), name, None), property)
     }
 
-
+# recupera los campos de una clase
 def get_fields(cls):
     return [name for name in dir(cls) if isinstance(getattr(cls, name), property)]
 
 # creamos la app, aquí le pasamos la configuración, simula la inyección y puedes
-# cambiar la app sin tocar el código base, desde el main
+# cambiar la app sin tocar el código base, desde el main.py o run.py
 def create_app(config: Config=app_config) -> Flask:
 
     # carga las variables de entorno, archivos que empiezan con un punto
@@ -38,14 +47,13 @@ def create_app(config: Config=app_config) -> Flask:
 
     config.db.database_path = Path(app.instance_path) / 'todo.db'
 
-    # inicializamos la base de datos
+    # inicializamos la base de datos, construimos la base de datos y tablas
     sqlite_init(config.db.database_path)
 
 
     # se puede usar una clase config y pasarsela a la configuracion de flask
     # con el método from_object(atributos en mayúsculas) o from_map
     # pero yo he preferido tiparla y usar enums, además ya la tenía creada
-
 
      # Configuración
     # app.config.from_object(config)
@@ -58,15 +66,20 @@ def create_app(config: Config=app_config) -> Flask:
     # app.secret_key = os.environ["APP_SECRET_KEY"]
 
     # voy a usar la función que ya proporciona flask para cargar variables de entorno
+    # importante al cargarla en config les quita el prefijo
     app.config.from_prefixed_env(prefix='APP')
+    print(app.config['SECRET_KEY'])
 
 
-    # si queremos que en las plantillas jinja se puedan usar ciertas funciones globales
+    # funciones globales que se pueden usar en las plantillas jinja,
+    # ahora ya no hacen falta pero dejo el código para el estudio
     app.jinja_env.globals['get_properties'] = get_properties
     app.jinja_env.globals['get_fields'] = get_fields
 
     # Inicialización de extensiones, evitando dependencias circulares
     # como es una app simple no vamos a utilzar blueprints para las rutas
+    # recomiendo usar blueprints para categorizar las rutas
+    # algo así se hace con features o domain en ciertas arquitecturas
     from .extensions import babel
     from .routes import get_locale, register_routes
 
