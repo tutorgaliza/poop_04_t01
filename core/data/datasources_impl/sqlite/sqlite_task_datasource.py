@@ -50,7 +50,7 @@ class SqliteTaskDatasource(TaskDatasource):
 
     def insert(
         self,
-        id: str = '',
+        id: str,
         title: str = '',
         content: str = '',
         completed: datetime | None = None,
@@ -58,8 +58,8 @@ class SqliteTaskDatasource(TaskDatasource):
         modified: datetime | None = None,
     ) -> TaskDto | None:
         now = datetime.now(UTC)
-        if not id:
-            id = SqliteTaskDatasource.generate_id()
+        # if not id:
+        #     id = SqliteTaskDatasource.generate_id()
         if not created:
             created = now
         if not modified:
@@ -192,7 +192,3 @@ class SqliteTaskDatasource(TaskDatasource):
                 """,
             ).fetchall()
         return tuple(TaskDto(**row) for row in rows)
-
-    @staticmethod
-    def generate_id() -> int:
-        return secrets.token_urlsafe(6)

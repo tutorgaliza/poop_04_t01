@@ -109,5 +109,4 @@ class TaskDatasource(Protocol):
         if not isinstance(asc, bool):
             raise TypeError(f'asc: {asc} debe ser un valor booleano')
 
-    @abstractmethod
-    def generate_id(self) -> str: ...
+    

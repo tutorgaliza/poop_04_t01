@@ -1,3 +1,4 @@
+import secrets
 from datetime import datetime
 
 from ...data.datasources.task_datasource import (
@@ -12,7 +13,6 @@ from ...repositories.task_repository import TaskRepository
 class LocalTaskRepository(TaskRepository):
     def __init__(self, datasource: TaskDatasource):
         self._datasource = datasource
-
 
     def get_datasource(self) -> TaskDatasource:
         return self._datasource
@@ -29,7 +29,10 @@ class LocalTaskRepository(TaskRepository):
     ) -> Task | None:
         super().add(title=title, content=content, completed=completed)
         task = self._datasource.insert(
-            title=title, content=content, completed=completed
+            id=LocalTaskRepository.generate_id(),
+            title=title,
+            content=content,
+            completed=completed,
         )
         if task is not None:
             return LocalTaskRepository.task_from_dto(task)
@@ -96,3 +99,9 @@ class LocalTaskRepository(TaskRepository):
     @staticmethod
     def task_from_dto(task: TaskDto) -> Task:
         return Task(**task.to_dict())
+
+    # genera un token seguro para la url, no todos los caracteres son permitidos
+    # aunque 6 no es mucho, para hacer pruebas llega, permite millones de ids en base64
+    @staticmethod
+    def generate_id() -> int:
+        return secrets.token_urlsafe(6)
