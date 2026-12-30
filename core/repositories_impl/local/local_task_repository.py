@@ -13,6 +13,14 @@ class LocalTaskRepository(TaskRepository):
     def __init__(self, datasource: TaskDatasource):
         self._datasource = datasource
 
+
+    def get_datasource(self) -> TaskDatasource:
+        return self._datasource
+
+    def set_datasource(self, datasource: TaskDatasource):
+        super().set_datasource()
+        self._datasource = datasource
+
     def add(
         self,
         title: str = '',

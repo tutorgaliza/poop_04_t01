@@ -1,0 +1,23 @@
+from dataclasses import asdict, dataclass
+from enum import StrEnum
+
+
+class DatasourceType(StrEnum):
+    MYSQL = 'MySQL'
+    SQALCHEMY = 'SQLAlchemy'
+    SQLITE = 'SQLite'
+
+
+class RepositoryType(StrEnum):
+    LOCAL = 'Local'
+    REMOTE = 'Remote'
+
+@dataclass
+class DbConfig:
+    database_path: str = './instance/todo.db'
+    repository_type: RepositoryType = RepositoryType.LOCAL
+    datasource_type: DatasourceType = DatasourceType.SQLITE
+    overwrite_database: bool = False
+
+    def to_dict(self) -> dict:
+        asdict(self)

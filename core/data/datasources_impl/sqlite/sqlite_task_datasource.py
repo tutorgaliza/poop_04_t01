@@ -10,6 +10,14 @@ from ...dtos.task_dto import TaskDto
 class SqliteTaskDatasource(TaskDatasource):
     table_name = 'tasks'
 
+    def get_connection(self) -> Connection:
+        return self._client
+
+    def set_connection(self, connection: Connection) :
+        if not isinstance(connection, Connection):
+            raise TypeError(f'connection: {connection} debe un objeto sqlite3.Connection')
+        self._client = connection
+
     def __init__(self, client: Connection):
         self._client = client
         # prefiero controlar cuando hacer commit y cuando empiezan las transacciones

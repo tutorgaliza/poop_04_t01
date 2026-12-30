@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from typing import Protocol
+from typing import Protocol, Any
 from datetime import datetime
 from enum import StrEnum
 
@@ -16,6 +16,12 @@ class TaskFieldDatasource(StrEnum):
 
 
 class TaskDatasource(Protocol):
+    @abstractmethod
+    def get_connection(self) -> Any: ...
+
+    @abstractmethod
+    def set_connection(self, connection: Any) : ...
+
     @abstractmethod
     def create_table(self, overwrite: bool) -> bool:
         if not isinstance(overwrite, bool):

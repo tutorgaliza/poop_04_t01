@@ -4,8 +4,17 @@ from enum import StrEnum
 from typing import Protocol
 
 from ..entities.task import Task, TaskField
+from ..data.datasources.task_datasource import TaskDatasource
 
 class TaskRepository(Protocol):
+    @abstractmethod
+    def get_datasource() -> TaskDatasource: ...
+
+    @abstractmethod
+    def set_datasource(datasource: TaskDatasource) :
+        if  not isinstance(datasource, TaskDatasource):
+            raise TypeError(f'datasource: {datasource} debe ser un tipo TaskDatasource')
+
     @abstractmethod
     def add(self, title: str | None, content: str | None, completed: datetime | None) -> Task | None:
         if title is not None and not isinstance(title, str):
