@@ -17,10 +17,10 @@ class Config:
     # es importante usar default_Factory para que el decorador dataclass
     # cree una instancia diferente de db , hago algo parecido a self.db = DbConfig()
     db: DbConfig = field(default_factory=DbConfig)
-    languages: tuple[Language] = tuple(Language)
+    languages: tuple[Language,...] = tuple(Language)
     default_language: Language = Language.ES
 
     def to_dict(self) -> dict:
         # es muy útil porque va recursivamente transformando todo en diccionarios y listas
         # con copia profunda
-        asdict(self)
+        return asdict(self)

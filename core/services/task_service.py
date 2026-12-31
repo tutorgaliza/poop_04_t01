@@ -13,7 +13,7 @@ class TaskService:
     # esta restablece la conexion al repositorio,
     # esta pensado pare soportar todos los tipos de repositorio
     def refresh(
-        self, connection: sqlite3.Connection | None = None, db_config: DbConfig = None
+        self, connection: sqlite3.Connection | None = None, db_config: DbConfig | None = None
     ) -> 'TaskService':
         if connection is not None and not isinstance(connection, sqlite3.Connection):
             raise TypeError(f'tipo de conexión no soportada {connection}')
@@ -55,7 +55,7 @@ class TaskService:
         self,
         sortedBy: TaskField = TaskField.MODIFIED,
         sortedHow: str = 'asc',
-    ) -> list[Task]:
+    ) -> tuple[Task, ...]:
         return self.repo.get_all(sortedBy=sortedBy, asc=sortedHow.lower() == 'asc')
 
     def get(self, id: str) -> Task | None:
@@ -66,5 +66,5 @@ class TaskService:
         ids: str | tuple[str],
         sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
-    ) -> tuple[Task] | None:
+    ) -> tuple[Task, ...] | None:
         return self.repo.get_many(ids=ids, sortedBy=sortedBy, asc=asc)

@@ -1,4 +1,5 @@
 import inspect
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -53,7 +54,7 @@ def create_app(config: Config = app_config) -> Flask:
     # Creación del directorio instance
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
 
-    config.db.database_path = Path(app.instance_path) / 'todo.db'
+    config.db.database_path = os.path.join(app.instance_path, 'todo.db')
 
     # inicializamos la base de datos, construimos la base de datos y tablas
     sqlite_init(config.db.database_path)

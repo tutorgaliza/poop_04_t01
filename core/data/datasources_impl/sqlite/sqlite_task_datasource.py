@@ -1,6 +1,5 @@
+from datetime import UTC, datetime
 from sqlite3 import Connection, Row
-import secrets
-from datetime import datetime, UTC
 
 from ...datasources.task_datasource import TaskDatasource, TaskFieldDatasource
 from ...dtos.task_dto import TaskDto
@@ -29,7 +28,7 @@ class SqliteTaskDatasource(TaskDatasource):
         # permite acceder por nombre de columna, además de posición
         self._client.row_factory = Row
 
-    def create_table(self, overwrite: bool = False):
+    def create_table(self, overwrite: bool = False) -> bool:
         super().create_table(overwrite=overwrite)
         # como usamos autocommit a False, usar with conlleva varias ventajas
         # primero hace autocommit al final de las sentencias, todo va en la misma transacción
@@ -51,12 +50,13 @@ class SqliteTaskDatasource(TaskDatasource):
                 )
             """,
             )
+        return True
 
     def insert(
         self,
         id: str,
-        title: str = '',
-        content: str = '',
+        title: str | None = '',
+        content: str | None = '',
         completed: datetime | None = None,
         created: datetime | None = None,
         modified: datetime | None = None,
@@ -68,6 +68,10 @@ class SqliteTaskDatasource(TaskDatasource):
             created = now
         if not modified:
             modified = now
+        if title is None:
+            title = ''
+        if content is None:
+            content = ''
         super().insert(
             id=id,
             title=title,
@@ -103,8 +107,8 @@ class SqliteTaskDatasource(TaskDatasource):
     def update(
         self,
         id: str,
-        title: str = '',
-        content: str = '',
+        title: str | None = '',
+        content: str | None = '',
         completed: datetime | None = None,
         modified: datetime | None = None,
     ) -> TaskDto | None:
@@ -113,6 +117,10 @@ class SqliteTaskDatasource(TaskDatasource):
             raise ValueError('El id no puede estar vacío')
         if not modified:
             modified = now
+        if title is None:
+                    title = ''
+        if content is None:
+            content = ''
         super().update(
             id=id, title=title, content=content, completed=completed, modified=modified
         )
@@ -155,7 +163,7 @@ class SqliteTaskDatasource(TaskDatasource):
         ids: str | tuple[str],
         sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
         asc: bool = False,
-    ) -> tuple[TaskDto] | None:
+    ) -> tuple[TaskDto, ...] | None:
         if not ids:
             raise ValueError('El id no debe estar vacio')
         super().select_many(ids=ids, sortedBy=sortedBy, asc=asc)
@@ -189,7 +197,7 @@ class SqliteTaskDatasource(TaskDatasource):
         self,
         sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
         asc: bool = False,
-    ) -> tuple[TaskDto]:
+    ) -> tuple[TaskDto, ...]:
         super().select_all(sortedBy=sortedBy, asc=asc)
         with self._client:
             rows = self._client.execute(

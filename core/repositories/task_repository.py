@@ -1,18 +1,18 @@
 from abc import abstractmethod
 from datetime import datetime
-from enum import StrEnum
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from ..data.datasources.task_datasource import TaskDatasource
 from ..entities.task import Task, TaskField
 
 
+@runtime_checkable
 class TaskRepository(Protocol):
     @abstractmethod
-    def get_datasource() -> TaskDatasource: ...
+    def get_datasource(self) -> TaskDatasource: ...
 
     @abstractmethod
-    def set_datasource(datasource: TaskDatasource):
+    def set_datasource(self, datasource: TaskDatasource):
         if not isinstance(datasource, TaskDatasource):
             raise TypeError(f'datasource: {datasource} debe ser un tipo TaskDatasource')
 
@@ -50,7 +50,7 @@ class TaskRepository(Protocol):
             raise TypeError(f'id: {id} debe ser una cadena')
 
     @abstractmethod
-    def get_all(self, sortedBy: TaskField, asc: bool = False) -> list[Task]:
+    def get_all(self, sortedBy: TaskField, asc: bool = False) -> tuple[Task, ...]:
         if not isinstance(sortedBy, str):
             raise TypeError(
                 f'sortedBy: {sortedBy} debe ser un campo válido de la tarea'
@@ -64,7 +64,7 @@ class TaskRepository(Protocol):
         ids: str | tuple[str],
         sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
-    ) -> tuple[Task] | None:
+    ) -> tuple[Task, ...] | None:
         if not isinstance(ids, (str, tuple)):
             raise TypeError(f'ids: {ids} debe ser una cadena o tupla de cadenas')
         if not isinstance(sortedBy, str):

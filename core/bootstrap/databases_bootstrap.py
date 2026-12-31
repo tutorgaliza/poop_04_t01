@@ -11,7 +11,8 @@ def sqlite_init(database: str = 'todo.db', overwrite: bool = False):
         task_source = SqliteTaskDatasource(conn)
         task_source.create_table(overwrite=overwrite)
 
-def create_connection(db_config: DbConfig = None) -> sqlite3.Connection:
+def create_connection(db_config: DbConfig) -> sqlite3.Connection:
+    connection = None
     match db_config.datasource_type:
         case DatasourceType.MYSQL:
             ...
@@ -19,4 +20,6 @@ def create_connection(db_config: DbConfig = None) -> sqlite3.Connection:
             ...
         case DatasourceType.SQLITE:
             connection = sqlite3.Connection(db_config.database_path)
+    if connection is None:
+        raise ConnectionError('No se pudo establecer la conexión a la base de datos')
     return connection

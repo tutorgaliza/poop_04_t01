@@ -30,13 +30,13 @@ class LocalTaskRepository(TaskRepository):
         return self._datasource
 
     def set_datasource(self, datasource: TaskDatasource):
-        super().set_datasource()
+        super().set_datasource(datasource)
         self._datasource = datasource
 
     def add(
         self,
-        title: str = '',
-        content: str = '',
+        title: str | None = None,
+        content: str | None = None,
         completed: datetime | None = None,
     ) -> Task | None:
         """
@@ -56,8 +56,8 @@ class LocalTaskRepository(TaskRepository):
     def update(
         self,
         id: str,
-        title: str = '',
-        content: str = '',
+        title: str | None = None,
+        content: str | None = None,
         completed: datetime | None = None,
     ) -> Task | None:
         super().update(id=id, title=title, content=content, completed=completed)
@@ -75,9 +75,9 @@ class LocalTaskRepository(TaskRepository):
 
     def get_all(
         self,
-        sortedBy: TaskField = TaskField.MODIFIED,
+        sortedBy: TaskField = TaskField.CREATED,
         asc: bool = False,
-    ) -> tuple[Task]:
+    ) -> tuple[Task, ...]:
         super().get_all(sortedBy=sortedBy, asc=asc)
         # usando compresiones de tuplas, y usando el operador ** para desempaquetar un diccionario
         # tambien casteo el string en el tipo enumerado, asc es un booleano,
@@ -103,7 +103,7 @@ class LocalTaskRepository(TaskRepository):
         ids: str | tuple[str],
         sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
-    ) -> tuple[Task] | None:
+    ) -> tuple[Task, ...] | None:
         """
         obtiene una o varias tareas correspondientes a los ids
         si no hay ninguno devuelve None
@@ -122,5 +122,5 @@ class LocalTaskRepository(TaskRepository):
     # genera un token seguro para la url, no todos los caracteres son permitidos
     # aunque 6 no es mucho, para hacer pruebas llega, permite millones de ids en base64
     @staticmethod
-    def generate_id() -> int:
+    def generate_id() -> str:
         return secrets.token_urlsafe(6)

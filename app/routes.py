@@ -1,12 +1,11 @@
 from contextlib import closing
 from datetime import UTC, datetime
 
-from core.bootstrap.databases_bootstrap import create_connection
 from flask import Flask, redirect, render_template, request, session, url_for
 
+from core.bootstrap.databases_bootstrap import create_connection
 from core.entities.task import TaskField
 
-from .config import Config, Language
 from .extensions import app_config
 from .extensions import task_service as ts
 
@@ -25,9 +24,9 @@ def register_routes(app: Flask):
         # si recibimos acciones por el formulario
         params = dict(request.form)
         if 'language' in params:
-            return translate(params.get('language').lower())
+            return translate(params['language'].lower())
         elif 'action' in params:
-            action = params.get('action')
+            action = params['action']
             match action:
                 case 'add-task':
                     return add_task()
@@ -48,8 +47,9 @@ def register_routes(app: Flask):
                 # sino es una accion predefinida anteriormente será un
                 # que trabaje contra una tarea en concreto y tendrá su id
                 case _:
-                    id = params.get('task-id')
-                    return run_action_task(id=id, action=action)
+                    if 'task-id' in params:
+                        id = params['task-id']
+                        return run_action_task(id=id, action=action)
         # muestra la vista
         return list_tasks()
 
@@ -66,20 +66,20 @@ def register_routes(app: Flask):
     # esta no tiene redirección, está hecho adrede por si alguien está
     # usando get y la url, se puede copiar y pasársela a alguien
     @app.route('/list-tasks/<action>/<param>', methods=['GET', 'POST'])
-    def list_tasks(action: str = '', param: str = ''):
-        action = action.lower()
-        # ts = task_service()
+    def list_tasks(action: str|None = None, param: str|None = None):
         if not 'sorted-how' in session:
             session['sorted-how'] = 'desc'
         if not 'sorted-by' in session:
             session['sorted-by'] = 'created'
-        match action:
-            case 'sorted-how':
-                if param.lower() in ('asc', 'desc'):
-                    session['sorted-how'] = param
-            case 'sorted-by':
-                if param.lower() in tuple(map(str, TaskField)):
-                    session['sorted-by'] = param
+        if action is not None and param is not None:
+            action = action.lower()
+            match action:
+                case 'sorted-how':
+                    if param.lower() in ('asc', 'desc'):
+                        session['sorted-how'] = param
+                case 'sorted-by':
+                    if param.lower() in tuple(map(str, TaskField)):
+                        session['sorted-by'] = param
         with closing(create_connection(db_config=app_config.db)) as conn:
             # tal como funcionan las rutas y sqlite en flask, crean un nuevo contexto
             # hay que crear otra conexión a la base de datos y actualizar la conexion
@@ -88,13 +88,13 @@ def register_routes(app: Flask):
             return render_template(
                 'index.html',
                 tasks=ts.get_all(
-                    sortedBy=TaskField(session.get('sorted-by')),
-                    sortedHow=session.get('sorted-how'),
+                    sortedBy=TaskField(session['sorted-by']),
+                    sortedHow=session['sorted-how'],
                 ),
                 task_fields=tuple(map(str, TaskField)),
                 language=session.get('language') or app_config.default_language,
-                sorted_by=session.get('sorted-by'),
-                sorted_how=session.get('sorted-how'),
+                sorted_by=session['sorted-by'],
+                sorted_how=session['sorted-how'],
             )
 
     # agrega una tarea, si usas getter no te deja establecer los valores
@@ -136,20 +136,21 @@ def register_routes(app: Flask):
                     return root()
                 case 'update-task':
                     params = dict(request.form)
-                    id = params.get('task-id')
-                    title = params.get('task-title') or ''
-                    content = params.get('task-content') or ''
-                    completed = params.get('task-completed')
-                    # Los formularios envían los valores de los campos como texto
-                    completed = (
-                        datetime.fromisoformat(completed)
-                        if completed is not None and completed.lower() != 'none'
-                        else None
-                    )
-                    # por ahora actualiza siempre la tarjeta, habría que comprobar
-                    # con una función hash que el contenido y título han cambiado
-                    # para así no actualizar siempre la fecha de modificación
-                    ts.update(id=id, title=title, content=content, completed=completed)
+                    if 'task-id' in params:
+                        id = params['task-id']
+                        title = params.get('task-title') or ''
+                        content = params.get('task-content') or ''
+                        completed = params.get('task-completed')
+                        # Los formularios envían los valores de los campos como texto
+                        completed = (
+                            datetime.fromisoformat(completed)
+                            if completed is not None and completed.lower() != 'none'
+                            else None
+                        )
+                        # por ahora actualiza siempre la tarjeta, habría que comprobar
+                        # con una función hash que el contenido y título han cambiado
+                        # para así no actualizar siempre la fecha de modificación
+                        ts.update(id=id, title=title, content=content, completed=completed)
                 case 'complete-task' | 'resume-task':
                     task = ts.get(id)
                     if task is not None:

@@ -22,4 +22,4 @@ class DbConfig:
     overwrite_database: bool = False
 
     def to_dict(self) -> dict:
-        asdict(self)
+        return asdict(self)
