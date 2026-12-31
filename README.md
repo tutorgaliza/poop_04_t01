@@ -449,12 +449,14 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   pip install flask-babel
   ```
 
-  **Crear babel.cfg en la raíz del proyecto**
+  **Crear babel.cfg dentro de la carpeta donde esta la app flask**
 
   ```cfg
   [python: **.py]
 
   [jinja2: **/templates/**.html]
+
+  encoding = utf-8
   ```
 
   *si usas pybabel dentro del entorno virtual no hace falta poner `uv run pybabel`*
@@ -462,13 +464,13 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   **Extraer los textos de las plantillas**
 
   ```shell
-  pybabel extract -F babel.cfg -o messages.pot app
+  pybabel extract -F app/babel.cfg -o app/messages.pot app
   ```
 
   **Crear archivos de traducción** ***(solo 1 vez)***
 
   ```shell
-  pybabel init -i messages.pot -d app/translations -l en
+  pybabel init -i app/messages.pot -d app/translations -l en
   ```
 
   **Editar los archivos messages.po, con las traducciones deseadas**
@@ -496,9 +498,21 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   ```shell
   uv run pybabel extract -F babel.cfg -o messages.pot app
 
-  uv run pybabel update -i messages.pot -d app/translations
+  uv run pybabel update -i app/messages.pot -d app/translations
 
   uv run pybabel compile -d app/translations
+  ```
+
+  **Si quieres otro directorio diferente a translations**
+
+  Además de cambiarlo arriba en los comandos anteriores, debes cambiarlo en la configuración de la app de flask
+
+  ```python
+  app = Flask(__name__)
+   ...
+  app.config['BABEL_TRANSLATION_DIRECTORIES'] = 'translations'
+   ...
+  Babel(app, locale_selector=get_locale)
   ```
 
 ### **PYTHON_DOTENV**
