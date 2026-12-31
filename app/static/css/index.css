@@ -61,7 +61,7 @@
     flex-direction: column;
     align-items: center;
   }
-  .Task-List .List .Task-Card-Card {
+  .Task-List .List .Task-Card {
     width: 80%;
   }
 }
