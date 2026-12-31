@@ -42,8 +42,9 @@ def get_properties(obj: object) -> dict:
 # creamos la app, aquí le pasamos la configuración, simula la inyección y puedes
 # cambiar la app sin tocar el código base, desde el main.py o run.py
 def create_app(config: Config = app_config) -> Flask:
-    # carga las variables de entorno, archivos que empiezan con un punto
-    load_dotenv()
+    # carga las variables de entorno
+    env_path = Path(__file__).resolve().parent / ".env"
+    load_dotenv(env_path)
 
     # Crear la aplicación, pasándole el nombre de módulo, que es app
     # flash lo usará para importar este módulo al crear la aplicación flask
