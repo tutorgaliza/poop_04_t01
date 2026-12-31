@@ -9,8 +9,8 @@ class ServiceError(Exception):
     pass
 
 def create_task_service(
+    db_config: DbConfig,
     db_conn: sqlite3.Connection | None = None,
-    db_config: DbConfig | None = None,
 ) -> TaskService:
     task_repo = create_task_repository(db_connection= db_conn, db_config=db_config)
     if task_repo is None:

@@ -4,7 +4,7 @@ from datetime import datetime
 from ...data.datasources.task_datasource import (
     TaskDatasource,
     TaskDto,
-    TaskFieldDatasource,
+    TaskDtoField,
 )
 from ...entities.task import Task, TaskField
 from ...repositories.task_repository import TaskRepository
@@ -85,7 +85,7 @@ class LocalTaskRepository(TaskRepository):
         return tuple(
             Task(**task.to_dict())
             for task in self._datasource.select_all(
-                sortedBy=TaskFieldDatasource(sortedBy), asc=asc
+                sortedBy=TaskDtoField(sortedBy), asc=asc
             )
         )
 
@@ -110,7 +110,7 @@ class LocalTaskRepository(TaskRepository):
         """
         super().get_many(ids=ids, sortedBy=sortedBy, asc=asc)
         tasks = self._datasource.select_many(
-            ids=ids, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
+            ids=ids, sortedBy=TaskDtoField(sortedBy), asc=asc
         )
         if tasks:
             return tuple(LocalTaskRepository.task_from_dto(task) for task in tasks)

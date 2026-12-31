@@ -11,4 +11,4 @@ babel  = Babel()
 
 app_config = Config()
 
-task_service = create_task_service()
+task_service = create_task_service(app_config.db)

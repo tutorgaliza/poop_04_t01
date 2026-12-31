@@ -3,16 +3,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any, Protocol, runtime_checkable
 
-from ..dtos.task_dto import TaskDto
-
-
-class TaskFieldDatasource(StrEnum):
-    ID = 'id'
-    TITLE = 'title'
-    CONTENT = 'content'
-    COMPLETED = 'completed'
-    CREATED = 'created'
-    MODIFIED = 'modified'
+from ..dtos.task_dto import TaskDto, TaskDtoField
 
 
 @runtime_checkable
@@ -79,7 +70,7 @@ class TaskDatasource(Protocol):
     @abstractmethod
     def select_all(
         self,
-        sortedBy: TaskFieldDatasource = TaskFieldDatasource.CREATED,
+        sortedBy: TaskDtoField = TaskDtoField.CREATED,
         asc: bool = False,
     ) -> tuple[TaskDto, ...]:
         if not isinstance(sortedBy, str):
@@ -98,7 +89,7 @@ class TaskDatasource(Protocol):
     def select_many(
         self,
         ids: str | tuple[str],
-        sortedBy: TaskFieldDatasource = TaskFieldDatasource.CREATED,
+        sortedBy: TaskDtoField = TaskDtoField.CREATED,
         asc: bool = False,
     ) -> tuple[TaskDto, ...] | None:
         if not isinstance(ids, (str, tuple)):

@@ -12,6 +12,8 @@ def sqlite_init(database: str = 'todo.db', overwrite: bool = False):
         task_source.create_table(overwrite=overwrite)
 
 def create_connection(db_config: DbConfig) -> sqlite3.Connection:
+    if not db_config.database_path:
+        raise ConnectionError('Falta el path de conexión a la base de datos')
     connection = None
     match db_config.datasource_type:
         case DatasourceType.MYSQL:

@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from sqlite3 import Connection, Row
 
-from ...datasources.task_datasource import TaskDatasource, TaskFieldDatasource
+from ...datasources.task_datasource import TaskDatasource, TaskDtoField
 from ...dtos.task_dto import TaskDto
 
 """
@@ -20,13 +20,15 @@ class SqliteTaskDatasource(TaskDatasource):
         if not isinstance(connection, Connection):
             raise TypeError(f'connection: {connection} debe un objeto sqlite3.Connection')
         self._client = connection
-
-    def __init__(self, client: Connection):
-        self._client = client
-        # prefiero controlar cuando hacer commit y cuando empiezan las transacciones
+         # prefiero controlar cuando hacer commit y cuando empiezan las transacciones
         self._client.autocommit = False
         # permite acceder por nombre de columna, además de posición
         self._client.row_factory = Row
+
+    def __init__(self, client: Connection | None = None):
+        if client:
+            self.set_connection(client)
+
 
     def create_table(self, overwrite: bool = False) -> bool:
         super().create_table(overwrite=overwrite)
@@ -161,7 +163,7 @@ class SqliteTaskDatasource(TaskDatasource):
     def select_many(
         self,
         ids: str | tuple[str],
-        sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
+        sortedBy: TaskDtoField = TaskDtoField.MODIFIED,
         asc: bool = False,
     ) -> tuple[TaskDto, ...] | None:
         if not ids:
@@ -195,7 +197,7 @@ class SqliteTaskDatasource(TaskDatasource):
 
     def select_all(
         self,
-        sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
+        sortedBy: TaskDtoField = TaskDtoField.MODIFIED,
         asc: bool = False,
     ) -> tuple[TaskDto, ...]:
         super().select_all(sortedBy=sortedBy, asc=asc)

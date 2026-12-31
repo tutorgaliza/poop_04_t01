@@ -1,7 +1,16 @@
-from typing import Self
 import inspect
 from datetime import datetime
+from enum import StrEnum
+from typing import Self
 
+
+class TaskDtoField(StrEnum):
+    ID = 'id'
+    TITLE = 'title'
+    CONTENT = 'content'
+    COMPLETED = 'completed'
+    CREATED = 'created'
+    MODIFIED = 'modified'
 
 class TaskDto:
     def __init__(

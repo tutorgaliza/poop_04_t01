@@ -69,13 +69,14 @@ def create_app(config: Config = app_config) -> Flask:
     # usamos la variable de entorno para la clave secreta con la que se firma las sesiones
     # los datos no van cifrados, sólo firmados y se guardan en el navegador cliente
     # si se quiere usar esta aplicación crea el fichero .env y crea esta clave dentro del mismo
+    # para crear la secret key puedes usar el modulo secrets
     #     APP_SECRET_KEY=pon aqui tu clave sin comillas
     # app.secret_key = os.environ["APP_SECRET_KEY"]
 
     # voy a usar la función que ya proporciona flask para cargar variables de entorno
     # importante al cargarla en config les quita el prefijo
     app.config.from_prefixed_env(prefix='APP')
-    print(app.config['SECRET_KEY'])
+
 
     # funciones globales que se pueden usar en las plantillas jinja,
     # ahora ya no hacen falta pero dejo el código para el estudio

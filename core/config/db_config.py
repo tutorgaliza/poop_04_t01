@@ -16,7 +16,7 @@ class RepositoryType(StrEnum):
 
 @dataclass
 class DbConfig:
-    database_path: str = './instance/todo.db'
+    database_path: str | None = None
     repository_type: RepositoryType = RepositoryType.LOCAL
     datasource_type: DatasourceType = DatasourceType.SQLITE
     overwrite_database: bool = False
