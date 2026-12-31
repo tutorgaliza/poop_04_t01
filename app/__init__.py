@@ -42,7 +42,6 @@ def get_properties(obj: object) -> dict:
 # creamos la app, aquí le pasamos la configuración, simula la inyección y puedes
 # cambiar la app sin tocar el código base, desde el main.py o run.py
 def create_app(config: Config = app_config) -> Flask:
-
     # carga las variables de entorno, archivos que empiezan con un punto
     load_dotenv()
 
