@@ -1,8 +1,9 @@
 from app import create_app
 
+app = create_app()
+
 # así sabemos que lo estamos ejecutando como un script y no importándolo
 if __name__ == '__main__':
-    app = create_app()
     # config_babel(app)
     # app_config.overwrite_database = True
     # ts = task_service()
