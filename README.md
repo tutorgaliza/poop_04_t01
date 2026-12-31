@@ -15,6 +15,8 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   * `pybabel` - Extension de flask para automatizar traducciones a diferentes idiomas en una app flask
   * ***python-dotenv*** - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
   * ***flask*** - microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
+  * **sqlite3** - es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
+  Sqlite es un Sistema gestor de bases de datos relaciones, de código abierto y que usa el lenguaje SQL.
 
 ## Funcionalidades
 
@@ -34,6 +36,10 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
 
   - Permite cambiar entre varios idiomas mediante la biblioteca flask-babel y el uso del componente personalizado, que es un selector de idiomas, donde se visualiza la bandera y el locale
 
+  - Los datos se guardan localmente en una base de datos (sqlite) asociada al servidor. No se registra en git porque es una base de datos asociada a la instancia de cada servidor. Va en la carpeta instances como recomienda flask
+
+  - Se han usado sesiones, para lo cual hace falta la secret_key, que es la que firma los datos, pero no los cifra. Estos datos al usar la clase sessiones predeterminada de flask se guardan realmente localmente en el navegador cliente del usuario (en forma de cookie). Se puede comprobar pasándole la cadena codificada en base64 a cualquier IA. Lo interesante es que los datos van firmados, con lo cuál, cualquier cambio de los datos sin tener la clave secreta (ésta sí que está en el servidor) invalida la sesión y el servidor no la usa.
+
 ## Progreso
   - [X] Agregar tarea por POST, puedes incluir el título o contenido
   - [X] Agregar tarea vacía por GET
@@ -41,9 +47,13 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   - [X] Permite ordenar las tareas por los campos de forma ascendente y descendente
   - [X] Responsive en diferentes tamaños
   - [X] Soporte multidioma: (ES, GL, EN)
+  - [X] Uso de una base de datos Sqlite (local) para persistencia de datos
+  - [X] Uso de sesiones para guardar el idioma actual y los campos de ordenación
   - [ ] Comprobar diferentes resoluciones, aunque el usuario puede cambiar el zoom del navegador
   - [ ] Comprobar el pasar valores indebidos por post y get
   - [ ] Solo actualizar la tarea cuando realmente haya cambiado su contenido o título
+  - [ ] No se ha utilizado multiusuario ni autenticación, para futuras implementaciones
+  - [ ] No se han usado blueprints, lo cual es aconsejable en un app con multiruta y features
 
 
 ## Como desplegar la aplicación
@@ -294,8 +304,10 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   * `uv` - Gestor de binarios, herramientas y dependencias de python
   * `sass` - Preprocesador de CSS
   * `pybabel` - Extension de flask para automatizar traducciones a diferentes idiomas en una app flask
-  * python-dotenv - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
-  * Flask - microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
+  * **python-dotenv** - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
+  * **Flask**- microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
+  * **sqlite3** - es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
+  Sqlite es un Sistema gestor de bases de datos relaciones, de código abierto y que usa el lenguaje SQL.
 
 ### **`UV`**
 
@@ -615,3 +627,75 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   ```shell
   pip install flask
   ```
+
+
+### **SQLITE3**
+
+  **¿Qué es SQLite?**
+
+  SQLite es un sistema gestor de bases de datos relacionales de código abierto que utiliza el lenguaje SQL.
+
+  A diferencia de otros sistemas gestores de bases de datos, no necesita un servidor de bases de datos independiente.
+
+  El motor de base de datos se ejecuta dentro del propio proceso de la aplicación y almacena los datos en un archivo local.
+
+  **Características**
+
+  - No requiere un servidor independiente.
+  - No requiere configuración inicial del servidor.
+  - Es multiplataforma.
+  - Almacena la base de datos en un archivo.
+  - Permite crear bases de datos en memoria.
+  - Soporta transacciones ACID.
+  - Soporta claves primarias y foráneas, índices, vistas y triggers.
+  - Utiliza pocos recursos.
+  - Permite múltiples lectores concurrentes, aunque solamente
+    un escritor simultáneo por base de datos.
+  - Es adecuado para aplicaciones locales, prototipos y
+    aplicaciones web con una carga de escritura moderada.
+
+  **SQLite3 en Python**
+
+  `sqlite3` es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
+
+  **Instalación**
+
+  El módulo `sqlite3` viene incluido habitualmente en las distribuciones de Python para Windows, Linux y macOS.
+
+  Por tanto, no es necesario instalarlo mediante `pip` ni `uv`, ni declararlo como dependencia en `pyproject.toml`
+  o `requirements.txt`.
+
+  **Comprobar la instalación**
+
+  Puedes usar `py` o `python` en windows, si estás dentro del entorno virtual es lo mismo que usar `uv run python`
+
+  ```bash
+  python -c "import sqlite3; print(sqlite3.sqlite_version)"
+  ```
+  O
+   ```bash
+  py -c "import sqlite3; print(sqlite3.sqlite_version)"
+  ```
+  O
+  ```bash
+  uv run python -c "import sqlite3; print(sqlite3.sqlite_version)"
+  ```
+
+
+  **Interfaz de línea de comandos**
+
+  A partir de ***Python 3.12*** se puede utilizar el módulo `sqlite3` como una interfaz interactiva de línea de comandos:
+
+  ```bash
+  python -m sqlite3 database.db
+  ```
+  O
+  ```bash
+  sqlite3 database.db
+  ```
+
+  También se puede instalar la herramienta de línea de comandos independiente de SQLite desde su página oficial:
+
+  https://www.sqlite.org/download.html
+
+  Esta herramienta es opcional y no es necesaria para utilizar SQLite desde Python.
