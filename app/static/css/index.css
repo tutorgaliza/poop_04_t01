@@ -61,7 +61,7 @@
     flex-direction: column;
     align-items: center;
   }
-  .Task-List .List .Task-Card {
+  .Task-List .List .Task-Card-Card {
     width: 80%;
   }
 }
@@ -78,9 +78,16 @@
 }
 
 #dialog-task-card .Task-Card {
-  width: min(500px, 85vw);
+  width: 700px;
+}
+#dialog-task-card .Task-Card-Content {
   min-height: 200px;
-  max-height: 85vh;
+  max-height: max(75vh, 200px);
+}
+@media (width < 850px) {
+  #dialog-task-card .Task-Card {
+    width: 80vw;
+  }
 }
 
 ::view-transition-group(current-task) {

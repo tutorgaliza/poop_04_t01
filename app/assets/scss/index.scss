@@ -71,7 +71,7 @@
       flex-direction: column;
       align-items: center;
 
-      .Task-Card {
+      .Task-Card-Card {
         width: 80%;
       }
     }
@@ -96,10 +96,19 @@
 
 // la tarjeta de tarea que se va a abrir dentro del diálogo
 // establecemos sus dimensiones
-#dialog-task-card .Task-Card {
-    width: min(500px, 85vw);
-    min-height: 200px;
-    max-height: 85vh;
+#dialog-task-card  {
+  .Task-Card {
+    width: 700px;
+
+    &-Content {
+      min-height: 200px;
+      max-height: max(75vh, 200px);
+    }
+
+    @media (width < 850px) {
+      width: 80vw;
+    }
+  }
 }
 
 

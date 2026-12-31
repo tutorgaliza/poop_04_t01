@@ -1,2 +1,617 @@
-# poop_04_t01
+# poop_04_t01 - TO-DO APP
+
 Tarea final para el módulo de programación orientada a objetos de python - Aplicación ToDo
+
+## Descripción
+
+Es una aplicación básica de un To-Do, es decir, un listado de tareas a realizar y poder ver cuales has completado o realizado y cuales no.
+
+Se ha utilizado el microframework Flak con el lenguaje de programación python versión 3
+
+Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detalladas al final de este documento):
+
+  * `uv` - Gestor de binarios, herramientas y dependencias de python
+  * `sass` - Preprocesador de CSS
+  * `pybabel` - Extension de flask para automatizar traducciones a diferentes idiomas en una app flask
+  * ***python-dotenv*** - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
+  * ***flask*** - microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
+
+## Funcionalidades
+
+  - Permite agregar tareas como tarjetas o notas. el título y contenido son opcionales, se pueden modificar después. En la base de datos no hay ningún problema pues está identificada por un *id*, que incluso vale para poder usarlo para copiar un enlace personalizado que te llevaría a esa tarjeta.
+  Se puede pulsar la tecla enter para agregar una tarea desde la entrada del formulario
+
+  - Permite entrar en el modo de edicción por get y por post, pero se actualiza por post. Si se pulsa fuera de la tarjeta por defecto la guarda y actualiza, lo mismo si pulsas el botón de guardar. Si se pulsa el botón de la cruz o X, sale sin guardar los cambios. En todos los casos vuelves a la página principal.
+  Si se pulsa ESC la tarjeta se cierra y se guardan los datos
+
+  - Permite eliminar una tareja por POST y GET, pasándole el *id*.
+
+  - Permite ordenar las tareas por los campos o columnas de la base de datos de forma ascendente y descendente. Realmente no se hace a la vez, es una petición por cada una de las acciones.
+
+  - Las tareas intentan colocarse de forma fluida buscando el mejor hueco donde puedan caber
+
+  - Es responsive a diferentes tamaños. No se ha probado a diferentes resoluciones. Yo tengo monitor qhd. El usuario siempre puede cambiar el zoom del navegador
+
+  - Permite cambiar entre varios idiomas mediante la biblioteca flask-babel y el uso del componente personalizado, que es un selector de idiomas, donde se visualiza la bandera y el locale
+
+## Progreso
+  - [X] Agregar tarea por POST, puedes incluir el título o contenido
+  - [X] Agregar tarea vacía por GET
+  - [X] Eliminar tarea por POST y GET
+  - [X] Permite ordenar las tareas por los campos de forma ascendente y descendente
+  - [X] Responsive en diferentes tamaños
+  - [X] Soporte multidioma: (ES, GL, EN)
+  - [ ] Comprobar diferentes resoluciones, aunque el usuario puede cambiar el zoom del navegador
+  - [ ] Comprobar el pasar valores indebidos por post y get
+  - [ ] Solo actualizar la tarea cuando realmente haya cambiado su contenido o título
+
+
+## Como desplegar la aplicación
+
+## Pasos previos, escoger una de las dos opciones:
+
+### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
+
+  ***Opcion 1: Windows cmd/powershell***
+
+  ```Shell
+    winget install --id=astral-sh.uv -e
+  ```
+
+    ***Opcion 2: Windows powershell***
+
+  ```PowerShell
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  ```
+
+    ***Opción 3: Linux/MacOS***
+
+  ```Shell
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+
+### Opcion 2: Instalación de pymanager
+
+  ***Opcion 1: Windows cmd/powershell***
+
+  ```powershell
+    winget install 9NQ7512CXL7T
+  ```
+
+  También se puede instalar desde:
+
+  - [Microsoft Store](https://apps.microsoft.com/detail/9NQ7512CXL7T)
+  - [Página oficial de Python](https://www.python.org/downloads/)
+
+  Una vez instalado, cerrar y volver a abrir la terminal.
+
+  ***Opcion 2: Linux***
+
+  Instalar pyenv
+
+  Desde Bash, teniendo previamente instalados Git y curl:
+
+  ```bash
+    curl -fsSL https://pyenv.run | bash
+  ```
+
+  Añadir las siguientes líneas al archivo `~/.bashrc`:
+
+  ```bash
+    export PYENV_ROOT="$HOME/.pyenv"
+    export PATH="$PYENV_ROOT/bin:$PATH"
+    eval "$(pyenv init - bash)"
+  ```
+
+  Recargar la configuración:
+
+  ```bash
+    source ~/.bashrc
+  ```
+
+  Instalar las dependencias de compilación, en las distribuciones compatibles:
+
+  ```bash
+    pyenv install-prerequisites
+  ```
+
+### Instalación de la aplicación
+
+1. Clonamos la aplicación, podemos poner un nombre personalizado si no queremos que cree una carpeta de nombre poop_04_t01
+
+   ***Opcion 1***
+
+   ```Shell
+   git clone https://github.com/tutorgaliza/poop_04_t01.git
+   ```
+
+   ***Opcion 2***
+
+   ```Shell
+   git clone https://github.com/tutorgaliza/poop_04_t01.git nombre_personalizado_carpeta
+   ```
+2. Entramos en la aplicación, si en git clone hemos personalizado el nombre de la carpeta, debemos poner ese nombre
+
+   ***Opcion 1***
+
+   ```Shell
+   cd poop_04_t01
+   ```
+
+   ***Opcion 2***
+
+   ```Shell
+   cd nombre_personalizado_carpeta
+   ```
+3. Instalación python, creación del entorno virtual e instalación de dependencias
+
+   1. ***Opción 1*** (*recomendada*): `UV`
+
+      Como he desplegado la aplicación en [pythonanywhere](https://tutorgaliza.pythonanywhere.com/), he restringido la versión de python a la 3.13.X, que es la que tienen instalada en su sistema. Pero si tu quieres utilizar otra versión con este proyecto puedes cambiar esta línea del *pyproject.toml*
+
+      ```TOML
+      requires-python = "==3.13.*"
+      ```
+
+      por ejemplo a esta (se recomienda python 3.12 o superior):
+
+      ```TOML
+      requires-python = ">=3.12"
+      ```
+
+      Instalar una versión en concreto de python
+
+      ```Shell
+      uv python install 3.13
+      ```
+
+      Ver versiones instaladas de python, sólo administradas por uv. Si quieres ver todas las instaladas en el sistema elimina la opción --managed-python
+
+      ```Shell
+      uv python list --only-installed --managed-python
+      ```
+
+      Para ver el directorio de instalación de python administrado por uv
+
+      ```Shell
+      uv python dir
+      ```
+
+      Crear el entorno virtual e instalar las dependencias del proyecto. Utilizaremos la opción sync que crea el entorno virtual si hace falta, lee el *pyproject.toml* y *uv.lock*, y descarga las dependencias. Con la opción --lock (opcional) haremos que tenga que leer el fichero uv.lock y no cree uno nuevo ni lo modifique, útil para desarrollo o trabajo en equipo.
+
+      ```Shell
+      uv sync --lock
+      ```
+   2. ***Opción 2***: `py` | `pyenv` y `pip`
+
+      + Instalar python. Si ya hemos instalado el `pymanager`, ahora instalamos python, recomendable la 3.12 o superior, aquí el archivo toml de uv no cuenta
+
+        1. ***Opción 1: Windows***
+
+           py - pymanager
+
+           ```powershell
+           py install 3.13
+           ```
+
+           Comprobar la versión instalada:
+
+           ```powershell
+           py -3.13 --version
+           ```
+        2. ***Opción 2: Linux / MacOs***
+
+           ```bash
+           pyenv install 3.13
+           pyenv global 3.13
+           ```
+
+           Comprobar la versión instalada:
+
+           ```bash
+           python --version
+           ```
+      + Creamos el entorno virtual
+
+        Ejecutar el comando correspondiente desde la raíz del proyecto.
+
+        | Sistema operativo  | Comando                      |
+        | ------------------ | ---------------------------- |
+        | Windows            | `py -3.13 -m venv .venv`   |
+        | Linux con pyenv    | `python -m venv .venv`     |
+        | macOS con pyenv    | `python -m venv .venv`     |
+        | macOS con Homebrew | `python3.13 -m venv .venv` |
+      + Activar el entorno virtual
+
+        | Terminal   | Comando                          |
+        | ---------- | -------------------------------- |
+        | PowerShell | `.\.venv\Scripts\Activate.ps1` |
+        | CMD        | `.venv\Scripts\activate.bat`   |
+        | Bash / Zsh | `source .venv/bin/activate`    |
+      + Instalar dependencias del proyecto
+        Con el entorno virtual activado:
+
+        ```bash
+        python -m pip install -r requirements.txt
+        ```
+
+        O
+
+        ```bash
+        pip install -r requirements.txt
+        ```
+4. Creamos el archivo de entorno **.venv** dentro de la carpeta app, generamos un secreto y se lo asignamos a una variable de entorno de nombre **APP_SECRET_KEY**
+
+   Si no has instalado `uv` entonces puedes usar `py` o `python` en vez de usar `uv run`
+
+   ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
+
+   ```Shell
+   uv run python -c "import secrets; from pathlib import Path; Path('./app/.env').write_text('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
+   ```
+
+   ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
+
+   ```Shell
+   uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
+   ```
+5. Ejecución de la aplicación
+
+   1. ***Opción 1*** (*recomendada*): `UV`
+
+      *En producción se recomienda no depender del servidor web de flask*
+   2. *Opcion1:* Sin depender del main.py de mi proyecto y así establecer el puerto que quieras fácilmente. Sustituye el puerto por uno que no esté siendo usado.
+
+      ```Shell
+      uv run flask --app app:create_app run --port 8888
+      ```
+   3. *Opcion 2:* Utilizar el main.py, tendrías que editar el puerto que escucha en ese archivo.
+
+      ```Shell
+      uv run ./main.py
+      ```
+   4. ***Opción 2***: `py` | `python`
+
+      ```bash
+      python main.py
+      ```
+
+      O
+
+      ```bash
+      py -3.13 main.py
+      ```
+6. Salir del entorno virtual (Opcional)
+
+   ```bash
+   deactivate
+   ```
+
+## Tecnología y Herramientas utilizadas
+
+### Resumen:
+
+  * `uv` - Gestor de binarios, herramientas y dependencias de python
+  * `sass` - Preprocesador de CSS
+  * `pybabel` - Extension de flask para automatizar traducciones a diferentes idiomas en una app flask
+  * python-dotenv - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
+  * Flask - microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
+
+### **`UV`**
+
+  * Herramienta creada por *Astral* (creadores de `ruff`), desarrollada en lenguaje `rust`
+  * Reúne varias herramientas en una, intención de remplazar a: `pip`, `pip-tools`, `pipx`, `poetry`, `pyenv`, `twine`, `virtualenv` y más
+
+  **Características principales:**
+
+  * [10-100x](https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) más rapido que `pip`.
+  * Proporciona [gestión de paquetes comprensiva](https://docs.astral.sh/uv/#projects),con un [lockfile universal](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile).
+  * [Ejecuta scripts](https://docs.astral.sh/uv/#scripts), with support for [inline dependency metadata](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies).
+  * [Instala y gestiona](https://docs.astral.sh/uv/#python-versions) diferentes versiones de python.
+  * [Ejecuta e instala](https://docs.astral.sh/uv/#tools) herramientas publicadas como paquetes de python.
+  * Incluye una [interfaz compatible con pip](https://docs.astral.sh/uv/#the-pip-interface) por si necesitas usar comandos pip pero con un incremento de rendimiento.
+  * Soporta estilo Cargo (gestor de paquetes de rust) [workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/) para proyectos escalables.
+  * Eficiente en cuanto a espacio en disco, con una [cache global](https://docs.astral.sh/uv/concepts/cache/) para dependencias duplicadas entre proyectos
+  * Instalable con rust o python via curl o pip.
+  * Soporta macOS, Linux, y Windows.
+
+### **`SASS`**
+
+  * (Syntactically Awesome Style Sheets)
+  * Preprocsador CSS que permite escribir hojas de estilo usando el lenguaje sass y con la herramienta de comandos sass, compilar automáticamente a css
+  * uso básico: `sass -watch rutaorigen:rutadestino`
+
+  Sass admite dos sintaxis:
+
+  | Sintaxis | Extensión | Características                           |
+  | -------- | ---------- | ------------------------------------------ |
+  | SCSS     | `.scss`  | Utiliza llaves y puntos y coma, como CSS   |
+  | Sass     | `.sass`  | Utiliza la indentación en lugar de llaves |
+
+  Actualmente, la implementación oficial es **Dart Sass**.
+
+  **Características principales:**
+
+  - Variables.
+  - Anidamiento de selectores.
+  - Reutilización de código mediante mixins.
+  - Funciones personalizadas.
+  - Operadores aritméticos y lógicos.
+  - Estructuras de control y bucles.
+  - Modularización mediante `@use` y `@forward`.
+  - Herencia de estilos mediante `@extend`.
+  - Generación de archivos CSS comprimidos.
+  - Compilación automática al detectar cambios.
+
+  **Instalación**
+
+  1. Instalación mediante `npm` (Windows, Linux y macOS)
+
+        Este método es común a los tres sistemas operativos.
+
+        1. Instalar [Node.js](https://nodejs.org/), que incluye el gestor de paquetes npm.
+
+        2. Instalar Sass globalmente:
+
+          ```bash
+          npm install -g sass
+          ```
+
+  2. Instalación mediante `chocolatey` [Chocolatey](https://chocolatey.org/):
+
+     ```powershell
+     choco install sass
+     ```
+  3. Instalación mediante `brew` [Homebrew](https://brew.sh/):
+
+     ```bash
+     brew install sass/sass/sass
+     ```
+  4. Instalación manual:
+
+     No es necesario instalar Node.js ni ningún otro entorno de ejecución si se utiliza la distribución independiente de Dart Sass.
+
+     1. Descargar la versión correspondiente al sistema operativo y arquitectura desde: https://github.com/sass/dart-sass/releases
+     2. Descomprimir el archivo descargado.
+     3. Añadir la carpeta `dart-sass` a la variable de entorno `PATH`.
+     4. Abrir una nueva terminal.
+
+  **Comprobar instalación**
+
+  ```bash
+  sass --version
+  ```
+
+  **Compilar un archivo**
+
+  ```bash
+  sass styles.scss styles.css
+  ```
+
+  **Compilar un directorio completo**
+
+  ```bash
+  sass scss:css
+  ```
+
+  **Compilar automáticamente cuando se produzcan cambios**
+
+  ```bash
+  sass --watch styles.scss:styles.css
+  ```
+
+  También se puede monitorizar un directorio completo:
+
+  ```bash
+  sass --watch scss:css
+  ```
+
+  **Generar CSS comprimido**
+
+  ```bash
+  sass --style=compressed styles.scss styles.css
+  ```
+
+### **`PYBABEL`**
+
+  Flask-Babel es una extensión de Flask que permite internacionalizar una aplicación (i18n) y adaptar su contenido a diferentes idiomas y regiones (l10n).
+
+  Permite:
+  - Traducir textos de Python y de plantillas Jinja2.
+  - Formatear fechas y horas según la región.
+  - Formatear números, porcentajes y monedas.
+  - Gestionar zonas horarias.
+  - Gestionar traducciones en singular y plural.
+  - Detectar el idioma preferido del navegador.
+
+  **Instalación**
+
+  Usando `uv`:
+
+  ```shell
+  uv add flask-babel
+  ```
+  Usando `pip`:
+
+  ```shell
+  pip install flask-babel
+  ```
+
+  **Crear babel.cfg en la raíz del proyecto**
+
+  ```cfg
+  [python: **.py]
+
+  [jinja2: **/templates/**.html]
+  ```
+
+  *si usas pybabel dentro del entorno virtual no hace falta poner `uv run pybabel`*
+
+  **Extraer los textos de las plantillas**
+
+  ```shell
+  pybabel extract -F babel.cfg -o messages.pot app
+  ```
+
+  **Crear archivos de traducción** ***(solo 1 vez)***
+
+  ```shell
+  pybabel init -i messages.pot -d app/translations -l en
+  ```
+
+  **Editar los archivos messages.po, con las traducciones deseadas**
+
+  ```po
+  msgid "Lista de tareas"
+  msgstr "Task list"
+  ```
+
+  **Compilar-Actualizar las traducciones (cuando cambias el valor de los textos en el .po)**
+
+  ```shell
+  pybabel compile -d app/translations
+  ```
+
+  | Extensión | Finalidad                         |
+  | --------- | --------------------------------- |
+  | `.pot`    | Plantilla de textos extraídos     |
+  | `.po`     | Catálogo de traducciones editable |
+  | `.mo`     | Catálogo de traducciones compilado |
+
+
+  **Actualizar traducciones (cuando agregas nuevos textos en tus plantillas)**
+
+  ```shell
+  uv run pybabel extract -F babel.cfg -o messages.pot app
+
+  uv run pybabel update -i messages.pot -d app/translations
+
+  uv run pybabel compile -d app/translations
+  ```
+
+### **PYTHON_DOTENV**
+
+  **Instalación**
+
+  Usando `uv`:
+
+  ```shell
+  uv add python-dotenv
+  ```
+  Usando `pip`:
+
+  ```shell
+  pip install python-dotenv
+  ```
+  **Editar archivos .env**
+
+  ```.env
+  APP_SECRET_KEY=mi_clave_secreta
+  DATABASE_HOST=localhost
+  DATABASE_PORT=3306
+  DEBUG=True
+  ```
+
+  **Utilización en python**
+
+  ```python
+  import os
+  from dotenv import load_dotenv
+
+  load_dotenv()
+
+  secret_key = os.getenv('APP_SECRET_KEY')
+  ```
+
+  **Sobreescribir valores**
+
+  ```python
+  load_dotenv(override=True)
+  ```
+
+  **Especificar la ubicación del archivo**
+
+  He tenido que usar esta opción en el servidor *pythonanywhere* para que funcionase, por como actúa la función de busqueda *find_dotenv*, que en el equipo local suele funcionar pero en el servidor igual no
+
+  ```python
+  from pathlib import Path
+  from dotenv import load_dotenv
+
+  load_dotenv(Path(__file__).parent / '.env')
+  ```
+
+  **Integración con flask**
+
+  Así se usa en este proyecto
+
+  ```python
+  load_dotenv()
+  app.config.from_prefixed_env(prefix='APP')
+  ```
+
+  **Importante: quitarlo del control de versiones `git`**
+
+  Agregarlo al .gitignore
+
+  ```.gitignore
+  .env
+  ```
+
+### **FLASK**
+
+  Flask es un framework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST.
+
+  **Características**
+
+  - Enrutamiento de peticiones HTTP.
+  - Gestión de peticiones (`request`) y respuestas (`response`).
+  - Motor de plantillas Jinja2.
+  - Gestión de sesiones y cookies.
+  - Gestión de archivos estáticos.
+  - Gestión de errores HTTP.
+  - Modularización mediante *blueprints*.
+  - Servidor web de desarrollo integrado.
+  - Depurador y recarga automática durante el desarrollo.
+  - Herramientas para realizar pruebas automatizadas.
+  - Ampliación de funcionalidades mediante extensiones.
+  - Compatibilidad con el estándar WSGI.
+
+  **Principales dependencias**
+
+  | Biblioteca | Finalidad |
+  | --- | --- |
+  | Werkzeug | Gestión de HTTP, enrutamiento y servidor de desarrollo. |
+  | Jinja2 | Motor de plantillas. |
+  | MarkupSafe | Escapado seguro de contenido HTML. |
+  | ItsDangerous | Firma de datos, como las cookies de sesión. |
+  | Click | Interfaz de línea de comandos. |
+  | Blinker | Sistema de señales y eventos. |
+
+  **Extensiones**
+
+  Flask permite incorporar funcionalidades adicionales según las
+  necesidades del proyecto.
+
+  | Extensión | Finalidad |
+  | --- | --- |
+  | Flask-Babel | Internacionalización y localización. |
+  | Flask-SQLAlchemy | Integración con SQLAlchemy. |
+  | Flask-Login | Gestión de la autenticación de usuarios. |
+  | Flask-WTF | Formularios y protección CSRF. |
+  | Flask-Migrate | Migraciones de bases de datos. |
+  | Flask-Session | Almacenamiento de sesiones en el servidor. |
+  | Flask-CORS | Gestión de peticiones entre distintos orígenes. |
+
+
+  **Instalación**
+
+  Usando `uv`:
+
+  ```shell
+  uv add flask
+  ```
+  Usando `pip`:
+
+  ```shell
+  pip install flask
+  ```
