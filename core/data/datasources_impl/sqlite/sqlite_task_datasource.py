@@ -178,13 +178,11 @@ class SqliteTaskDatasource(TaskDatasource):
     def select(
         self,
         id: str,
-        sortedBy: TaskFieldDatasource = TaskFieldDatasource.MODIFIED,
-        asc: bool = False,
     ) -> TaskDto | None:
         if not id:
             raise ValueError('El id no debe estar vacio')
-        super().select(id=id, sortedBy=sortedBy, asc=asc)
-        row = self.select_many(ids=(id,), sortedBy=sortedBy, asc=asc)
+        super().select(id=id)
+        row = self.select_many(ids=(id,))
         return row[0] if row is not None else None
 
     def select_all(

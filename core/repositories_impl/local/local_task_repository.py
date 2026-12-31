@@ -20,6 +20,8 @@ from ...repositories.task_repository import TaskRepository
 
     task_from_dto es usado como mapper para tranformar un dto en la entidad
 """
+
+
 class LocalTaskRepository(TaskRepository):
     def __init__(self, datasource: TaskDatasource):
         self._datasource = datasource
@@ -38,8 +40,8 @@ class LocalTaskRepository(TaskRepository):
         completed: datetime | None = None,
     ) -> Task | None:
         """
-            agrega un registro a la base de datos,
-            se genera un id comun dando igual el origen de datos
+        agrega un registro a la base de datos,
+        se genera un id comun dando igual el origen de datos
         """
         super().add(title=title, content=content, completed=completed)
         task = self._datasource.insert(
@@ -87,19 +89,12 @@ class LocalTaskRepository(TaskRepository):
             )
         )
 
-    def get(
-        self,
-        id: str,
-        sortedBy: TaskField = TaskField.MODIFIED,
-        asc: bool = False,
-    ) -> Task | None:
+    def get(self, id: str) -> Task | None:
         """
-            obtiene una tarea concreta
+        obtiene una tarea concreta
         """
-        super().get(id=id, sortedBy=sortedBy, asc=asc)
-        task = self._datasource.select(
-            id=id, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
-        )
+        super().get(id=id)
+        task = self._datasource.select(id=id)
         if task is not None:
             return LocalTaskRepository.task_from_dto(task)
 
@@ -110,8 +105,8 @@ class LocalTaskRepository(TaskRepository):
         asc: bool = False,
     ) -> tuple[Task] | None:
         """
-            obtiene una o varias tareas correspondientes a los ids
-            si no hay ninguno devuelve None
+        obtiene una o varias tareas correspondientes a los ids
+        si no hay ninguno devuelve None
         """
         super().get_many(ids=ids, sortedBy=sortedBy, asc=asc)
         tasks = self._datasource.select_many(

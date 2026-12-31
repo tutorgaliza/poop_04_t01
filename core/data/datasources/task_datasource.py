@@ -86,14 +86,10 @@ class TaskDatasource(Protocol):
 
     @abstractmethod
     def select(
-        self, id: str, sortedBy: TaskFieldDatasource, asc: bool = False
+        self, id: str
     ) -> TaskDto | None:
         if not isinstance(id, str):
             raise TypeError(f'id: {id} debe ser una cadena')
-        if not isinstance(sortedBy, str):
-            raise TypeError(f'sortedBy: {sortedBy} debe ser un campo válido de la tarea')
-        if not isinstance(asc, bool):
-            raise TypeError(f'asc: {asc} debe ser un valor booleano')
 
     @abstractmethod
     def select_many(
@@ -108,5 +104,3 @@ class TaskDatasource(Protocol):
             raise TypeError(f'sortedBy: {sortedBy} debe ser un campo válido de la tarea')
         if not isinstance(asc, bool):
             raise TypeError(f'asc: {asc} debe ser un valor booleano')
-
-    
