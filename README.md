@@ -41,6 +41,7 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   - Se han usado sesiones, para lo cual hace falta la secret_key, que es la que firma los datos, pero no los cifra. Estos datos al usar la clase sessiones predeterminada de flask se guardan realmente localmente en el navegador cliente del usuario (en forma de cookie). Se puede comprobar pasándole la cadena codificada en base64 a cualquier IA. Lo interesante es que los datos van firmados, con lo cuál, cualquier cambio de los datos sin tener la clave secreta (ésta sí que está en el servidor) invalida la sesión y el servidor no la usa.
 
 ## Progreso
+
   - [X] Agregar tarea por POST, puedes incluir el título o contenido
   - [X] Agregar tarea vacía por GET
   - [X] Eliminar tarea por POST y GET
@@ -55,6 +56,7 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   - [ ] No se ha utilizado multiusuario ni autenticación, para futuras implementaciones
   - [ ] No se han usado blueprints, lo cual es aconsejable en un app con multiruta y features
 
+## Estructura
 
 ## Como desplegar la aplicación
 
@@ -265,6 +267,26 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
    ```Shell
    uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
    ```
+
+5. Actualizamos las traducciones
+
+   Debido a que en git no se trackean los archivos .pot ni .mo, los debemos crear nosotros en el servidor a través de las plantillas jinja y los .po, que contienen las traducciones manuales de la aplicación
+
+   Primero se extrae la plantilla principal sacada de los templates y que es la base para las traducciones,
+   esto genera el .pot
+
+   Luego se actualizan las traducciones, sin sobreescribir, las ya existentes. En nuestro caso no haría ni falta si lo creamos en base a mi proyecto. Pero es necesario si el proyecto sigue modificándose
+
+   Y el último paso compilas las traducciones para generar los .mo binarios usados por el proyecto
+
+  ```shell
+  pybabel extract -F app/babel.cfg -o app/messages.pot app
+
+  pybabel update -i app/messages.pot -d app/translations
+
+  pybabel compile -d app/translations
+  ```
+
 5. Ejecución de la aplicación
 
    1. ***Opción 1*** (*recomendada*): `UV`
@@ -496,11 +518,11 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   **Actualizar traducciones (cuando agregas nuevos textos en tus plantillas)**
 
   ```shell
-  uv run pybabel extract -F babel.cfg -o messages.pot app
+  pybabel extract -F app/babel.cfg -o app/messages.pot app
 
-  uv run pybabel update -i app/messages.pot -d app/translations
+  pybabel update -i app/messages.pot -d app/translations
 
-  uv run pybabel compile -d app/translations
+  pybabel compile -d app/translations
   ```
 
   **Si quieres otro directorio diferente a translations**
