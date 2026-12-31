@@ -6,7 +6,6 @@ from typing import Any, Protocol, runtime_checkable
 from ..dtos.task_dto import TaskDto
 
 
-@runtime_checkable
 class TaskFieldDatasource(StrEnum):
     ID = 'id'
     TITLE = 'title'
