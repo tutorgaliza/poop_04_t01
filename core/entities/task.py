@@ -2,7 +2,9 @@ import inspect
 from datetime import datetime
 from enum import StrEnum
 
-
+"""
+    La entidad Tarea
+"""
 class TaskField(StrEnum):
     ID = 'id'
     TITLE = 'title'
@@ -88,6 +90,7 @@ class Task:
             val = datetime.fromisoformat(val)
         self._modified = val
 
+    # Retorna los atributos, propiedades y campos estáticos
     def to_dict(self) -> dict:
         return {
             **{

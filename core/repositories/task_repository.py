@@ -3,8 +3,9 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Protocol
 
-from ..entities.task import Task, TaskField
 from ..data.datasources.task_datasource import TaskDatasource
+from ..entities.task import Task, TaskField
+
 
 class TaskRepository(Protocol):
     @abstractmethod

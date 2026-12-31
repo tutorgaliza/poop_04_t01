@@ -5,8 +5,12 @@ from datetime import datetime, UTC
 from ...datasources.task_datasource import TaskDatasource, TaskFieldDatasource
 from ...dtos.task_dto import TaskDto
 
-
-# en consultas se pueden utilizar ? pasa sustituir valores pero no nombres de columna o tablas
+"""
+    Implementación del task_datasource para sqlite3
+"""
+# IMPORTANTE:
+# en consultas se pueden utilizar ? pasa sustituir valores
+# pero no nombres de columna o tablas o palabras clave por uso f-strings
 class SqliteTaskDatasource(TaskDatasource):
     table_name = 'tasks'
 
@@ -57,9 +61,9 @@ class SqliteTaskDatasource(TaskDatasource):
         created: datetime | None = None,
         modified: datetime | None = None,
     ) -> TaskDto | None:
+        # se recomienda instanciar now pasándole la zona horaria
+        # UTC - abreviatura de timezone.utc
         now = datetime.now(UTC)
-        # if not id:
-        #     id = SqliteTaskDatasource.generate_id()
         if not created:
             created = now
         if not modified:
@@ -72,6 +76,11 @@ class SqliteTaskDatasource(TaskDatasource):
             created=created,
             modified=modified,
         )
+        # uso with para que se comitee al finalizar el bloque y no antes
+        # además usa rollback ante una excepción
+
+        # RETURNING * hace que al ejecutarse un insert devuelva toda la fila insertada
+        # y con fetchone la recuperamos, para devolverla convertida a TaskDto
         with self._client:
             row = self._client.execute(
                 f"""
@@ -89,9 +98,7 @@ class SqliteTaskDatasource(TaskDatasource):
                     modified.isoformat(),
                 ),
             ).fetchone()
-        # print(row['completed'])
         return TaskDto(**row) if row is not None else None
-        # return TaskDto.fromDict(row)
 
     def update(
         self,
@@ -152,7 +159,8 @@ class SqliteTaskDatasource(TaskDatasource):
         if not ids:
             raise ValueError('El id no debe estar vacio')
         super().select_many(ids=ids, sortedBy=sortedBy, asc=asc)
-        #                 """)
+        # como id acepta tanto un str como una tupla pero la instrucción
+        # sql es realmente un string, concatenamos los ids en un string
         ids = f'{','.join(ids) if isinstance(ids, tuple) else ids}'
 
         with self._client:

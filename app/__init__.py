@@ -1,4 +1,4 @@
-import os
+import inspect
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -19,18 +19,23 @@ Esto es la configuración concreta de una instancia de la aplicación
 """
 
 
+# recupera los campos de una clase
+def get_property_names(cls: type) -> list[str]:
+    return [
+        name
+        for name, member in inspect.getmembers_static(cls)
+        if isinstance(member, property)
+        and member.fget is not None
+    ]
+
+
+
 # recupera las propiedades de un objeto: nombre y valor
-def get_properties(obj):
+def get_properties(obj: object) -> dict:
     return {
         name: getattr(obj, name)
-        for name in dir(obj)
-        if isinstance(getattr(type(obj), name, None), property)
+        for name in get_property_names(type(obj))
     }
-
-
-# recupera los campos de una clase
-def get_fields(cls):
-    return [name for name in dir(cls) if isinstance(getattr(cls, name), property)]
 
 
 # creamos la app, aquí le pasamos la configuración, simula la inyección y puedes
@@ -74,7 +79,7 @@ def create_app(config: Config = app_config) -> Flask:
     # funciones globales que se pueden usar en las plantillas jinja,
     # ahora ya no hacen falta pero dejo el código para el estudio
     app.jinja_env.globals['get_properties'] = get_properties
-    app.jinja_env.globals['get_fields'] = get_fields
+    app.jinja_env.globals['get_fields'] = get_property_names
 
     # Inicialización de extensiones, evitando dependencias circulares
     # como es una app simple no vamos a utilzar blueprints para las rutas

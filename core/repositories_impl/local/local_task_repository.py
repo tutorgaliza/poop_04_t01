@@ -9,7 +9,17 @@ from ...data.datasources.task_datasource import (
 from ...entities.task import Task, TaskField
 from ...repositories.task_repository import TaskRepository
 
+"""
+    Repositorio de tareas local
 
+    Utilizan los datasources(interfaces) pero no saben que implementación se está usando
+    podría trabajar con varios datasources diferentes, en este caso se usa para
+    obtener los datos de la base de datos
+
+    Se llama a super para comprobar los tipos de datos
+
+    task_from_dto es usado como mapper para tranformar un dto en la entidad
+"""
 class LocalTaskRepository(TaskRepository):
     def __init__(self, datasource: TaskDatasource):
         self._datasource = datasource
@@ -27,6 +37,10 @@ class LocalTaskRepository(TaskRepository):
         content: str = '',
         completed: datetime | None = None,
     ) -> Task | None:
+        """
+            agrega un registro a la base de datos,
+            se genera un id comun dando igual el origen de datos
+        """
         super().add(title=title, content=content, completed=completed)
         task = self._datasource.insert(
             id=LocalTaskRepository.generate_id(),
@@ -63,6 +77,9 @@ class LocalTaskRepository(TaskRepository):
         asc: bool = False,
     ) -> tuple[Task]:
         super().get_all(sortedBy=sortedBy, asc=asc)
+        # usando compresiones de tuplas, y usando el operador ** para desempaquetar un diccionario
+        # tambien casteo el string en el tipo enumerado, asc es un booleano,
+        # aunque se podría hacer un enumerado si se prevee más tipos como lo he hecho en el servicio
         return tuple(
             Task(**task.to_dict())
             for task in self._datasource.select_all(
@@ -76,6 +93,9 @@ class LocalTaskRepository(TaskRepository):
         sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> Task | None:
+        """
+            obtiene una tarea concreta
+        """
         super().get(id=id, sortedBy=sortedBy, asc=asc)
         task = self._datasource.select(
             id=id, sortedBy=TaskFieldDatasource(sortedBy), asc=asc
@@ -89,6 +109,10 @@ class LocalTaskRepository(TaskRepository):
         sortedBy: TaskField = TaskField.MODIFIED,
         asc: bool = False,
     ) -> tuple[Task] | None:
+        """
+            obtiene una o varias tareas correspondientes a los ids
+            si no hay ninguno devuelve None
+        """
         super().get_many(ids=ids, sortedBy=sortedBy, asc=asc)
         tasks = self._datasource.select_many(
             ids=ids, sortedBy=TaskFieldDatasource(sortedBy), asc=asc

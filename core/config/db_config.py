@@ -1,7 +1,9 @@
 from dataclasses import asdict, dataclass
 from enum import StrEnum
 
-
+"""
+    para facilitar la configuración de la base de datos y de los backend soportados
+"""
 class DatasourceType(StrEnum):
     MYSQL = 'MySQL'
     SQALCHEMY = 'SQLAlchemy'
@@ -21,4 +23,3 @@ class DbConfig:
 
     def to_dict(self) -> dict:
         asdict(self)
-
