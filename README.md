@@ -105,7 +105,6 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
       +-es
       +-gl
     init.py
-    .env
     babel.cofg
     config.py
     extensions.py
@@ -137,6 +136,7 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
       task_service.py
   +-instance
     todo.db
+  .env
   .gitignore
   LICENSE
   main.py
@@ -184,8 +184,6 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
    - **translations**: Se guardan las traducciones para los diferentes idiomas de la página. Actualmente se soportan español, gallego e inglés. Los archivos de extensión po, son los que hay que configurar manualmente con las traducciones deseadas.
 
    - **__init__.py**: punto de entrada a la aplicación, cuando alguien importa app, se inicializa el módulo creando el objeto app o application. Es donde se configura la aplicación, eso incluye el idioma, base de datos, variables de entorno, etc
-
-   - **.env**: aquí se ponen las variables de entorno que luego se cargarán en la consola gracias al paquete *python_dotenv*. En mi aplicación es necesario crear una variable de entorno llamada SECRET_KEY para poder utilizar las sesiones en flask. Las sesiones en flask realmente se guardan en una cookie en el cliente, sin cifrar pero firmadas con esta clave secreta. No se guardan los datos en el servidor, cualquier programa que entienda base64, mismamente una IA, puede leer los datos y la firma. Pero si cambias los datos de sesión de la cookie como lo que sí que está guardado en el servidor es la clave secreta, el usuario no puede cambiarlos a su antojo porque entonces los datos quedarían inválidos. Creo que se usa hmac-sha1 para la firma.
 
    - **babel.cfg**: la configuración de flask_babel, que le dice donde mirar para extraer las traducciones y luego aplicarlas, por defecto bajo la carpeta templates y los archivos py del proyecto. Yo en este proyecto sólo las he usado en las plantillas. Con la función o alias _('clave o id de la traducción'). También se puede usar dentro de un bloque de jinja2 {% trans %}
 
@@ -247,7 +245,15 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
 
    - **instance**: aquí van objetos de la instancia concreta de nuestro proyecto, el que se va a desplegar en un sitio web concreto y que no deben ser replicados en otras instalaciones. Algo parecido al archivo .env que contiene variables de entorno con valores concretos
 
+   - **.env**: aquí se ponen las variables de entorno que luego se cargarán en la consola gracias al paquete *python_dotenv*. En mi aplicación es necesario crear una variable de entorno llamada SECRET_KEY para poder utilizar las sesiones en flask. Las sesiones en flask realmente se guardan en una cookie en el cliente, sin cifrar pero firmadas con esta clave secreta. No se guardan los datos en el servidor, cualquier programa que entienda base64, mismamente una IA, puede leer los datos y la firma. Pero si cambias los datos de sesión de la cookie como lo que sí que está guardado en el servidor es la clave secreta, el usuario no puede cambiarlos a su antojo porque entonces los datos quedarían inválidos. Creo que se usa hmac-sha1 para la firma.
+
+   - **.gitignore**: Contiene los filtros, para decidir que archivos no van a ser controlados por el control de versiones, normalmente son ficheros y objetos propios de cada equipo de desarrollo, que se pueden obtener en el equpo de destino aplicando una serie de comandos y herramientas para generarlos de nuevo.
+
+   - **LICENSE**: Contiene la licencia para usar estre proyecto. Uso una de las más permisivas que es la MIT. Es un proyecto escolar y para aprendizaje.
+
    - **main.py**: aquí se crea el objeto app o application y en desarrollo se corre un servidor flask, podemos ejecutar la aplicación flask desde aquí pero no es obligatorio, de hecho, en producción no hace falta usarlo
+
+   - **README.md**: se refiere a este documento, donde se suele dar una descripción del mismo, como instalarlo, ejecutarlo y consideraciones para el que quiera utilizarlo. Esta vez va más extenso de lo normal. Habitualmente hay una carpeta docs, y ciertas partes que he expuesto aquí hubieran acabado distribuidos en varios archivos bajo esa carpeta docs.
 
    - **pytproject.toml**: declara las versiones de los requerimientos y dependencias del proyecto, es utilizada por la herramienta uv junto con uv.lock para instalarlas y sincronizar.
 
@@ -458,7 +464,7 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
    ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
 
    ```Shell
-   uv run python -c "import secrets; from pathlib import Path; Path('./app/.env').write_text('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
+   uv run python -c "import secrets; from pathlib import Path; Path('.env').write_text('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
    ```
 
    ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
@@ -784,7 +790,7 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   from pathlib import Path
   from dotenv import load_dotenv
 
-  load_dotenv(Path(__file__).parent / '.env')
+  load_dotenv(Path(__file__).parent.parent / '.env')
   ```
 
   **Integración con flask**

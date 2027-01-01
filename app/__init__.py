@@ -43,7 +43,7 @@ def get_properties(obj: object) -> dict:
 # cambiar la app sin tocar el código base, desde el main.py o run.py
 def create_app(config: Config = app_config) -> Flask:
     # carga las variables de entorno
-    env_path = Path(__file__).resolve().parent / ".env"
+    env_path = Path(__file__).resolve().parent.parent / ".env"
     load_dotenv(env_path)
 
     # Crear la aplicación, pasándole el nombre de módulo, que es app
