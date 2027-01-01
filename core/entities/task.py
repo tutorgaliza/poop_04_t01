@@ -95,11 +95,14 @@ class Task:
         return {
             **{
                 nombre: valor
+                # vars devuelve los atributos de la clase, aquí desechamos los privados
                 for nombre, valor in vars(self).items()
                 if not nombre.startswith('_')
             },
             **{
                 nombre: getattr(self, nombre)
+                # conseguimos los miembros estáticos de la propia clase a la que pertenece el objeto
+                # así podremos mirar cuales son propiedadesy poseen getter
                 for nombre, miembro in inspect.getmembers_static(type(self))
                 if isinstance(miembro, property) and miembro.fget is not None
             },
