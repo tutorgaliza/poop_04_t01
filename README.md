@@ -954,7 +954,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   - **Comprobar la instalación**
 
-    Puedes usar `py` o `python` en windows, si estás dentro del entorno virtual es lo mismo que usar `uv run python`
+    Puedes usar `python` en windows, si estás dentro del entorno virtual es lo mismo que usar `uv run python`
 
     ```bash
     python -c "import sqlite3; print(sqlite3.sqlite_version)"
