@@ -373,48 +373,49 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
     1. ***Opción 1*** (*recomendada*): `UV`
 
-        Como he desplegado la aplicación en [pythonanywhere](https://tutorgaliza.pythonanywhere.com/), he restringido la versión de python a la 3.13.X, que es la que tienen instalada en su sistema. Pero si tu quieres utilizar otra versión con este proyecto puedes cambiar esta línea del *pyproject.toml*
+        Como he desplegado la aplicación en [pythonanywhere](https://tutorgaliza.pythonanywhere.com/), he restringido la versión de python a la 3.13.X, que es la que tienen instalada en su sistema. Pero si tu quieres utilizar otra versión con este proyecto puedes cambiar esta línea del ***pyproject.toml***
 
         ```TOML
         requires-python = "==3.13.*"
         ```
 
-        por ejemplo a esta (se recomienda python 3.12 o superior):
+        por ejemplo a ésta (se recomienda python 3.12 o superior):
 
         ```TOML
         requires-python = ">=3.12"
         ```
 
-        Instalar una versión en concreto de python
+        A continuación debemos instalar una versión de python si no tenemos una ya instalada en el sistema o no la queremos usar y preferimos la administrada por `uv`
 
         ```shell
         uv python install 3.13
         ```
 
-        Ver versiones instaladas de python, sólo administradas por uv. Si quieres ver todas las instaladas en el sistema elimina la opción --managed-python
+        Ver versiones instaladas de python, sólo administradas por uv. Si quieres ver todas las instaladas en el sistema elimina la opción `--managed-python`
 
         ```shell
         uv python list --only-installed --managed-python
         ```
 
-        Para ver el directorio de instalación de python administrado por uv
+        Para ver el directorio de instalación de python administrado por uv. En windows suele ser en la carpeta Roaming dentro de tu usuario
 
         ```shell
         uv python dir
         ```
 
-        Crear el entorno virtual e instalar las dependencias del proyecto. Utilizaremos la opción sync que crea el entorno virtual si hace falta, lee el *pyproject.toml* y *uv.lock*, y descarga las dependencias. Con la opción --lock (opcional) haremos que tenga que leer el fichero uv.lock y no cree uno nuevo ni lo modifique, útil para desarrollo o trabajo en equipo.
+        Para crear el entorno virtual e instalar las dependencias del proyecto utilizaremos la opción `sync` que crea el entorno virtual si hace falta, lee el *pyproject.toml* y *uv.lock*, y descarga las dependencias necesarias. Con la opción --lock (opcional) haremos que tenga que leer el fichero `uv.lock` y no cree uno nuevo ni lo modifique, útil para desarrollo o trabajo en equipo.
 
         ```shell
         uv sync --lock
         ```
+
     2. ***Opción 2***: `py` | `pyenv` y `pip`
 
-        + Instalar python. Si ya hemos instalado el `pymanager`, ahora instalamos python, recomendable la 3.12 o superior, aquí el archivo toml de uv no cuenta
+        + Instalar python. Si ya hemos instalado el `pymanager`, ahora instalamos python, recomendable la 3.12 o superior, aquí el archivo *.toml* de uv no cuenta
 
           1. ***Opción 1: Windows***
 
-              py - pymanager
+              Utilizando py (pymanager)
 
               ```powershell
               py install 3.13
@@ -428,6 +429,8 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
           2. ***Opción 2: Linux / MacOs***
 
+              Utilizando pyenv
+
               ```bash
               pyenv install 3.13
               pyenv global 3.13
@@ -436,21 +439,21 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
               Comprobar la versión instalada:
 
               ```bash
-              python --version
+              python3 --version
               ```
 
-        + Creamos el entorno virtual
+        + Ahora creamos el entorno virtual
 
-          Ejecutar el comando correspondiente desde la raíz del proyecto.
+          ***Ejecutar el comando correspondiente desde la raíz del proyecto.***
 
           | Sistema operativo  | Comando                      |
           | ------------------ | ---------------------------- |
           | Windows            | `py -3.13 -m venv .venv`   |
-          | Linux con pyenv    | `python -m venv .venv`     |
-          | macOS con pyenv    | `python -m venv .venv`     |
+          | Linux con pyenv    | `python3 -m venv .venv`     |
+          | macOS con pyenv    | `python3 -m venv .venv`     |
           | macOS con Homebrew | `python3.13 -m venv .venv` |
 
-        + Activar el entorno virtual
+        + Activar el entorno virtual, *debería cambiar el prompt del sistema*
 
           | Terminal   | Comando                          |
           | ---------- | -------------------------------- |
@@ -460,44 +463,43 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
         + Instalar dependencias del proyecto
 
-          Con el entorno virtual activado:
+          ***Con el entorno virtual activado***
 
-            ```bash
-            python -m pip install -r requirements.txt
-            ```
+          ```bash
+          python -m pip install -r requirements.txt
+          ```
 
           O
 
-            ```bash
-            pip install -r requirements.txt
-            ```
+          ```bash
+          pip install -r requirements.txt
+          ```
 
-4. Creamos el archivo de entorno **.venv** dentro de la carpeta app, generamos un secreto y se lo asignamos a una variable de entorno de nombre **APP_SECRET_KEY**
+4. Creamos el archivo de entorno **.env** en la raíz del proyecto, generamos un secreto y se lo asignamos a una variable de entorno de nombre **APP_SECRET_KEY**
 
-    Si no has instalado `uv` entonces puedes usar `py` o `python` en vez de usar `uv run`
+    ***Con el entorno virtual activo***
 
     - ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
 
       ```shell
-      uv run python -c "import secrets; from pathlib import Path; Path('.env').write_text ('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
+      python -c "import secrets; from pathlib import Path; Path('.env').write_text ('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
       ```
 
     - ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
 
       ```shell
-      uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
+      python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
       ```
 
 5. Actualizamos las traducciones
 
-    Debido a que en git no se trackean los archivos .pot ni .mo, los debemos crear nosotros en el servidor a través de las plantillas jinja y los .po, que contienen las traducciones manuales de la aplicación
+    Debido a que en git no se trackean los archivos ***.pot*** ni ***.mo***, los debemos crear nosotros en el servidor a través de las plantillas jinja, ficheros python de la aplicación y los ***.po***, que contienen las traducciones manuales de la aplicación
 
-    Primero se extrae la plantilla principal sacada de los templates y que es la base para las traducciones,
-    esto genera el .pot
+    Primero se extrae la plantilla principal sacada de los templates y ficheros python, que es la base para las traducciones, esto genera el ***messages.pot***
 
-    Luego se actualizan las traducciones, sin sobreescribir, las ya existentes. En nuestro caso no haría ni falta si lo creamos en base a mi proyecto. Pero es necesario si el proyecto sigue modificándose
+    Luego se actualizan las traducciones, sin sobreescribir, las ya existentes. En nuestro caso no haría ni falta si lo creamos habiendo clonado el proyecto de cero. Pero es necesario si el proyecto sigue modificándose.
 
-    Y el último paso compilas las traducciones para generar los .mo binarios usados por el proyecto
+    Y el último paso compilas las traducciones para generar los ficheros ***.mo*** binarios usados por el proyecto
 
     ```shell
     pybabel extract -F app/babel.cfg -o app/messages.pot app
@@ -525,17 +527,12 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
             uv run ./main.py
             ```
 
-    2. ***Opción 2***: `py` | `python`
+    2. ***Opción 2***: `python`
 
         ```shell
-        python main.py
+        python ./main.py
         ```
 
-        O
-
-        ```shell
-        py -3.13 main.py
-        ```
 
 6. Salir del entorno virtual (Opcional)
 
@@ -545,7 +542,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 7. Exportar requirements.txt (Opcional)
 
-    Aunque al usar uv para gestionar el proyecto no haría falta, puede ser útil si otras personas necesitan usa pip
+    Aunque al usar uv para gestionar el proyecto no haría falta, puede ser útil si otras personas necesitan usar pip para instalar las dependencias
 
     1. ***Opcion 1***: `uv extract`
 
@@ -564,7 +561,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
         ```
         O
         ```shell
-        python -m freeze > requirements.txt
+        python -m pip freeze > requirements.txt
         ```
 
 
@@ -578,7 +575,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
   * **python-dotenv** - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
   * **Flask**- microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
   * **sqlite3** - es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
-  Sqlite es un Sistema gestor de bases de datos relaciones, de código abierto y que usa el lenguaje SQL.
+  SQLite es un Sistema gestor de bases de datos relaciones, de código abierto y que usa el lenguaje SQL.
 
 ### **`UV`**
 
@@ -610,7 +607,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
   | Sintaxis | Extensión | Características                           |
   | -------- | ---------- | ------------------------------------------ |
   | SCSS     | `.scss`  | Utiliza llaves y puntos y coma, como CSS   |
-  | Sass     | `.sass`  | Utiliza la indentación en lugar de llaves |
+  | SASS     | `.sass`  | Utiliza la indentación en lugar de llaves |
 
   Actualmente, la implementación oficial es **Dart Sass**.
 
@@ -662,39 +659,39 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   **Comprobar instalación**
 
-  ```bash
-  sass --version
-  ```
+    ```bash
+    sass --version
+    ```
 
   **Compilar un archivo**
 
-  ```bash
-  sass styles.scss styles.css
-  ```
+    ```bash
+    sass styles.scss styles.css
+    ```
 
   **Compilar un directorio completo**
 
-  ```bash
-  sass scss:css
-  ```
+    ```bash
+    sass scss:css
+    ```
 
   **Compilar automáticamente cuando se produzcan cambios**
 
-  ```bash
-  sass --watch styles.scss:styles.css
-  ```
+    ```bash
+    sass --watch styles.scss:styles.css
+    ```
 
-  También se puede monitorizar un directorio completo:
+  **También se puede monitorizar un directorio completo:** es la opción que he usado yo
 
-  ```bash
-  sass --watch scss:css
-  ```
+    ```bash
+    sass --watch scss:css
+    ```
 
   **Generar CSS comprimido**
 
-  ```bash
-  sass --style=compressed styles.scss styles.css
-  ```
+    ```bash
+    sass --style=compressed styles.scss styles.css
+    ```
 
 ### **`PYBABEL`**
 
@@ -710,150 +707,151 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   **Instalación**
 
-  Usando `uv`:
+    Usando `uv`:
 
-  ```shell
-  uv add flask-babel
-  ```
-  Usando `pip`:
+    ```shell
+    uv add flask-babel
+    ```
+    Usando `pip`:
 
-  ```shell
-  pip install flask-babel
-  ```
+    ```shell
+    pip install flask-babel
+    ```
 
   **Crear babel.cfg dentro de la carpeta donde esta la app flask**
 
-  ```cfg
-  [python: **.py]
+    ```cfg
+    [python: **.py]
 
-  [jinja2: **/templates/**.html]
+    [jinja2: **/templates/**.html]
 
-  encoding = utf-8
-  ```
+    encoding = utf-8
+    ```
 
-  *si usas pybabel dentro del entorno virtual no hace falta poner `uv run pybabel`*
+    *si usas pybabel dentro del entorno virtual no hace falta poner `uv run pybabel`*
 
   **Extraer los textos de las plantillas**
 
-  ```shell
-  pybabel extract -F app/babel.cfg -o app/messages.pot app
-  ```
+    ```shell
+    pybabel extract -F app/babel.cfg -o app/messages.pot app
+    ```
 
   **Crear archivos de traducción** ***(solo 1 vez)***
 
-  ```shell
-  pybabel init -i app/messages.pot -d app/translations -l en
-  ```
+    ```shell
+    pybabel init -i app/messages.pot -d app/translations -l en
+    ```
 
   **Editar los archivos messages.po, con las traducciones deseadas**
 
-  ```po
-  msgid "Lista de tareas"
-  msgstr "Task list"
-  ```
+    ```po
+    msgid "Lista de tareas"
+    msgstr "Task list"
+    ```
 
   **Compilar-Actualizar las traducciones (cuando cambias el valor de los textos en el .po)**
 
-  ```shell
-  pybabel compile -d app/translations
-  ```
+    ```shell
+    pybabel compile -d app/translations
+    ```
 
-  | Extensión | Finalidad                         |
-  | --------- | --------------------------------- |
-  | `.pot`    | Plantilla de textos extraídos     |
-  | `.po`     | Catálogo de traducciones editable |
-  | `.mo`     | Catálogo de traducciones compilado |
+    | Extensión | Finalidad                         |
+    | --------- | --------------------------------- |
+    | `.pot`    | Plantilla de textos extraídos     |
+    | `.po`     | Catálogo de traducciones editable |
+    | `.mo`     | Catálogo de traducciones compilado |
 
 
   **Actualizar traducciones (cuando agregas nuevos textos en tus plantillas)**
 
-  ```shell
-  pybabel extract -F app/babel.cfg -o app/messages.pot app
+    ```shell
+    pybabel extract -F app/babel.cfg -o app/messages.pot app
 
-  pybabel update -i app/messages.pot -d app/translations
+    pybabel update -i app/messages.pot -d app/translations
 
-  pybabel compile -d app/translations
-  ```
+    pybabel compile -d app/translations
+    ```
 
   **Si quieres otro directorio diferente a translations**
 
-  Además de cambiarlo arriba en los comandos anteriores, debes cambiarlo en la configuración de la app de flask
+    Además de cambiarlo arriba en los comandos anteriores, debes cambiarlo en la configuración de la app de flask
 
-  ```python
-  app = Flask(__name__)
-   ...
-  app.config['BABEL_TRANSLATION_DIRECTORIES'] = 'translations'
-   ...
-  Babel(app, locale_selector=get_locale)
+    ```python
+    app = Flask(__name__)
+    ...
+    app.config['BABEL_TRANSLATION_DIRECTORIES'] = 'translations'
+    ...
+    Babel(app, locale_selector=get_locale)
   ```
 
 ### **PYTHON_DOTENV**
 
   **Instalación**
 
-  Usando `uv`:
+    Usando `uv`:
 
-  ```shell
-  uv add python-dotenv
-  ```
-  Usando `pip`:
+    ```shell
+    uv add python-dotenv
+    ```
+    Usando `pip`:
 
-  ```shell
-  pip install python-dotenv
-  ```
+    ```shell
+    pip install python-dotenv
+    ```
+
   **Editar archivos .env**
 
-  ```.env
-  APP_SECRET_KEY=mi_clave_secreta
-  DATABASE_HOST=localhost
-  DATABASE_PORT=3306
-  DEBUG=True
-  ```
+    ```.env
+    APP_SECRET_KEY=mi_clave_secreta
+    DATABASE_HOST=localhost
+    DATABASE_PORT=3306
+    DEBUG=True
+    ```
 
   **Utilización en python**
 
-  ```python
-  import os
-  from dotenv import load_dotenv
+    ```python
+    import os
+    from dotenv import load_dotenv
 
-  load_dotenv()
+    load_dotenv()
 
-  secret_key = os.getenv('APP_SECRET_KEY')
-  ```
+    secret_key = os.getenv('APP_SECRET_KEY')
+    ```
 
   **Sobreescribir valores**
 
-  ```python
-  load_dotenv(override=True)
-  ```
+    ```python
+    load_dotenv(override=True)
+    ```
 
   **Especificar la ubicación del archivo**
 
-  He tenido que usar esta opción en el servidor *pythonanywhere* para que funcionase, por como actúa la función de busqueda *find_dotenv*, que en el equipo local suele funcionar pero en el servidor igual no
+    He tenido que usar esta opción en el servidor *pythonanywhere* para que funcionase, por como actúa la función de busqueda *find_dotenv*, que en el equipo local suele funcionar pero en el servidor igual no
 
-  ```python
-  from pathlib import Path
-  from dotenv import load_dotenv
+    ```python
+    from pathlib import Path
+    from dotenv import load_dotenv
 
-  load_dotenv(Path(__file__).parent.parent / '.env')
-  ```
+    load_dotenv(Path(__file__).parent.parent / '.env')
+    ```
 
   **Integración con flask**
 
-  Así se usa en este proyecto
+    Así se usa en este proyecto
 
-  ```python
-  load_dotenv()
-  app.config.from_prefixed_env(prefix='APP')
-  ```
+    ```python
+    load_dotenv()
+    app.config.from_prefixed_env(prefix='APP')
+    ```
 
   **Importante: quitarlo del control de versiones `git`**
 
-  Agregarlo al .gitignore
+    Agregarlo al .gitignore
 
-  ```.gitignore
-  .env
-  ```
+    ```.gitignore
+    .env
+    ```
 
 ### **FLASK**
 
@@ -876,54 +874,54 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   **Principales dependencias**
 
-  | Biblioteca | Finalidad |
-  | --- | --- |
-  | Werkzeug | Gestión de HTTP, enrutamiento y servidor de desarrollo. |
-  | Jinja2 | Motor de plantillas. |
-  | MarkupSafe | Escapado seguro de contenido HTML. |
-  | ItsDangerous | Firma de datos, como las cookies de sesión. |
-  | Click | Interfaz de línea de comandos. |
-  | Blinker | Sistema de señales y eventos. |
+    | Biblioteca | Finalidad |
+    | --- | --- |
+    | Werkzeug | Gestión de HTTP, enrutamiento y servidor de desarrollo. |
+    | Jinja2 | Motor de plantillas. |
+    | MarkupSafe | Escapado seguro de contenido HTML. |
+    | ItsDangerous | Firma de datos, como las cookies de sesión. |
+    | Click | Interfaz de línea de comandos. |
+    | Blinker | Sistema de señales y eventos. |
 
   **Extensiones**
 
-  Flask permite incorporar funcionalidades adicionales según las
-  necesidades del proyecto.
+    Flask permite incorporar funcionalidades adicionales según las
+    necesidades del proyecto.
 
-  | Extensión | Finalidad |
-  | --- | --- |
-  | Flask-Babel | Internacionalización y localización. |
-  | Flask-SQLAlchemy | Integración con SQLAlchemy. |
-  | Flask-Login | Gestión de la autenticación de usuarios. |
-  | Flask-WTF | Formularios y protección CSRF. |
-  | Flask-Migrate | Migraciones de bases de datos. |
-  | Flask-Session | Almacenamiento de sesiones en el servidor. |
-  | Flask-CORS | Gestión de peticiones entre distintos orígenes. |
+    | Extensión | Finalidad |
+    | --- | --- |
+    | Flask-Babel | Internacionalización y localización. |
+    | Flask-SQLAlchemy | Integración con SQLAlchemy. |
+    | Flask-Login | Gestión de la autenticación de usuarios. |
+    | Flask-WTF | Formularios y protección CSRF. |
+    | Flask-Migrate | Migraciones de bases de datos. |
+    | Flask-Session | Almacenamiento de sesiones en el servidor. |
+    | Flask-CORS | Gestión de peticiones entre distintos orígenes. |
 
 
   **Instalación**
 
-  Usando `uv`:
+    Usando `uv`:
 
-  ```shell
-  uv add flask
-  ```
-  Usando `pip`:
+    ```shell
+    uv add flask
+    ```
+    Usando `pip`:
 
-  ```shell
-  pip install flask
-  ```
+    ```shell
+    pip install flask
+    ```
 
 
 ### **SQLITE3**
 
   **¿Qué es SQLite?**
 
-  SQLite es un sistema gestor de bases de datos relacionales de código abierto que utiliza el lenguaje SQL.
+    SQLite es un sistema gestor de bases de datos relacionales de código abierto que utiliza el lenguaje SQL.
 
-  A diferencia de otros sistemas gestores de bases de datos, no necesita un servidor de bases de datos independiente.
+    A diferencia de otros sistemas gestores de bases de datos, no necesita un servidor de bases de datos independiente.
 
-  El motor de base de datos se ejecuta dentro del propio proceso de la aplicación y almacena los datos en un archivo local.
+    El motor de base de datos se ejecuta dentro del propio proceso de la aplicación y almacena los datos en un archivo local.
 
   **Características**
 
@@ -942,46 +940,37 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   **SQLite3 en Python**
 
-  `sqlite3` es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
+    `sqlite3` es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
 
   **Instalación**
 
-  El módulo `sqlite3` viene incluido habitualmente en las distribuciones de Python para Windows, Linux y macOS.
+    El módulo `sqlite3` viene incluido habitualmente en las distribuciones de Python para Windows, Linux y macOS.
 
-  Por tanto, no es necesario instalarlo mediante `pip` ni `uv`, ni declararlo como dependencia en `pyproject.toml`
-  o `requirements.txt`.
+    Por tanto, no es necesario instalarlo mediante `pip` ni `uv`, ni declararlo como dependencia en `pyproject.toml`
+    o `requirements.txt`.
 
   **Comprobar la instalación**
 
-  Puedes usar `py` o `python` en windows, si estás dentro del entorno virtual es lo mismo que usar `uv run python`
+    Puedes usar `py` o `python` en windows, si estás dentro del entorno virtual es lo mismo que usar `uv run python`
 
-  ```bash
-  python -c "import sqlite3; print(sqlite3.sqlite_version)"
-  ```
-  O
-   ```bash
-  py -c "import sqlite3; print(sqlite3.sqlite_version)"
-  ```
-  O
-  ```bash
-  uv run python -c "import sqlite3; print(sqlite3.sqlite_version)"
-  ```
-
+    ```bash
+    python -c "import sqlite3; print(sqlite3.sqlite_version)"
+    ```
 
   **Interfaz de línea de comandos**
 
-  A partir de ***Python 3.12*** se puede utilizar el módulo `sqlite3` como una interfaz interactiva de línea de comandos:
+    A partir de ***Python 3.12*** se puede utilizar el módulo `sqlite3` como una interfaz interactiva de línea de comandos:
 
-  ```bash
-  python -m sqlite3 database.db
-  ```
-  O
-  ```bash
-  sqlite3 database.db
-  ```
+    ```bash
+    python -m sqlite3 database.db
+    ```
+    O
+    ```bash
+    sqlite3 database.db
+    ```
 
-  También se puede instalar la herramienta de línea de comandos independiente de SQLite desde su página oficial:
+    También se puede instalar la herramienta de línea de comandos independiente de SQLite desde su página oficial:
 
-  https://www.sqlite.org/download.html
+    https://www.sqlite.org/download.html
 
-  Esta herramienta es opcional y no es necesaria para utilizar SQLite desde Python.
+    Esta herramienta es opcional y no es necesaria para utilizar SQLite desde Python.
