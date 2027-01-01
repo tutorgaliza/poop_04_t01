@@ -524,6 +524,33 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
    deactivate
    ```
 
+7. Exportar requirements.txt (Opcional)
+
+  Aunque al usar uv para gestionar el proyecto no haría falta, puede ser útil si otras personas necesitan usa pip
+
+  1. ***Opcion 1***: `uv extract`
+
+     si quieres que se parezca el requirements generado por pip, se pueden quitar los hashes y no incluír las dependencias de desarrollo, usa el uv.lock para generarlo, así que sólo extrae lo necesario para que funcione el proyecto, no utiliza todo lo instalado en el entorno virtual
+
+     ```shell
+     uv export --no-dev --no-hashes -o requirements.txt
+     ```
+
+
+  2. ***Opcion 2***: `pip freeze`
+
+    siempre ejecutarlo dentro del entorno virtual
+
+    ```shell
+    pip freeze > requirements.txt
+    ```
+    O
+    ```shell
+    python -m freeze > requirements.txt
+    ```
+
+
+
 ## Tecnología y Herramientas utilizadas
 
 ### Resumen:
@@ -553,6 +580,10 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   * Eficiente en cuanto a espacio en disco, con una [cache global](https://docs.astral.sh/uv/concepts/cache/) para dependencias duplicadas entre proyectos
   * Instalable con rust o python via curl o pip.
   * Soporta macOS, Linux, y Windows.
+
+  **exportar requirements.txt**
+
+  si quieres
 
 ### **`SASS`**
 
