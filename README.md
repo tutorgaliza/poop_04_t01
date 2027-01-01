@@ -294,6 +294,14 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
       curl -LsSf https://astral.sh/uv/install.sh | sh
     ```
 
+    ***Cerrar el terminal y abrir uno nuevo***
+
+    ***Ejecuta este comando para saber que está bien instalado**
+
+    ```shell
+      uv --version
+    ```
+
 ### Opcion 2: Instalación de pymanager
 
   - ***Opcion 1: Windows cmd/powershell***
@@ -307,7 +315,11 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     - [Microsoft Store](https://apps.microsoft.com/detail/9NQ7512CXL7T)
     - [Página oficial de Python](https://www.python.org/downloads/)
 
-    Una vez instalado, cerrar y volver a abrir la terminal.
+    Una vez instalado, puedes, aunque no es necesario, cerrar y volver a abrir la terminal.
+
+    ```shell
+      py --version
+    ```
 
   - ***Opcion 2: Linux***
 
@@ -341,7 +353,9 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 ### Instalación de la aplicación
 
-1. Clonamos la aplicación, podemos poner un nombre personalizado si no queremos que cree una carpeta de nombre poop_04_t01
+1. Sitúate en el directorio dónde quieres descargar esta aplicación y la clonamos con el siguiente comando, podemos poner un nombre personalizado si no queremos que cree una carpeta de nombre poop_04_t01
+
+   ***En algunas versiones de windows necesitas descargar git primero: [git windows](https://git-scm.com/install/windows)
 
     - ***Opcion 1***
 
@@ -355,7 +369,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
       git clone https://github.com/tutorgaliza/poop_04_t01.git nombre_personalizado_carpeta
       ```
 
-2. Entramos en la aplicación, si en git clone hemos personalizado el nombre de la carpeta, debemos poner ese nombre
+3. Entramos en la aplicación, si en git clone hemos personalizado el nombre de la carpeta, debemos poner ese nombre
 
     - ***Opcion 1***
 
@@ -369,7 +383,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
       cd nombre_personalizado_carpeta
       ```
 
-3. Instalación python, creación del entorno virtual e instalación de dependencias
+4. Instalación python, creación del entorno virtual e instalación de dependencias
 
     1. ***Opción 1*** (*recomendada*): `UV`
 
@@ -406,8 +420,15 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
         Para crear el entorno virtual e instalar las dependencias del proyecto utilizaremos la opción `sync` que crea el entorno virtual si hace falta, lee el *pyproject.toml* y *uv.lock*, y descarga las dependencias necesarias. Con la opción --lock (opcional) haremos que tenga que leer el fichero `uv.lock` y no cree uno nuevo ni lo modifique, útil para desarrollo o trabajo en equipo.
 
         ```shell
-        uv sync --lock
+        uv sync --locked
         ```
+        Activar el entorno virtual, ***debería cambiar el prompt del sistema a (todo-app)***
+
+          | Terminal   | Comando                          |
+          | ---------- | -------------------------------- |
+          | Powershell | `.\.venv\Scripts\Activate.ps1` |
+          | CMD        | `.venv\Scripts\activate.bat`   |
+          | Bash / Zsh | `source .venv/bin/activate`    |
 
     2. ***Opción 2***: `py` | `pyenv` y `pip`
 
@@ -492,7 +513,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
       ```
 
 5. Actualizamos las traducciones
-
+   
     Debido a que en git no se trackean los archivos ***.pot*** ni ***.mo***, los debemos crear nosotros en el servidor a través de las plantillas jinja, ficheros python de la aplicación y los ***.po***, que contienen las traducciones manuales de la aplicación
 
     Primero se extrae la plantilla principal sacada de los templates y ficheros python, que es la base para las traducciones, esto genera el ***messages.pot***
