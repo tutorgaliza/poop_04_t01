@@ -76,79 +76,82 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
   En la parte del backend o core tengo que decir que igual no hacía falta para una aplicación tan sencilla separarlo en tres capas como se suele hacer: orígenes de datos, repositorios y servicios (en otros frameworks usan usecases).
   La idea de tener estas tres capas es que el orígen de datos es el que se conecta realmente a la fuente de datos original, en este caso sqlite, y exporta su interfaz. Luego quien usa este datasource es el repositorio de la aplicación que no tiene ni idea de que implementación se está usando pues realmente usa la interfaz del datasource, eso hace que puedas utilizar la misma API aunque cambiemos de sistema gestor de base de datos, y evidentemente un repositorio podría usar varios tipos de datasources  a la vez. Este sería el intermediario entre los datasources y los servicios, además el repositorio es el encargado de adaptar los dto a entidades(modelos) de la aplicación. Como en el caso de los orígenes de datos(datasources) los repositorios tienen sus propias implementaciones pero se exporta la interfaz. Por último, quedan los servicios que usan uno o varios repositorios(sus interfaces), de nuevo, no tienen ni idea de la implementación concreta que está siendo usada. Esto hace que puedas usar un repositorio local, remoto , mocking o en caché y al servicio le da igual porque su API es la misma. Los servicios y las entidades son lo que realmente utiliza nuestra aplicación, ésta no sabe nada de repositorios ni datasources, es transparente para ella. Los servicios además tienen la peculiaridad que suelen ser instancias singleton y pueden tener un estado, es decir, almacenar variables con valores compartidos y que pueden cambiar. Además de reaccionar a cambios en la base de datos cuando tienes un tipo de framework más reactivo.
 
-  +-.venv
-  +-app
-    +-assets
-      +-scss
-    +-static
-      +-css
-        +-components
-          language_switch.css
-          switch.css
-          task_card.css
-          task_list.css
-          toogle.css
-        base.css
-        index.css
-      +-js
-        +-components
-          task_list.js
-        index.js
-    +-templates
-      +-componets
-        language_switch.html
-        switch.html
-        task_card.html
-        task_list.html
-        toogle.html
-      base.html
-      index.html
-    +-translations
-      +-en
-        +-LC_MESSAGES
-          messages.mo
-          messages.po
-      +-es
-      +-gl
-    init.py
-    babel.cofg
-    config.py
-    extensions.py
-    messages.pot
-    routes.py
-  +-core
-    +-bootstrap
-      databases_bootstrap.py
-      repositories_bootstrap.py
-      services_bootstrap.py
-    +-config
-      db_config.py
-    +-datasources
-      +-dtos
-        task_dto
-      +-impl
-        +-sqlite
-          sqlite_task_datasource.py
-      task_datasource.py
-    +-entities
-      task.py
-    +-repositories
-      task_repository.py
-    +-repositories_impl
-      +-local
-        local_task_repository.py
-    +-services
-      task_service.py
-  +-instance
-    todo.db
-  .env
-  .gitignore
-  LICENSE
-  main.py
-  pyproject.toml
-  README.md
-  requirements.txt
-  uv.lock
+  ```text
+  .
+  ├── .venv/
+  ├── app/
+  │   ├── assets/
+  │   │   └── scss/
+  │   ├── static/
+  │   │   ├── css/
+  │   │   │   ├── components/
+  │   │   │   │   ├── language_switch.css
+  │   │   │   │   ├── switch.css
+  │   │   │   │   ├── task_card.css
+  │   │   │   │   ├── task_list.css
+  │   │   │   │   └── toogle.css
+  │   │   │   ├── base.css
+  │   │   │   └── index.css
+  │   │   └── js/
+  │   │       ├── components/
+  │   │       │   └── task_list.js
+  │   │       └── index.js
+  │   ├── templates/
+  │   │   ├── componets/
+  │   │   │   ├── language_switch.html
+  │   │   │   ├── switch.html
+  │   │   │   ├── task_card.html
+  │   │   │   ├── task_list.html
+  │   │   │   └── toogle.html
+  │   │   ├── base.html
+  │   │   └── index.html
+  │   ├── translations/
+  │   │   ├── en/
+  │   │   │   └── LC_MESSAGES/
+  │   │   │       ├── messages.mo
+  │   │   │       └── messages.po
+  │   │   ├── es/
+  │   │   └── gl/
+  │   ├── init.py
+  │   ├── babel.cofg
+  │   ├── config.py
+  │   ├── extensions.py
+  │   ├── messages.pot
+  │   └── routes.py
+  ├── core/
+  │   ├── bootstrap/
+  │   │   ├── databases_bootstrap.py
+  │   │   ├── repositories_bootstrap.py
+  │   │   └── services_bootstrap.py
+  │   ├── config/
+  │   │   └── db_config.py
+  │   ├── datasources/
+  │   │   ├── dtos/
+  │   │   │   └── task_dto
+  │   │   ├── impl/
+  │   │   │   └── sqlite/
+  │   │   │       └── sqlite_task_datasource.py
+  │   │   └── task_datasource.py
+  │   ├── entities/
+  │   │   └── task.py
+  │   ├── repositories/
+  │   │   └── task_repository.py
+  │   ├── repositories_impl/
+  │   │   └── local/
+  │   │       └── local_task_repository.py
+  │   └── services/
+  │       └── task_service.py
+  ├── instance/
+  │   └── todo.db
+  ├── .env
+  ├── .gitignore
+  ├── LICENSE
+  ├── main.py
+  ├── pyproject.toml
+  ├── README.md
+  ├── requirements.txt
+  └── uv.lock
+  ```
 
 
 
