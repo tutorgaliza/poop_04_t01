@@ -581,9 +581,6 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
   * Instalable con rust o python via curl o pip.
   * Soporta macOS, Linux, y Windows.
 
-  **exportar requirements.txt**
-
-  si quieres
 
 ### **`SASS`**
 
