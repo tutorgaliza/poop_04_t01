@@ -74,7 +74,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
   Flask es WGSI, renderiza la página html en el servidor y es quién envía toda la página, al menos lo dinámico, de vuelta al cliente. La caché alivia bastante la carga.
 
   En la parte del backend o core tengo que decir que igual no hacía falta para una aplicación tan sencilla separarlo en tres capas como se suele hacer: orígenes de datos, repositorios y servicios (en otros frameworks usan usecases).
-  La idea de tener estas tres capas es que el orígen de datos es el que se conecta realmente a la fuente de datos original, en este caso sqlite, y exporta su interfaz. Luego quien usa este datasource es el repositorio de la aplicación que no tiene ni idea de que implementación se está usando pues realmente usa la interfaz del datasource, eso hace que puedas utilizar la misma API aunque cambiemos de sistema gestor de base de datos, y evidentemente un repositorio podría usar varios tipos de datasources  a la vez. Este sería el intermediario entre los datasources y los servicios, además el repositorio es el encargado de adaptar los dto a entidades(modelos) de la aplicación. Como en el caso de los orígenes de datos(datasources) los repositorios tienen sus propias implementaciones pero se exporta la interfaz. Por último, quedan los servicios que usan uno o varios repositorios(sus interfaces), de nuevo, no tienen ni idea de la implementación concreta que está siendo usada. Esto hace que puedas usar un repositorio local, remoto , mocking o en caché y al servicio le da igual porque su API es la misma. Los servicios y las entidades son lo que realmente utiliza nuestra aplicación, ésta no sabe nada de repositorios ni datasources, es transparente para ella. Los servicios además tienen la peculiaridad que suelen ser instancias singleton y pueden tener un estado, es decir, almacenar variables con valores compartidos y que pueden cambiar. Además de reaccionar a cambios en la base de datos cuando tienes un tipo de framework más reactivo.
+  La idea de tener estas tres capas es que el orígen de datos es el que se conecta realmente a la fuente de datos original, en este caso sqlite, y exporta su API mediante el uso de interfaces python. Luego quien usa este datasource es el repositorio de la aplicación que no tiene ni idea de que implementación concreta se está usando pues realmente usa la interfaz del datasource, eso hace que puedas utilizar la misma API aunque cambiemos de sistema gestor de base de datos, y evidentemente un repositorio podría usar varios tipos de datasources  a la vez. Este sería el intermediario entre los datasources y los servicios, además, el repositorio es el encargado de adaptar los dto a entidades(modelos) de la aplicación. Como en el caso de los orígenes de datos(datasources) los repositorios tienen sus propias implementaciones pero se exporta la interfaz. Por último, quedan los servicios que pueden usar uno o varios repositorios(sus interfaces), de nuevo, no tienen ni idea de la implementación concreta que está siendo usada. Esto hace que puedas usar un repositorio local, remoto , mocking o en caché y al servicio le da igual porque la API del repositorio es común. Los servicios y las entidades son lo que realmente utiliza nuestra aplicación, ésta no sabe nada de repositorios ni datasources, es transparente para ella. Los servicios, además, tienen la peculiaridad que suelen ser instancias singleton y pueden tener mantener un estado, es decir, almacenar variables con valores compartidos y que pueden cambiar. Además de reaccionar a cambios en la base de datos cuando tienes un tipo de framework más reactivo.
 
   ```text
   .
@@ -135,10 +135,11 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
   │   ├── entities/
   │   │   └── task.py
   │   ├── repositories/
+  │   │   ├── impl/
+  │   │   │   └── local/
+  │   │   │       └── local_task_repository.py
   │   │   └── task_repository.py
-  │   ├── repositories_impl/
-  │   │   └── local/
-  │   │       └── local_task_repository.py
+  │   ├──
   │   └── services/
   │       └── task_service.py
   ├── instance/
