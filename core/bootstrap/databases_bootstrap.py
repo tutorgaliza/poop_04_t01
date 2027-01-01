@@ -1,8 +1,9 @@
 import sqlite3
 from contextlib import closing
 
+from core.datasources.impl.sqlite.sqlite_task_datasource import SqliteTaskDatasource
+
 from ..config.db_config import DatasourceType, DbConfig
-from ..data.datasources_impl.sqlite.sqlite_task_datasource import SqliteTaskDatasource
 
 
 def sqlite_init(database: str = 'todo.db', overwrite: bool = False):

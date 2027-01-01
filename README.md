@@ -117,14 +117,13 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
       services_bootstrap.py
     +-config
       db_config.py
-    +-data
-      +-datasources
-        task_datasource.py
-      +-datasources_impl
-        +-sqlite
-          sqlite_task_datasource.py
+    +-datasources
       +-dtos
         task_dto
+      +-impl
+        +-sqlite
+          sqlite_task_datasource.py
+      task_datasource.py
     +-entities
       task.py
     +-repositories
@@ -209,21 +208,19 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
 
    - **db_config**: configuración de utilidad para saber que bases datos, datasources y repositorios admite este backend
 
-   - **data**: directorio para las orígenes o fuentes de datos
-
    - **datasources**: directorio con las interfaces de los orígenes de datos, es la API que va a usar el repositorio para conectarse y utilizar estas fuentes de datos.
 
-   - **task_datasource**: representa la api de la tarea contra el orígen de datos
+   - **dtos**: son los objetos de definición de datos, es decir, los modelos que realmente se guardan en los datasources. Por ejemplo los registros o filas o documentos guardados en una base de datos
 
-   - **datasources_impl**: las implementaciones concretas de las interfaces que van en el directorio datasources
+   - **task_dto**: es el modelo que representa una fila, registro o modelo en la tabla tareas del datasource tarea
+
+   - **impl**: las implementaciones concretas de las interfaces que van en el directorio datasources
 
    - **sqlite**: aquí van las implementaciones concretas referentes al uso de este sistema gestor del base de datos, es decir, la api para trabajar con sus bases de datos, tablas, etc
 
    - **sqlite_task_datasource**: implementación concreta para trabajar con la tabla de tareas de sqlite, normalmente transforman las filas de las bases de datos en un dto concreto
 
-   - **dtos**: son los objetos de definición de datos, es decir, los modelos que realmente se guardan en los datasources. Por ejemplo los registros o filas o documentos guardados en una base de datos
-
-   - **task_dto**: es el modelo que representa una fila, registro o modelo en la tabla tareas del datasource tarea
+   - **task_datasource**: representa la api de la tarea contra el orígen de datos
 
    - **entities**: los modelos que son usados en nuestra aplicación, normalmente se parecen pero no tienen que ser iguales a los datasources. En mi aplicación se repiten bastante, pero en un app más grande y real pueden varias bastante. Además suelen tener alguna función de utilidad que los dtos igual no tienen.
 
@@ -231,13 +228,13 @@ Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detall
 
    - **repositories**: contiene las interfaces de los repositorios (API) que luego son utilizados por los servicios
 
-   - **task_repository**: es la interfaz que representa la API de la tarea, es la que usarán los servicios o usecases
-
    - **repositories_impl**: implementaciones concretas de los repositorios
 
    - **local**: son los repositorios locales de nuestra aplicación
 
    - **local_task_repository**: es la implementación concreta del respositorio tarea
+
+   - **task_repository**: es la interfaz que representa la API de la tarea, es la que usarán los servicios o usecases
 
    - **services**: contiene los servicios utilizados por la aplicación, proveen de funcionalidades, datos y estados a la aplicación, normalmente de manera centralizada y como instancias singleton
 

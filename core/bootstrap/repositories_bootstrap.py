@@ -1,10 +1,9 @@
 import sqlite3
 
-from ..config.db_config import DatasourceType, DbConfig, RepositoryType
-from ..data.datasources_impl.sqlite.sqlite_task_datasource import SqliteTaskDatasource
-from ..repositories.task_repository import TaskRepository
-from ..repositories_impl.local.local_task_repository import LocalTaskRepository
-from .databases_bootstrap import create_connection
+from core.config.db_config import DatasourceType, DbConfig, RepositoryType
+from core.datasources.impl.sqlite.sqlite_task_datasource import SqliteTaskDatasource
+from core.repositories.impl.local.local_task_repository import LocalTaskRepository
+from core.repositories.task_repository import TaskRepository
 
 
 class RepositoryError(Exception):

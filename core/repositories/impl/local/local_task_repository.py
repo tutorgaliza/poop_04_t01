@@ -1,13 +1,14 @@
 import secrets
 from datetime import datetime
 
-from ...data.datasources.task_datasource import (
+from core.datasources.task_datasource import (
     TaskDatasource,
     TaskDto,
     TaskDtoField,
 )
-from ...entities.task import Task, TaskField
-from ...repositories.task_repository import TaskRepository
+from core.entities.task import Task, TaskField
+
+from ...task_repository import TaskRepository
 
 """
     Repositorio de tareas local

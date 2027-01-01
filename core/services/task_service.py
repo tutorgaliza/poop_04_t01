@@ -3,7 +3,8 @@ from datetime import datetime
 
 from core.bootstrap.repositories_bootstrap import create_task_repository
 from core.config.db_config import DbConfig
-from core.repositories.task_repository import Task, TaskField, TaskRepository
+from core.entities.task import Task, TaskField
+from core.repositories.task_repository import TaskRepository
 
 
 class TaskService:

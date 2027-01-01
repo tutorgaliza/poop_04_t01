@@ -1,8 +1,8 @@
 from datetime import UTC, datetime
 from sqlite3 import Connection, Row
 
-from ...datasources.task_datasource import TaskDatasource, TaskDtoField
 from ...dtos.task_dto import TaskDto
+from ...task_datasource import TaskDatasource, TaskDtoField
 
 """
     Implementación del task_datasource para sqlite3

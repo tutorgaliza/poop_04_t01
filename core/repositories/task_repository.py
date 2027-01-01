@@ -2,8 +2,8 @@ from abc import abstractmethod
 from datetime import datetime
 from typing import Protocol, runtime_checkable
 
-from ..data.datasources.task_datasource import TaskDatasource
-from ..entities.task import Task, TaskField
+from core.datasources.task_datasource import TaskDatasource
+from core.entities.task import Task, TaskField
 
 
 @runtime_checkable

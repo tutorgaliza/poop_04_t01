@@ -1,7 +1,8 @@
 import sqlite3
 
-from ..config.db_config import DbConfig
-from ..services.task_service import TaskService
+from core.config.db_config import DbConfig
+from core.services.task_service import TaskService
+
 from .repositories_bootstrap import create_task_repository
 
 
