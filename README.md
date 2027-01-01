@@ -582,18 +582,18 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
   * Herramienta creada por *Astral* (creadores de `ruff`), desarrollada en lenguaje `rust`
   * Reúne varias herramientas en una, intención de remplazar a: `pip`, `pip-tools`, `pipx`, `poetry`, `pyenv`, `twine`, `virtualenv` y más
 
-  **Características principales:**
+  - **Características principales:**
 
-  * [10-100x](https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) más rapido que `pip`.
-  * Proporciona [gestión de paquetes comprensiva](https://docs.astral.sh/uv/#projects),con un [lockfile universal](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile).
-  * [Ejecuta scripts](https://docs.astral.sh/uv/#scripts), with support for [inline dependency metadata](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies).
-  * [Instala y gestiona](https://docs.astral.sh/uv/#python-versions) diferentes versiones de python.
-  * [Ejecuta e instala](https://docs.astral.sh/uv/#tools) herramientas publicadas como paquetes de python.
-  * Incluye una [interfaz compatible con pip](https://docs.astral.sh/uv/#the-pip-interface) por si necesitas usar comandos pip pero con un incremento de rendimiento.
-  * Soporta estilo Cargo (gestor de paquetes de rust) [workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/) para proyectos escalables.
-  * Eficiente en cuanto a espacio en disco, con una [cache global](https://docs.astral.sh/uv/concepts/cache/) para dependencias duplicadas entre proyectos
-  * Instalable con rust o python via curl o pip.
-  * Soporta macOS, Linux, y Windows.
+    * [10-100x](https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) más rapido que `pip`.
+    * Proporciona [gestión de paquetes comprensiva](https://docs.astral.sh/uv/#projects),con un [lockfile universal](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile).
+    * [Ejecuta scripts](https://docs.astral.sh/uv/#scripts), with support for [inline dependency metadata](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies).
+    * [Instala y gestiona](https://docs.astral.sh/uv/#python-versions) diferentes versiones de python.
+    * [Ejecuta e instala](https://docs.astral.sh/uv/#tools) herramientas publicadas como paquetes de python.
+    * Incluye una [interfaz compatible con pip](https://docs.astral.sh/uv/#the-pip-interface) por si necesitas usar comandos pip pero con un incremento de rendimiento.
+    * Soporta estilo Cargo (gestor de paquetes de rust) [workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/) para proyectos escalables.
+    * Eficiente en cuanto a espacio en disco, con una [cache global](https://docs.astral.sh/uv/concepts/cache/) para dependencias duplicadas entre proyectos
+    * Instalable con rust o python via curl o pip.
+    * Soporta macOS, Linux, y Windows.
 
 
 ### **`SASS`**
@@ -611,22 +611,22 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   Actualmente, la implementación oficial es **Dart Sass**.
 
-  **Características principales:**
+  - **Características principales:**
 
-  - Variables.
-  - Anidamiento de selectores.
-  - Reutilización de código mediante mixins.
-  - Funciones personalizadas.
-  - Operadores aritméticos y lógicos.
-  - Estructuras de control y bucles.
-  - Modularización mediante `@use` y `@forward`.
-  - Herencia de estilos mediante `@extend`.
-  - Generación de archivos CSS comprimidos.
-  - Compilación automática al detectar cambios.
+    - Variables.
+    - Anidamiento de selectores.
+    - Reutilización de código mediante mixins.
+    - Funciones personalizadas.
+    - Operadores aritméticos y lógicos.
+    - Estructuras de control y bucles.
+    - Modularización mediante `@use` y `@forward`.
+    - Herencia de estilos mediante `@extend`.
+    - Generación de archivos CSS comprimidos.
+    - Compilación automática al detectar cambios.
 
-  **Instalación**
+  - **Instalación**
 
-  1. Instalación mediante `npm` (Windows, Linux y macOS)
+    1. Instalación mediante `npm` (Windows, Linux y macOS)
 
         Este método es común a los tres sistemas operativos.
 
@@ -634,60 +634,62 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
         2. Instalar Sass globalmente:
 
-          ```bash
-          npm install -g sass
-          ```
+            ```bash
+            npm install -g sass
+            ```
 
-  2. Instalación mediante `chocolatey` [Chocolatey](https://chocolatey.org/):
+    2. Instalación mediante `chocolatey` [Chocolatey](https://chocolatey.org/):
 
-     ```powershell
-     choco install sass
-     ```
-  3. Instalación mediante `brew` [Homebrew](https://brew.sh/):
+        ```powershell
+        choco install sass
+        ```
 
-     ```bash
-     brew install sass/sass/sass
-     ```
-  4. Instalación manual:
+    3. Instalación mediante `brew` [Homebrew](https://brew.sh/):
 
-     No es necesario instalar Node.js ni ningún otro entorno de ejecución si se utiliza la distribución independiente de Dart Sass.
+        ```bash
+        brew install sass/sass/sass
+        ```
 
-     1. Descargar la versión correspondiente al sistema operativo y arquitectura desde: https://github.com/sass/dart-sass/releases
-     2. Descomprimir el archivo descargado.
-     3. Añadir la carpeta `dart-sass` a la variable de entorno `PATH`.
-     4. Abrir una nueva terminal.
+    4. Instalación manual:
 
-  **Comprobar instalación**
+        No es necesario instalar Node.js ni ningún otro entorno de ejecución si se utiliza la distribución independiente de Dart Sass.
+
+        1. Descargar la versión correspondiente al sistema operativo y arquitectura desde: https://github.com/sass/dart-sass/releases
+        2. Descomprimir el archivo descargado.
+        3. Añadir la carpeta `dart-sass` a la variable de entorno `PATH`.
+        4. Abrir una nueva terminal.
+
+  - **Comprobar instalación**
 
     ```bash
     sass --version
     ```
 
-  **Compilar un archivo**
+  - **Compilar un archivo**
 
     ```bash
     sass styles.scss styles.css
     ```
 
-  **Compilar un directorio completo**
+  - **Compilar un directorio completo**
 
     ```bash
     sass scss:css
     ```
 
-  **Compilar automáticamente cuando se produzcan cambios**
+  - **Compilar automáticamente cuando se produzcan cambios**
 
     ```bash
     sass --watch styles.scss:styles.css
     ```
 
-  **También se puede monitorizar un directorio completo:** es la opción que he usado yo
+  - **También se puede monitorizar un directorio completo:** es la opción que he usado yo
 
     ```bash
     sass --watch scss:css
     ```
 
-  **Generar CSS comprimido**
+  - **Generar CSS comprimido**
 
     ```bash
     sass --style=compressed styles.scss styles.css
@@ -697,15 +699,16 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   Flask-Babel es una extensión de Flask que permite internacionalizar una aplicación (i18n) y adaptar su contenido a diferentes idiomas y regiones (l10n).
 
-  Permite:
-  - Traducir textos de Python y de plantillas Jinja2.
-  - Formatear fechas y horas según la región.
-  - Formatear números, porcentajes y monedas.
-  - Gestionar zonas horarias.
-  - Gestionar traducciones en singular y plural.
-  - Detectar el idioma preferido del navegador.
+  - **Características**
 
-  **Instalación**
+    - Traducir textos de Python y de plantillas Jinja2.
+    - Formatear fechas y horas según la región.
+    - Formatear números, porcentajes y monedas.
+    - Gestionar zonas horarias.
+    - Gestionar traducciones en singular y plural.
+    - Detectar el idioma preferido del navegador.
+
+  - **Instalación**
 
     Usando `uv`:
 
@@ -718,7 +721,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     pip install flask-babel
     ```
 
-  **Crear babel.cfg dentro de la carpeta donde esta la app flask**
+  - **Crear babel.cfg dentro de la carpeta donde esta la app flask**
 
     ```cfg
     [python: **.py]
@@ -730,26 +733,26 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
     *si usas pybabel dentro del entorno virtual no hace falta poner `uv run pybabel`*
 
-  **Extraer los textos de las plantillas**
+  - **Extraer los textos de las plantillas**
 
     ```shell
     pybabel extract -F app/babel.cfg -o app/messages.pot app
     ```
 
-  **Crear archivos de traducción** ***(solo 1 vez)***
+  - **Crear archivos de traducción** ***(solo 1 vez)***
 
     ```shell
     pybabel init -i app/messages.pot -d app/translations -l en
     ```
 
-  **Editar los archivos messages.po, con las traducciones deseadas**
+  - **Editar los archivos messages.po, con las traducciones deseadas**
 
     ```po
     msgid "Lista de tareas"
     msgstr "Task list"
     ```
 
-  **Compilar-Actualizar las traducciones (cuando cambias el valor de los textos en el .po)**
+  - **Compilar-Actualizar las traducciones (cuando cambias el valor de los textos en el .po)**
 
     ```shell
     pybabel compile -d app/translations
@@ -762,7 +765,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     | `.mo`     | Catálogo de traducciones compilado |
 
 
-  **Actualizar traducciones (cuando agregas nuevos textos en tus plantillas)**
+  - **Actualizar traducciones (cuando agregas nuevos textos en tus plantillas)**
 
     ```shell
     pybabel extract -F app/babel.cfg -o app/messages.pot app
@@ -772,7 +775,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     pybabel compile -d app/translations
     ```
 
-  **Si quieres otro directorio diferente a translations**
+  - **Si quieres otro directorio diferente a translations**
 
     Además de cambiarlo arriba en los comandos anteriores, debes cambiarlo en la configuración de la app de flask
 
@@ -782,11 +785,11 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     app.config['BABEL_TRANSLATION_DIRECTORIES'] = 'translations'
     ...
     Babel(app, locale_selector=get_locale)
-  ```
+    ```
 
 ### **PYTHON_DOTENV**
 
-  **Instalación**
+  - **Instalación**
 
     Usando `uv`:
 
@@ -799,7 +802,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     pip install python-dotenv
     ```
 
-  **Editar archivos .env**
+  - **Editar archivos .env**
 
     ```.env
     APP_SECRET_KEY=mi_clave_secreta
@@ -808,7 +811,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     DEBUG=True
     ```
 
-  **Utilización en python**
+  - **Utilización en python**
 
     ```python
     import os
@@ -819,13 +822,13 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     secret_key = os.getenv('APP_SECRET_KEY')
     ```
 
-  **Sobreescribir valores**
+  - **Sobreescribir valores**
 
     ```python
     load_dotenv(override=True)
     ```
 
-  **Especificar la ubicación del archivo**
+  - **Especificar la ubicación del archivo**
 
     He tenido que usar esta opción en el servidor *pythonanywhere* para que funcionase, por como actúa la función de busqueda *find_dotenv*, que en el equipo local suele funcionar pero en el servidor igual no
 
@@ -836,7 +839,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     load_dotenv(Path(__file__).parent.parent / '.env')
     ```
 
-  **Integración con flask**
+  - **Integración con flask**
 
     Así se usa en este proyecto
 
@@ -845,7 +848,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     app.config.from_prefixed_env(prefix='APP')
     ```
 
-  **Importante: quitarlo del control de versiones `git`**
+  - **Importante: quitarlo del control de versiones `git`**
 
     Agregarlo al .gitignore
 
@@ -857,22 +860,22 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
   Flask es un framework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST.
 
-  **Características**
+  - **Características**
 
-  - Enrutamiento de peticiones HTTP.
-  - Gestión de peticiones (`request`) y respuestas (`response`).
-  - Motor de plantillas Jinja2.
-  - Gestión de sesiones y cookies.
-  - Gestión de archivos estáticos.
-  - Gestión de errores HTTP.
-  - Modularización mediante *blueprints*.
-  - Servidor web de desarrollo integrado.
-  - Depurador y recarga automática durante el desarrollo.
-  - Herramientas para realizar pruebas automatizadas.
-  - Ampliación de funcionalidades mediante extensiones.
-  - Compatibilidad con el estándar WSGI.
+    - Enrutamiento de peticiones HTTP.
+    - Gestión de peticiones (`request`) y respuestas (`response`).
+    - Motor de plantillas Jinja2.
+    - Gestión de sesiones y cookies.
+    - Gestión de archivos estáticos.
+    - Gestión de errores HTTP.
+    - Modularización mediante *blueprints*.
+    - Servidor web de desarrollo integrado.
+    - Depurador y recarga automática durante el desarrollo.
+    - Herramientas para realizar pruebas automatizadas.
+    - Ampliación de funcionalidades mediante extensiones.
+    - Compatibilidad con el estándar WSGI.
 
-  **Principales dependencias**
+  - **Principales dependencias**
 
     | Biblioteca | Finalidad |
     | --- | --- |
@@ -883,7 +886,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     | Click | Interfaz de línea de comandos. |
     | Blinker | Sistema de señales y eventos. |
 
-  **Extensiones**
+  - **Extensiones**
 
     Flask permite incorporar funcionalidades adicionales según las
     necesidades del proyecto.
@@ -899,7 +902,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     | Flask-CORS | Gestión de peticiones entre distintos orígenes. |
 
 
-  **Instalación**
+  - **Instalación**
 
     Usando `uv`:
 
@@ -915,7 +918,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 ### **SQLITE3**
 
-  **¿Qué es SQLite?**
+  - **¿Qué es SQLite?**
 
     SQLite es un sistema gestor de bases de datos relacionales de código abierto que utiliza el lenguaje SQL.
 
@@ -923,33 +926,33 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
     El motor de base de datos se ejecuta dentro del propio proceso de la aplicación y almacena los datos en un archivo local.
 
-  **Características**
+  - **Características**
 
-  - No requiere un servidor independiente.
-  - No requiere configuración inicial del servidor.
-  - Es multiplataforma.
-  - Almacena la base de datos en un archivo.
-  - Permite crear bases de datos en memoria.
-  - Soporta transacciones ACID.
-  - Soporta claves primarias y foráneas, índices, vistas y triggers.
-  - Utiliza pocos recursos.
-  - Permite múltiples lectores concurrentes, aunque solamente
-    un escritor simultáneo por base de datos.
-  - Es adecuado para aplicaciones locales, prototipos y
-    aplicaciones web con una carga de escritura moderada.
+    - No requiere un servidor independiente.
+    - No requiere configuración inicial del servidor.
+    - Es multiplataforma.
+    - Almacena la base de datos en un archivo.
+    - Permite crear bases de datos en memoria.
+    - Soporta transacciones ACID.
+    - Soporta claves primarias y foráneas, índices, vistas y triggers.
+    - Utiliza pocos recursos.
+    - Permite múltiples lectores concurrentes, aunque solamente
+      un escritor simultáneo por base de datos.
+    - Es adecuado para aplicaciones locales, prototipos y
+      aplicaciones web con una carga de escritura moderada.
 
-  **SQLite3 en Python**
+  - **SQLite3 en Python**
 
     `sqlite3` es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
 
-  **Instalación**
+  - **Instalación**
 
     El módulo `sqlite3` viene incluido habitualmente en las distribuciones de Python para Windows, Linux y macOS.
 
     Por tanto, no es necesario instalarlo mediante `pip` ni `uv`, ni declararlo como dependencia en `pyproject.toml`
     o `requirements.txt`.
 
-  **Comprobar la instalación**
+  - **Comprobar la instalación**
 
     Puedes usar `py` o `python` en windows, si estás dentro del entorno virtual es lo mismo que usar `uv run python`
 
@@ -957,7 +960,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     python -c "import sqlite3; print(sqlite3.sqlite_version)"
     ```
 
-  **Interfaz de línea de comandos**
+  - **Interfaz de línea de comandos**
 
     A partir de ***Python 3.12*** se puede utilizar el módulo `sqlite3` como una interfaz interactiva de línea de comandos:
 
