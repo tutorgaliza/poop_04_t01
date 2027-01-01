@@ -7,7 +7,7 @@ Tarea final para el módulo de programación orientada a objetos de python - Apl
 **Consideraciones**: Para que pueda ser evaluada, los comentarios del proyecto irán en español, pero igual en futuras implementaciones los haré traducir al inglés. En cambio los comentarios del proyecto github irán en inglés.
 
 ## Ejemplo Real
-[todo-app en pythonanywhere]('https://tutorgaliza.pythonanywhere.com/')
+[todo-app en pythonanywhere](https://tutorgaliza.pythonanywhere.com/)
 
 ## Descripción
 
