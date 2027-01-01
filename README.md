@@ -274,7 +274,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 ### Pasos previos, escoger una de las dos opciones:
 
-### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
+### Opcion 1: Instalación de `uv` (muy recomendable)
 
   - ***Opcion 1: Windows cmd/powershell***
 
