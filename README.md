@@ -272,9 +272,9 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 ## Como desplegar la aplicación
 
-## Pasos previos, escoger una de las dos opciones:
+### Pasos previos, escoger una de las dos opciones:
 
-### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
+#### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
 
   ***Opcion 1: Windows cmd/powershell***
 
@@ -294,7 +294,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
 
-### Opcion 2: Instalación de pymanager
+#### Opcion 2: Instalación de pymanager
 
   ***Opcion 1: Windows cmd/powershell***
 
