@@ -274,7 +274,7 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 ### Pasos previos, escoger una de las dos opciones:
 
-#### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
+### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
 
   ***Opcion 1: Windows cmd/powershell***
 
@@ -294,79 +294,79 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
 
-#### Opcion 2: Instalación de pymanager
+### Opcion 2: Instalación de pymanager
 
-  ***Opcion 1: Windows cmd/powershell***
+  - ***Opcion 1: Windows cmd/powershell***
 
-  ```powershell
-    winget install 9NQ7512CXL7T
-  ```
+    ```powershell
+      winget install 9NQ7512CXL7T
+    ```
 
-  También se puede instalar desde:
+    También se puede instalar desde:
 
-  - [Microsoft Store](https://apps.microsoft.com/detail/9NQ7512CXL7T)
-  - [Página oficial de Python](https://www.python.org/downloads/)
+    - [Microsoft Store](https://apps.microsoft.com/detail/9NQ7512CXL7T)
+    - [Página oficial de Python](https://www.python.org/downloads/)
 
-  Una vez instalado, cerrar y volver a abrir la terminal.
+    Una vez instalado, cerrar y volver a abrir la terminal.
 
-  ***Opcion 2: Linux***
+  - ***Opcion 2: Linux***
 
-  Instalar pyenv
+    Instalar pyenv
 
-  Desde Bash, teniendo previamente instalados Git y curl:
+    Desde Bash, teniendo previamente instalados Git y curl:
 
-  ```bash
-    curl -fsSL https://pyenv.run | bash
-  ```
+    ```bash
+      curl -fsSL https://pyenv.run | bash
+    ```
 
-  Añadir las siguientes líneas al archivo `~/.bashrc`:
+    Añadir las siguientes líneas al archivo `~/.bashrc`:
 
-  ```bash
-    export PYENV_ROOT="$HOME/.pyenv"
-    export PATH="$PYENV_ROOT/bin:$PATH"
-    eval "$(pyenv init - bash)"
-  ```
+    ```bash
+      export PYENV_ROOT="$HOME/.pyenv"
+      export PATH="$PYENV_ROOT/bin:$PATH"
+      eval "$(pyenv init - bash)"
+    ```
 
-  Recargar la configuración:
+    Recargar la configuración:
 
-  ```bash
-    source ~/.bashrc
-  ```
+    ```bash
+      source ~/.bashrc
+    ```
 
-  Instalar las dependencias de compilación, en las distribuciones compatibles:
+    Instalar las dependencias de compilación, en las distribuciones compatibles:
 
-  ```bash
-    pyenv install-prerequisites
-  ```
+    ```bash
+      pyenv install-prerequisites
+    ```
 
 ### Instalación de la aplicación
 
 1. Clonamos la aplicación, podemos poner un nombre personalizado si no queremos que cree una carpeta de nombre poop_04_t01
 
-   ***Opcion 1***
+  - ***Opcion 1***
 
-   ```Shell
-   git clone https://github.com/tutorgaliza/poop_04_t01.git
-   ```
+      ```Shell
+      git clone https://github.com/tutorgaliza/poop_04_t01.git
+      ```
 
-   ***Opcion 2***
+  - ***Opcion 2***
 
-   ```Shell
-   git clone https://github.com/tutorgaliza/poop_04_t01.git nombre_personalizado_carpeta
-   ```
+    ```Shell
+    git clone https://github.com/tutorgaliza/poop_04_t01.git nombre_personalizado_carpeta
+    ```
 2. Entramos en la aplicación, si en git clone hemos personalizado el nombre de la carpeta, debemos poner ese nombre
 
-   ***Opcion 1***
+  - ***Opcion 1***
 
-   ```Shell
-   cd poop_04_t01
+    ```Shell
+    cd poop_04_t01
    ```
 
-   ***Opcion 2***
+  - ***Opcion 2***
 
-   ```Shell
-   cd nombre_personalizado_carpeta
-   ```
+    ```Shell
+    cd nombre_personalizado_carpeta
+    ```
 3. Instalación python, creación del entorno virtual e instalación de dependencias
 
    1. ***Opción 1*** (*recomendada*): `UV`
@@ -468,17 +468,23 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
    Si no has instalado `uv` entonces puedes usar `py` o `python` en vez de usar `uv run`
 
-   ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
+   - ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
 
-   ```Shell
-   uv run python -c "import secrets; from pathlib import Path; Path('.env').write_text('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
-   ```
+      ```Shell
+      uv run python -c "import secrets; from pathlib import Path; Path('.env').write_text ('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
+      ```
 
-   ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
+   - ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
 
-   ```Shell
-   uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
-   ```
+     ```Shell
+     uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
+     ```
+
+    - ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
+
+      ```Shell
+      uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
+      ```
 
 5. Actualizamos las traducciones
 
