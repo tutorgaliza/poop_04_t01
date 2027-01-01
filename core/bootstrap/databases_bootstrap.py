@@ -6,9 +6,9 @@ from core.datasources.impl.sqlite.sqlite_task_datasource import SqliteTaskDataso
 from ..config.db_config import DatasourceType, DbConfig
 
 
-def sqlite_init(database: str = 'todo.db', overwrite: bool = False):
+def sqlite_init(database_path: str, overwrite: bool = False):
     # Configuración e inicialización de la conexión a la base de datos
-    with closing(sqlite3.connect(database)) as conn:
+    with closing(sqlite3.connect(database_path)) as conn:
         task_source = SqliteTaskDatasource(conn)
         task_source.create_table(overwrite=overwrite)
 
