@@ -2,7 +2,12 @@
 
 Tarea final para el módulo de programación orientada a objetos de python - Aplicación ToDo
 
-**Importante**: Es una aplicación hecha sin agentes IA con el propósito de aprender a utilizar el framework Flask, por tanto si alguien quiere utilizarla para algo serio, espero que no, se recomienda encarecidamente que se use una IA para analizar el proyecto buscando problemas de seguridad, vulnerabilidad y mejora de rendimiento y adaptarlo a sus necesidades.
+**Importante**: Es una aplicación hecha sin agentes IA con el propósito de aprender a utilizar el framework Flask, por tanto, si alguien quiere utilizarla para algo serio, espero que no, se recomienda encarecidamente que se use una IA para analizar el proyecto buscando problemas de seguridad, vulnerabilidad y mejora de rendimiento, y así adaptarlo a sus necesidades.
+
+**Consideraciones**: Para que pueda ser evaluada, los comentarios del proyecto irán en español, pero igual en futuras implementaciones los haré traducir al inglés. En cambio los comentarios del proyecto github irán en inglés.
+
+## Ejemplo Real
+[todo-app en pythonanywhere]('https://tutorgaliza.pythonanywhere.com/')
 
 ## Descripción
 
@@ -10,22 +15,23 @@ Es una aplicación básica de un To-Do, es decir, un listado de tareas a realiza
 
 Se ha utilizado el microframework Flak con el lenguaje de programación python versión 3
 
-Resumen de herramientas, frameworks, bibliotecas y extensiones utilzadas (detalladas al final de este documento):
+## Resumen de herramientas, frameworks, bibliotecas y extensiones utilizadas
+  **(detalladas al final de este documento):**
 
-  * `uv` - Gestor de binarios, herramientas y dependencias de python
+  * `uv` - Gestor de script, herramientas y dependencias de proyectos python, escrito en rust y más rápido y completo que pip
   * `sass` - Preprocesador de CSS
   * `pybabel` - Extension de flask para automatizar traducciones a diferentes idiomas en una app flask
   * ***python-dotenv*** - biblioteca de Python que permite cargar variables de entorno definidas en un archivo .env.
   * ***flask*** - microframework web de código abierto para Python que permite desarrollar aplicaciones web, servicios web y API REST
   * **sqlite3** - es un módulo de la biblioteca estándar de Python que permite acceder a bases de datos SQLite.
-  Sqlite es un Sistema gestor de bases de datos relaciones, de código abierto y que usa el lenguaje SQL.
+  SQLite es un Sistema gestor de bases de datos relaciones, de código abierto y que usa el lenguaje SQL.
 
 ## Funcionalidades
 
-  - Permite agregar tareas como tarjetas o notas. el título y contenido son opcionales, se pueden modificar después. En la base de datos no hay ningún problema pues está identificada por un *id*, que incluso vale para poder usarlo para copiar un enlace personalizado que te llevaría a esa tarjeta.
+  - Permite agregar tareas como tarjetas o notas. El título y contenido son opcionales, se pueden modificar después. En la base de datos no hay ningún problema pues está identificada por un *id*, que incluso vale para poder compartir un enlace personalizado que te llevaría a esa tarjeta concreta.
   Se puede pulsar la tecla enter para agregar una tarea desde la entrada del formulario
 
-  - Permite entrar en el modo de edicción por get y por post, pero se actualiza por post. Si se pulsa fuera de la tarjeta por defecto la guarda y actualiza, lo mismo si pulsas el botón de guardar. Si se pulsa el botón de la cruz o X, sale sin guardar los cambios. En todos los casos vuelves a la página principal.
+  - Permite entrar en el modo de edicción mediante GET y POST, pero se actualiza por POST. Si se pulsa fuera de la tarjeta por defecto guarda y actualiza la tarea en la base de datos, lo mismo si pulsas el botón de guardar. Si se pulsa el botón de la cruz (X) , sale sin guardar los cambios. En todos los casos vuelves a la página principal.
   Si se pulsa ESC la tarjeta se cierra y se guardan los datos
 
   - Permite eliminar una tareja por POST y GET, pasándole el *id*.
