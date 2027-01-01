@@ -276,23 +276,23 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 ### Opcion 1: Instalación de `uv` (muy recomendable - opcional)
 
-  ***Opcion 1: Windows cmd/powershell***
+  - ***Opcion 1: Windows cmd/powershell***
 
-  ```Shell
-    winget install --id=astral-sh.uv -e
-  ```
+    ```shell
+      winget install --id=astral-sh.uv -e
+    ```
 
-  ***Opcion 2: Windows powershell***
+  - ***Opcion 2: Windows powershell***
 
-  ```PowerShell
-    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-  ```
+    ```Powershell
+      powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+    ```
 
-  ***Opción 3: Linux/MacOS***
+  - ***Opción 3: Linux/MacOS***
 
-  ```Shell
-    curl -LsSf https://astral.sh/uv/install.sh | sh
-  ```
+    ```shell
+      curl -LsSf https://astral.sh/uv/install.sh | sh
+    ```
 
 ### Opcion 2: Instalación de pymanager
 
@@ -343,225 +343,229 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
 
 1. Clonamos la aplicación, podemos poner un nombre personalizado si no queremos que cree una carpeta de nombre poop_04_t01
 
-  - ***Opcion 1***
+    - ***Opcion 1***
 
-      ```Shell
+      ```shell
       git clone https://github.com/tutorgaliza/poop_04_t01.git
       ```
 
-  - ***Opcion 2***
+    - ***Opcion 2***
 
-    ```Shell
-    git clone https://github.com/tutorgaliza/poop_04_t01.git nombre_personalizado_carpeta
-    ```
+      ```shell
+      git clone https://github.com/tutorgaliza/poop_04_t01.git nombre_personalizado_carpeta
+      ```
+
 2. Entramos en la aplicación, si en git clone hemos personalizado el nombre de la carpeta, debemos poner ese nombre
 
-  - ***Opcion 1***
+    - ***Opcion 1***
 
-    ```Shell
-    cd poop_04_t01
-   ```
+      ```shell
+      cd poop_04_t01
+      ```
 
-  - ***Opcion 2***
+    - ***Opcion 2***
 
-    ```Shell
-    cd nombre_personalizado_carpeta
-    ```
+      ```shell
+      cd nombre_personalizado_carpeta
+      ```
+
 3. Instalación python, creación del entorno virtual e instalación de dependencias
 
-   1. ***Opción 1*** (*recomendada*): `UV`
+    1. ***Opción 1*** (*recomendada*): `UV`
 
-      Como he desplegado la aplicación en [pythonanywhere](https://tutorgaliza.pythonanywhere.com/), he restringido la versión de python a la 3.13.X, que es la que tienen instalada en su sistema. Pero si tu quieres utilizar otra versión con este proyecto puedes cambiar esta línea del *pyproject.toml*
+        Como he desplegado la aplicación en [pythonanywhere](https://tutorgaliza.pythonanywhere.com/), he restringido la versión de python a la 3.13.X, que es la que tienen instalada en su sistema. Pero si tu quieres utilizar otra versión con este proyecto puedes cambiar esta línea del *pyproject.toml*
 
-      ```TOML
-      requires-python = "==3.13.*"
-      ```
-
-      por ejemplo a esta (se recomienda python 3.12 o superior):
-
-      ```TOML
-      requires-python = ">=3.12"
-      ```
-
-      Instalar una versión en concreto de python
-
-      ```Shell
-      uv python install 3.13
-      ```
-
-      Ver versiones instaladas de python, sólo administradas por uv. Si quieres ver todas las instaladas en el sistema elimina la opción --managed-python
-
-      ```Shell
-      uv python list --only-installed --managed-python
-      ```
-
-      Para ver el directorio de instalación de python administrado por uv
-
-      ```Shell
-      uv python dir
-      ```
-
-      Crear el entorno virtual e instalar las dependencias del proyecto. Utilizaremos la opción sync que crea el entorno virtual si hace falta, lee el *pyproject.toml* y *uv.lock*, y descarga las dependencias. Con la opción --lock (opcional) haremos que tenga que leer el fichero uv.lock y no cree uno nuevo ni lo modifique, útil para desarrollo o trabajo en equipo.
-
-      ```Shell
-      uv sync --lock
-      ```
-   2. ***Opción 2***: `py` | `pyenv` y `pip`
-
-      + Instalar python. Si ya hemos instalado el `pymanager`, ahora instalamos python, recomendable la 3.12 o superior, aquí el archivo toml de uv no cuenta
-
-        1. ***Opción 1: Windows***
-
-           py - pymanager
-
-           ```powershell
-           py install 3.13
-           ```
-
-           Comprobar la versión instalada:
-
-           ```powershell
-           py -3.13 --version
-           ```
-        2. ***Opción 2: Linux / MacOs***
-
-           ```bash
-           pyenv install 3.13
-           pyenv global 3.13
-           ```
-
-           Comprobar la versión instalada:
-
-           ```bash
-           python --version
-           ```
-      + Creamos el entorno virtual
-
-        Ejecutar el comando correspondiente desde la raíz del proyecto.
-
-        | Sistema operativo  | Comando                      |
-        | ------------------ | ---------------------------- |
-        | Windows            | `py -3.13 -m venv .venv`   |
-        | Linux con pyenv    | `python -m venv .venv`     |
-        | macOS con pyenv    | `python -m venv .venv`     |
-        | macOS con Homebrew | `python3.13 -m venv .venv` |
-      + Activar el entorno virtual
-
-        | Terminal   | Comando                          |
-        | ---------- | -------------------------------- |
-        | PowerShell | `.\.venv\Scripts\Activate.ps1` |
-        | CMD        | `.venv\Scripts\activate.bat`   |
-        | Bash / Zsh | `source .venv/bin/activate`    |
-      + Instalar dependencias del proyecto
-        Con el entorno virtual activado:
-
-        ```bash
-        python -m pip install -r requirements.txt
+        ```TOML
+        requires-python = "==3.13.*"
         ```
 
-        O
+        por ejemplo a esta (se recomienda python 3.12 o superior):
 
-        ```bash
-        pip install -r requirements.txt
+        ```TOML
+        requires-python = ">=3.12"
         ```
+
+        Instalar una versión en concreto de python
+
+        ```shell
+        uv python install 3.13
+        ```
+
+        Ver versiones instaladas de python, sólo administradas por uv. Si quieres ver todas las instaladas en el sistema elimina la opción --managed-python
+
+        ```shell
+        uv python list --only-installed --managed-python
+        ```
+
+        Para ver el directorio de instalación de python administrado por uv
+
+        ```shell
+        uv python dir
+        ```
+
+        Crear el entorno virtual e instalar las dependencias del proyecto. Utilizaremos la opción sync que crea el entorno virtual si hace falta, lee el *pyproject.toml* y *uv.lock*, y descarga las dependencias. Con la opción --lock (opcional) haremos que tenga que leer el fichero uv.lock y no cree uno nuevo ni lo modifique, útil para desarrollo o trabajo en equipo.
+
+        ```shell
+        uv sync --lock
+        ```
+    2. ***Opción 2***: `py` | `pyenv` y `pip`
+
+        + Instalar python. Si ya hemos instalado el `pymanager`, ahora instalamos python, recomendable la 3.12 o superior, aquí el archivo toml de uv no cuenta
+
+          1. ***Opción 1: Windows***
+
+              py - pymanager
+
+              ```powershell
+              py install 3.13
+              ```
+
+              Comprobar la versión instalada:
+
+              ```powershell
+              py -3.13 --version
+              ```
+
+          2. ***Opción 2: Linux / MacOs***
+
+              ```bash
+              pyenv install 3.13
+              pyenv global 3.13
+              ```
+
+              Comprobar la versión instalada:
+
+              ```bash
+              python --version
+              ```
+
+        + Creamos el entorno virtual
+
+          Ejecutar el comando correspondiente desde la raíz del proyecto.
+
+          | Sistema operativo  | Comando                      |
+          | ------------------ | ---------------------------- |
+          | Windows            | `py -3.13 -m venv .venv`   |
+          | Linux con pyenv    | `python -m venv .venv`     |
+          | macOS con pyenv    | `python -m venv .venv`     |
+          | macOS con Homebrew | `python3.13 -m venv .venv` |
+
+        + Activar el entorno virtual
+
+          | Terminal   | Comando                          |
+          | ---------- | -------------------------------- |
+          | Powershell | `.\.venv\Scripts\Activate.ps1` |
+          | CMD        | `.venv\Scripts\activate.bat`   |
+          | Bash / Zsh | `source .venv/bin/activate`    |
+
+        + Instalar dependencias del proyecto
+
+          Con el entorno virtual activado:
+
+            ```bash
+            python -m pip install -r requirements.txt
+            ```
+
+          O
+
+            ```bash
+            pip install -r requirements.txt
+            ```
+
 4. Creamos el archivo de entorno **.venv** dentro de la carpeta app, generamos un secreto y se lo asignamos a una variable de entorno de nombre **APP_SECRET_KEY**
 
-   Si no has instalado `uv` entonces puedes usar `py` o `python` en vez de usar `uv run`
+    Si no has instalado `uv` entonces puedes usar `py` o `python` en vez de usar `uv run`
 
-   - ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
+    - ***Opcion 1*** - Crear de cero (sobreescribir) el archivo **.venv** con su clave
 
-      ```Shell
+      ```shell
       uv run python -c "import secrets; from pathlib import Path; Path('.env').write_text ('APP_SECRET_KEY=' + secrets.token_hex(32) + '\n', encoding='utf-8')"
       ```
 
-   - ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
-
-     ```Shell
-     uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
-     ```
-
     - ***Opcion 2*** - Generar la clave y actualizar el fichero ya creado manualmente
 
-      ```Shell
+      ```shell
       uv run python -c "import secrets; print('APP_SECRET_KEY=' + secrets.token_hex(32))"
       ```
 
 5. Actualizamos las traducciones
 
-   Debido a que en git no se trackean los archivos .pot ni .mo, los debemos crear nosotros en el servidor a través de las plantillas jinja y los .po, que contienen las traducciones manuales de la aplicación
+    Debido a que en git no se trackean los archivos .pot ni .mo, los debemos crear nosotros en el servidor a través de las plantillas jinja y los .po, que contienen las traducciones manuales de la aplicación
 
-   Primero se extrae la plantilla principal sacada de los templates y que es la base para las traducciones,
-   esto genera el .pot
+    Primero se extrae la plantilla principal sacada de los templates y que es la base para las traducciones,
+    esto genera el .pot
 
-   Luego se actualizan las traducciones, sin sobreescribir, las ya existentes. En nuestro caso no haría ni falta si lo creamos en base a mi proyecto. Pero es necesario si el proyecto sigue modificándose
+    Luego se actualizan las traducciones, sin sobreescribir, las ya existentes. En nuestro caso no haría ni falta si lo creamos en base a mi proyecto. Pero es necesario si el proyecto sigue modificándose
 
-   Y el último paso compilas las traducciones para generar los .mo binarios usados por el proyecto
+    Y el último paso compilas las traducciones para generar los .mo binarios usados por el proyecto
 
-  ```shell
-  pybabel extract -F app/babel.cfg -o app/messages.pot app
+    ```shell
+    pybabel extract -F app/babel.cfg -o app/messages.pot app
 
-  pybabel update -i app/messages.pot -d app/translations
+    pybabel update -i app/messages.pot -d app/translations
 
-  pybabel compile -d app/translations
-  ```
+    pybabel compile -d app/translations
+    ```
 
 5. Ejecución de la aplicación
 
-   1. ***Opción 1*** (*recomendada*): `UV`
+    1. ***Opción 1*** (*recomendada*): `UV`
 
-      *En producción se recomienda no depender del servidor web de flask*
-   2. *Opcion1:* Sin depender del main.py de mi proyecto y así establecer el puerto que quieras fácilmente. Sustituye el puerto por uno que no esté siendo usado.
+        *En producción se recomienda no depender del servidor web de flask*
 
-      ```Shell
-      uv run flask --app app:create_app run --port 8888
-      ```
-   3. *Opcion 2:* Utilizar el main.py, tendrías que editar el puerto que escucha en ese archivo.
+        1. *Opcion1:* Sin depender del main.py de mi proyecto y así establecer el puerto que quieras fácilmente. Sustituye el puerto por uno que no esté siendo usado.
 
-      ```Shell
-      uv run ./main.py
-      ```
-   4. ***Opción 2***: `py` | `python`
+            ```shell
+            uv run flask --app app:create_app run --port 8888
+            ```
 
-      ```bash
-      python main.py
-      ```
+        2. *Opcion 2:* Utilizar el main.py, tendrías que editar el puerto que escucha en ese archivo.
 
-      O
+            ```shell
+            uv run ./main.py
+            ```
 
-      ```bash
-      py -3.13 main.py
-      ```
+    2. ***Opción 2***: `py` | `python`
+
+        ```shell
+        python main.py
+        ```
+
+        O
+
+        ```shell
+        py -3.13 main.py
+        ```
+
 6. Salir del entorno virtual (Opcional)
 
-   ```bash
-   deactivate
-   ```
+    ```bash
+    deactivate
+    ```
 
 7. Exportar requirements.txt (Opcional)
 
-  Aunque al usar uv para gestionar el proyecto no haría falta, puede ser útil si otras personas necesitan usa pip
+    Aunque al usar uv para gestionar el proyecto no haría falta, puede ser útil si otras personas necesitan usa pip
 
-  1. ***Opcion 1***: `uv extract`
+    1. ***Opcion 1***: `uv extract`
 
-     si quieres que se parezca el requirements generado por pip, se pueden quitar los hashes y no incluír las dependencias de desarrollo, usa el uv.lock para generarlo, así que sólo extrae lo necesario para que funcione el proyecto, no utiliza todo lo instalado en el entorno virtual
+        si quieres que se parezca el requirements generado por pip, se pueden quitar los hashes y no incluír las dependencias de desarrollo, usa el uv.lock para generarlo, así que sólo extrae lo necesario para que funcione el proyecto, no utiliza todo lo instalado en el entorno virtual
 
-     ```shell
-     uv export --no-dev --no-hashes -o requirements.txt
-     ```
+        ```shell
+        uv export --no-dev --no-hashes -o requirements.txt
+        ```
 
+    2. ***Opcion 2***: `pip freeze`
 
-  2. ***Opcion 2***: `pip freeze`
+        siempre ejecutarlo dentro del entorno virtual
 
-    siempre ejecutarlo dentro del entorno virtual
-
-    ```shell
-    pip freeze > requirements.txt
-    ```
-    O
-    ```shell
-    python -m freeze > requirements.txt
-    ```
-
+        ```shell
+        pip freeze > requirements.txt
+        ```
+        O
+        ```shell
+        python -m freeze > requirements.txt
+        ```
 
 
 ## Tecnología y Herramientas utilizadas
