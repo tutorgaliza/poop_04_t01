@@ -282,13 +282,13 @@ Se ha utilizado el microframework Flak con el lenguaje de programación python v
     winget install --id=astral-sh.uv -e
   ```
 
-    ***Opcion 2: Windows powershell***
+  ***Opcion 2: Windows powershell***
 
   ```PowerShell
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
   ```
 
-    ***Opción 3: Linux/MacOS***
+  ***Opción 3: Linux/MacOS***
 
   ```Shell
     curl -LsSf https://astral.sh/uv/install.sh | sh
